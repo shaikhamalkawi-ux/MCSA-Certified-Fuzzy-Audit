@@ -1,0 +1,26 @@
+# MCSA — Measurement-Conditioned Sign Auditing
+Original Python implementation for mathematically certified measurement-compatibility margins and coefficient-sign decisions in finite, fixed-basis, linear-in-parameter models (including TSK fuzzy consequents). Version 0.1.0.
+
+## Install and run
+Python 3.10+; NumPy and SciPy.
+pip install .
+python example.py
+python -m unittest discover -s tests -v
+
+## API
+- Model(P, Q, beta, y, a, lam): training design P and outputs y; measurement design Q and outputs a; nominal coefficients beta; positive ridge parameter lam. All input arrays use binary64.
+- compatibility_margin(model, epsilon, eta, tau): returns certified lower/upper bounds for the minimum envelope tau_star and margin MCM = tau - tau_star. eta is fractional objective degradation. tau is an independently chosen envelope.
+- check_feasibility(model, epsilon, eta, tau): NONEMPTY / EMPTY / UNRESOLVED. No tolerance-based assertion of feasibility.
+- audit_sign(model, epsilon, eta, j, tau=None, gamma=0.001): PROTECTED / REVERSIBLE / WITHHELD / UNRESOLVED. A specified tau adds the measurement constraint. Coefficient j is zero-based. Protected requires strict positive lower margin; reversal requires opposite sign with gamma relative margin. Withheld on certified empty joint set.
+- verify_certificate(model, certificate): checks exact rational arithmetic against the represented inputs and model fingerprint, without calling a numerical optimizer. This verifies the certified interval, not an independent experimental measurement.
+
+## Mathematical contract
+C consists of delta such that ||P delta||_inf and ||Q delta||_inf <= epsilon and J(beta+delta) <= (1+eta) J(beta), where J(w)=||Pw-y||_2^2/n + lam ||w||_2^2.
+D adds ||Q(beta+delta)-a||_inf <= tau.
+For nonnegative epsilon, eta and positive lam, C is compact and contains zero. tau_star is the minimum residual over C. MCM >= 0 iff D is nonempty. The implementation uses valid primal witnesses and rational corrected dual bounds; an unresolved interval is not a proof. Floats in model arrays and lambda are treated as exact represented binary64; budgets passed as floats are interpreted through their decimal strings, or pass Fraction for exact rational values. For measurement quantities already represented in binary64 and requiring exact binary interpretation, pass Fraction(float(tau)).
+The bound certifies the finite model and constraints only. It is not a statistical confidence interval, metrological calibration, causal effect or safety clearance.
+
+## Reuse
+example.py is an invented mathematical example where a reversible coefficient becomes protected upon measurement conditioning. No experimental measurements, unpublished paper, historical project arrays or raw data are included. Dependencies retain their respective licenses.
+Original code: CC0-1.0 (see LICENSE).
+When citing the software, cite the version/commit using CITATION.cff.
