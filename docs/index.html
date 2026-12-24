@@ -10,7 +10,7 @@
   </div>
 </header>
 <main class="wrap">
-  <nav class="tabs" aria-label="Tool mode"><button id="exploreTab" class="tab active" type="button" aria-controls="explore" aria-selected="true">Interactive audit</button><button id="verifyTab" class="tab" type="button" aria-controls="verify" aria-selected="false">Certificate verifier</button></nav>
+  <nav class="tabs" aria-label="Tool mode"><button id="exploreTab" class="tab active" type="button" aria-controls="explore" aria-selected="true">Interactive audit</button><button id="verifyTab" class="tab" type="button" aria-controls="verify" aria-selected="false">Certificate verifier</button><button id="externalTab" class="tab" type="button" aria-controls="external" aria-selected="false">Independent benchmark</button></nav>
   <section id="explore" class="panel">
     <div class="intro"><div><h2>Interactive sign audit</h2><p>One-coefficient model explorer with certified rational inner and outer bounds.</p></div><span class="tag">SYNTHETIC / USER INPUT</span></div>
     <div class="workspace">
@@ -67,6 +67,22 @@
     </div>
   </section>
   <footer><strong>Scope</strong> — Finite fixed-basis models with positive ridge regularization. The interactive solver is scalar; the verifier accepts multivariate certificates within browser limits. No experimental measurement records are bundled. This tool is not a statistical confidence interval, a sensor calibration or a safety clearance.</footer>
+  <section id="external" class="panel" hidden>
+    <div class="intro"><div><h2>Independent Lyon benchmark · C05</h2><p>Real experimental paper-paper friction data; published aggregate results.</p></div><span class="tag">OBSERVED DATA</span></div>
+    <div class="kpis">
+      <article class="card kpi"><label>Recording conditions</label><div class="metric" id="extRecords">—</div><p id="extSamples"></p></article>
+      <article class="card kpi"><label>Compatibility gates</label><div class="metric" id="extGates">—</div><p id="extEmpty"></p></article>
+      <article class="card kpi"><label>Withheld sign requests</label><div class="metric" id="extWithheld">—</div><p id="extProtected"></p></article>
+    </div>
+    <article class="card external-card">
+      <div class="cardhead"><h3>Measurement compatibility margin</h3><div><label for="extEps">Prediction budget ε</label><select id="extEps"><option value="0.01">0.01</option><option value="0.05" selected>0.05</option><option value="0.10">0.10</option></select></div></div>
+      <p class="note">Each audited condition has a distinct held-out velocity recording. Positive MCM admits a jointly feasible model. Values use training-output SD units.</p>
+      <div id="externalError" role="alert" class="error" hidden></div><div id="extBars" class="external-bars" aria-label="Compatibility margins by stiffness and speed"></div>
+      <div class="table-scroll"><table class="external-table"><thead><tr><th>k (N/m)</th><th>V (µm/s)</th><th>τ</th><th>τ*</th><th>MCM</th><th>Gate</th><th>Held-out NRMSE</th></tr></thead><tbody id="extRows"></tbody></table></div>
+    </article>
+    <article class="card external-card"><h3>Can increasing ε repair the incompatibility?</h3><div id="extRepair" class="repair-grid"></div><p class="note">Retrospective diagnostic, fixed objective allowance η = 0.01 and original empirical τ. Once the certified prediction-budget ceiling is reached, the prediction constraints are redundant. No tolerance retuning or safety clearance is implied.</p></article>
+    <article class="card external-card"><h3>Provenance and scope</h3><p id="extChecks"></p><p>Raw normalized pulling force F/mg; predictors use commanded speed, spring stiffness and elapsed commanded travel. Nine recordings, three training models; overlapping audit/test rotations are not independent replications. These are extrapolation stress tests rather than accurate physical friction models.</p><p><a href="https://doi.org/10.1103/PhysRevE.100.032803" target="_blank" rel="noopener">Source paper ↗</a> · <a href="https://github.com/npusteln/stickslip/tree/84acb9815970600307a3edb4758b1594fb7f2e1c/data_raw" target="_blank" rel="noopener">Original source files ↗</a> · <a href="external_summary.json" download>Download aggregate results ↓</a></p><p class="note">The exact pairwise and ceiling certificate tools are in the Python source; this panel visualizes published results without redistributing measurements or model arrays.</p></article>
+  </section>
 </main>
 <script type="module" src="app.js"></script>
 </body></html>
