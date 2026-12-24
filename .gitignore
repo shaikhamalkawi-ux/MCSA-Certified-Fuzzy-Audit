@@ -4,3 +4,9 @@ __pycache__/
 build/
 dist/
 .venv/
+
+# C05 private inputs, model states and exact certificates
+private_input/
+private_output/
+*.mat
+*.npz
