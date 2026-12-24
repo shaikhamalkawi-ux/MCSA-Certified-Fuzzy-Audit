@@ -28,3 +28,7 @@ When citing the software, cite the version/commit using CITATION.cff.
 
 ## Interactive browser application
 [Open MCSA](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/) — an exact-rational scalar explorer and solver-free multivariate certificate verifier. The full multivariate optimizer remains in the Python package. No measurement arrays or manuscript are published here.
+
+
+## C05: independent Lyon experimental benchmark
+The new [external study and reproduction instructions](external_c05/README.md) use nine publicly documented paper-paper pulling-force recordings (Colas et al., 2019, DOI 10.1103/PhysRevE.100.032803). The grouped analysis gives 21 nonempty and 6 empty gates across 27, 18 withheld signs across 81, and 219 exact certificate replays plus nine checked saturation ceilings. New modules: `mcsa.row_bound` and `mcsa.budget_ceiling`. The [live application](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/) now includes an independent-benchmark panel with aggregate results and a fixed-objective repair diagnostic. No raw or processed measurement arrays or manuscript have been uploaded. The original v0.1.0 core and its certificate format remain unchanged.
