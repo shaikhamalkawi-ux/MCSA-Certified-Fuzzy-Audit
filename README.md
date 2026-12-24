@@ -24,3 +24,7 @@ The bound certifies the finite model and constraints only. It is not a statistic
 example.py is an invented mathematical example where a reversible coefficient becomes protected upon measurement conditioning. No experimental measurements, unpublished paper, historical project arrays or raw data are included. Dependencies retain their respective licenses.
 Original code: CC0-1.0 (see LICENSE).
 When citing the software, cite the version/commit using CITATION.cff.
+
+
+## Interactive browser application
+[Open MCSA](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/) — an exact-rational scalar explorer and solver-free multivariate certificate verifier. The full multivariate optimizer remains in the Python package. No measurement arrays or manuscript are published here.
