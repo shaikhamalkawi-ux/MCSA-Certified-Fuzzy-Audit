@@ -52,7 +52,7 @@ function drawCurve(){let {c,w,h}=canvas("curvePlot");if(!curve.length||w<50)retu
 function drawAll(){drawIntervals();drawCurve()}
 function asJSON(x){if(x&&typeof x.str==="function")return x.str();if(Array.isArray(x))return x.map(asJSON);if(x&&typeof x==="object")return Object.fromEntries(Object.entries(x).map(([k,v])=>[k,asJSON(v)]));return x}
 function save(){if(!last)return;let data={scope:"Scalar exact-rational browser audit; not a Python certificate",input:last.input,result:asJSON(last.a)},a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=url;a.download="MCSA_scalar_audit.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
-function tab(which){for(const id of ["explore","verify","external","transfer"]){const active=id===which;$(id).hidden=!active;$(id+"Tab").classList.toggle("active",active);$(id+"Tab").setAttribute("aria-selected",String(active))}if(which==="explore")requestAnimationFrame(drawAll);if(which==="external")loadExternal();if(which==="transfer")loadC06()}
+function tab(which){for(const id of ["archive","explore","verify","external","transfer"]){const active=id===which;$(id).hidden=!active;$(id+"Tab").classList.toggle("active",active);$(id+"Tab").setAttribute("aria-selected",String(active))}if(which==="explore")requestAnimationFrame(drawAll);if(which==="external")loadExternal();if(which==="transfer")loadC06();if(which==="archive")load7()}
 let externalData=null;
 async function loadExternal(){try{if(!externalData){let response=await fetch("external_summary.json");if(!response.ok)throw Error("Benchmark summary unavailable");externalData=await response.json()}showExternal()}catch(e){$("externalError").hidden=false;$("externalError").textContent=e.message}}
 function addText(parent,tag,value,cls){let node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;parent.append(node);return node}
@@ -85,3 +85,86 @@ const body=$("c06Rows");body.replaceChildren();for(const x of rows){let tr=docum
 $("c06Sign").textContent=d.robust_signs?"Central ε=.05, h=.05: "+(d.robust_signs.UNIVERSAL_PROTECTION||0)+" universal protections; "+(d.robust_signs.UNIVERSAL_REVERSAL_WITNESS||0)+" common reversal witnesses; "+(d.robust_signs.NOT_CERTIFIED||0)+" not certified, of "+d.central_signs+" sign requests.":"Lyon: only threshold-box retrospective analysis; universal signs not tested.";
 $("c06Model").textContent=d.nrmse?"Mean held-out normalized RMSE: TSK "+d.nrmse.tsk.toFixed(4)+", linear ridge "+d.nrmse.ridge.toFixed(4)+", Extra-Trees "+d.nrmse.extra_trees.toFixed(4)+".":"See Lyon tab for predictive comparators.";}
 $("transferTab").onclick=()=>tab("transfer");for(const id of ["c06Dataset","c06Eps","c06H"])$(id).onchange=()=>{if(c06Data)showC06()};
+
+import {hitProbability} from './sampling.js';
+let data7=null,current7=null;
+const number7=n=>n.toLocaleString('en-US'),sources7=['Silverbox','Lyon','DaRUS','NASA','EMPS'];
+const pct7=p=>p>0&&p<.00001?(100*p).toExponential(2)+'%':p<1&&p>.999999?'>99.9999%':(100*p).toFixed(3)+'%';
+function label7(r){
+ if(r.family==='Lyon')return r.label+' (N/m, µm/s)';
+ if(r.family==='Silverbox')return r.fold==='S0'?'S0 · Ramped input':'S1 · Second record';
+ if(r.family==='EMPS')return r.fold==='E0'?'E0 · First pulse half':'E1 · Second pulse half';
+ if(r.family==='NASA')return r.fold+' · '+[50.8,101.6,152.4,228.6,304.8,25.4][Number(r.fold[1])]+' mm chord';
+ return r.fold+' · '+r.strata+' sweeps';
+}
+function updateSize7(){
+ const r=current7,el=$('size7'),s=Number(el.value),n=Math.min(...r.lengths);
+ el.max=String(n);
+ if(!Number.isInteger(s)||s<1||s>n){$('chance7').textContent='Use 1 to '+number7(n);$('fill7').style.width='0%';return}
+ const x=hitProbability(r.lengths,r.excluded,s);
+ $('chance7').textContent=pct7(x);$('fill7').style.width=x*100+'%';
+}
+function choose7(){
+ const el=$('fold7');el.replaceChildren();
+ const a=data7.rows.filter(r=>r.family===$('source7').value&&r.eps===.05);
+ for(const r of a){const o=addText(el,'option',label7(r));o.value=r.fold}
+ el.value=a[0].fold;show7();
+}
+function show7(){
+ const rows=data7.rows.filter(r=>r.eps===Number($('eps7').value));
+ const r=rows.find(x=>x.fold===$('fold7').value);
+ if(!r)throw Error('Select a record and a budget.');
+ current7=r;$('loaded7').hidden=false;$('error7').hidden=true;
+ const cards=$('steps7');cards.replaceChildren();
+ for(const [label,st,n,threshold,text] of [
+  ['Fixed grid',r.sparse,r.sparse_rows,r.tau,number7(r.grid_misses)+' nominal misses'],
+  ['Full record',r.full,r.full_rows,r.tau,number7(r.mandatory)+' individually incompatible rows'],
+  ['Full record · recalibrated',r.recal,r.full_rows,r.dense_tau,number7(r.recal_mandatory)+' individually incompatible rows']
+ ]){
+  const item=addText(cards,'article','','card result7');addText(item,'h3',label);
+  addText(item,'strong',st==='EMPTY'?'Incompatible':'Feasible',st==='EMPTY'?'gate-empty':'gate-ok');
+  addText(item,'p',number7(n)+' rows · τ = '+threshold.toPrecision(5));
+  addText(item,'small',text);
+ }
+ let sign='Coefficient signs were audited at ε = 0.05 only.';
+ if(r.eps===.05){
+  const msg=stage=>r[stage+'_withheld']?r[stage+'_withheld']+' withheld':r[stage+'_protected']+' protected, '+r[stage+'_reversible']+' reversible';
+  sign='Grid — '+msg('sparse')+'. Full record — '+msg('full')+'.';
+  if(r.full==='EMPTY')sign+=' No sign inference is available on an empty set.';
+ }
+ $('sign7').textContent=sign;
+ const range=$('range7');range.replaceChildren();
+ for(const [k,lab] of [['srs','Random without replacement'],['phase','Random circular shift']]){
+  const line=addText(range,'div','','range7head');addText(line,'span',lab);
+  const lo=r[k+'_lo'],hi=r[k+'_hi'];
+  addText(line,'strong',r[k+'_exact']?pct7(lo):pct7(lo)+' – '+pct7(hi));
+  const track=addText(range,'div','','bar7');
+  const mark=addText(track,'div','','interval7');mark.style.left=lo*100+'%';mark.style.width=Math.max(0,(hi-lo)*100)+'%';
+  if(r[k+'_exact'])mark.className+=' point7';
+ }
+ $('mode7').textContent=r.full==='EMPTY'?'A feasible sample would miss full-record incompatibility. Bars use finite counts, not confidence intervals.':'A common candidate fits all rows, so every subset is feasible under this same envelope.';
+ $('hit7').textContent=number7(r.mandatory)+' of '+number7(r.full_rows)+' rows individually rule out feasibility. Sample without replacement in each of '+r.strata+' group'+(r.strata!==1?'s.':'.');
+ $('detail7').textContent=r.sample95?'At least '+number7(r.sample95)+' rows per group give a 95% chance of hitting one of these rows.':'No single-row conflict was found. This check alone cannot establish feasibility.';
+ $('set957').disabled=!r.sample95;$('size7').value='128';updateSize7();
+ const changed=rows.filter(x=>x.sparse==='NONEMPTY'&&x.full==='EMPTY').length;
+ $('group7').textContent=changed+' of '+rows.filter(x=>x.sparse==='NONEMPTY').length+' feasible grids lose compatibility at ε = '+r.eps.toFixed(2)+'. Rotations overlap.';
+ const body=$('table7');body.replaceChildren();
+ for(const f of sources7){
+  const sub=rows.filter(v=>v.family===f),tr=addText(body,'tr','');
+  const count=k=>sub.filter(v=>v[k]==='NONEMPTY').length;
+  const total=sub.reduce((sum,v)=>sum+v.full_rows,0);
+  for(const val of [f,number7(total),count('sparse')+' / '+sub.length,count('full')+' / '+sub.length,count('sparse')-count('full'),count('recal')+' / '+sub.length])addText(tr,'td',String(val));
+ }
+}
+async function load7(){
+ try{
+  if(!data7){const resp=await fetch('c07_summary.json');if(!resp.ok)throw Error('Study summary unavailable.');data7=await resp.json();if(data7.rows.length!==66)throw Error('Incomplete study summary.');choose7()}
+  else show7()
+ }catch(err){$('error7').hidden=false;$('error7').textContent=err.message}
+}
+$('archiveTab').onclick=()=>tab('archive');
+$('source7').onchange=()=>{if(data7)choose7()};
+$('fold7').onchange=$('eps7').onchange=()=>{if(data7)show7()};
+$('size7').oninput=()=>{if(current7)updateSize7()};
+$('set957').onclick=()=>{if(current7?.sample95){$('size7').value=String(current7.sample95);updateSize7()}};
+load7();

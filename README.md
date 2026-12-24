@@ -36,3 +36,9 @@ The new [external study and reproduction instructions](external_c05/README.md) u
 
 ## C06: original NASA data, independent EMPS and measurement-center robustness
 [Reproduction and protocol](external_c06/README.md): 24 new primary gates (19 nonempty, five empty), 90 central-budget sign requests (24 withheld), 284 checked certificate replays and 153 measurement-box classifications (72 new, 81 retrospective Lyon). The exact robust-common/possible-union calculus is implemented in `mcsa.measurement_box`. The application exposes dataset, prediction-budget and scenario-radius controls, with aggregate results only. The hypothetical radius is not a calibrated sensor error. C05 remains available at its pinned commit.
+
+## C07 · When sampled measurements hide incompatibility
+
+[Study code and reproduction guide](external_c07/README.md) · [Full-record audit](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/) · [Aggregate CSV](docs/audit_summary.csv)
+
+Five experimental sources, including a new Silverbox one-step audit, provide 2,846,045 eligible audit rows. Holding the trained model and envelope fixed, 20 of 50 feasible grids become incompatible on the full record. At the central budget, 45 of 216 sign statements are newly withheld. We bound the chance of missing a contradiction under random subsets and randomly shifted grids. The bounds coincide for 22 of 36 incompatible comparisons. Expanding calibration separately changes the question and restores feasibility in 24 cases. The original C06 experiment remains available at commit 9fa96d1ca0d27f2c61032c6a68d17240cea09a54.

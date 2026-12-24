@@ -5,13 +5,38 @@
 <header class="hero">
   <div class="wrap">
     <div class="headerline"><span class="brand"><span class="mark">M</span> MCSA / Research companion</span><a class="gh" href="https://github.com/shaikhamalkawi-ux/MCSA-Certified-Fuzzy-Audit" target="_blank" rel="noopener">Python source ↗</a></div>
-    <h1>Measurement-Conditioned Sign Auditing (MCSA):<br><span>A Certified Framework for Trustworthy Fuzzy Models in Intelligent Motion Systems</span></h1>
-    <p>Explore how measurement constraints change feasible coefficient signs. Replay exact certificates for your own finite, fixed-basis model.</p>
+    <h1>Measurement-Conditioned Sign Auditing</h1>
+    <p>Check which coefficient signs survive when a sampled audit expands to a full measurement record.</p>
   </div>
 </header>
 <main class="wrap">
-  <nav class="tabs" aria-label="Tool mode"><button id="exploreTab" class="tab active" type="button" aria-controls="explore" aria-selected="true">Interactive audit</button><button id="verifyTab" class="tab" type="button" aria-controls="verify" aria-selected="false">Certificate verifier</button><button id="externalTab" class="tab" type="button" aria-controls="external" aria-selected="false">Lyon benchmark</button><button id="transferTab" class="tab" type="button" aria-controls="transfer" aria-selected="false">C06 cross-domain &amp; robustness</button></nav>
-  <section id="explore" class="panel">
+  <nav class="tabs" aria-label="Tool mode"><button id="archiveTab" class="tab active" type="button" aria-controls="archive" aria-selected="true">Full-record audit</button><button id="exploreTab" class="tab" type="button" aria-controls="explore" aria-selected="false">Interactive audit</button><button id="verifyTab" class="tab" type="button" aria-controls="verify" aria-selected="false">Certificate verifier</button><button id="externalTab" class="tab" type="button" aria-controls="external" aria-selected="false">Lyon benchmark</button><button id="transferTab" class="tab" type="button" aria-controls="transfer" aria-selected="false">Measurement shifts</button></nav>
+  <section id="archive" class="panel">
+    <div class="intro"><div><h2>Sample versus full record</h2><p>22 paired audits · 2,846,045 eligible rows · C07</p></div><div class="downloads"><a href="audit_summary.csv" download>Results CSV ↓</a><a href="c07_summary.json" download>JSON ↓</a></div></div>
+    <div class="archive-controls"><div><label for="source7">Source</label><select id="source7"><option>Silverbox</option><option>Lyon</option><option>DaRUS</option><option>NASA</option><option>EMPS</option></select></div>
+    <div><label for="fold7">Audit record or group</label><select id="fold7"></select></div>
+    <div><label for="eps7">Prediction budget ε</label><select id="eps7"><option>0.01</option><option selected>0.05</option><option>0.10</option></select></div></div>
+    <p id="error7" class="error" role="alert" hidden></p>
+    <div id="loaded7" hidden>
+      <div class="result-grid" id="steps7" aria-live="polite"></div>
+      <p class="reading" id="sign7"></p>
+      <div class="archive-chart">
+      <article class="card"><h3>Probability a sample admits a model</h3><p class="note">128 rows per group, original envelope. Each bar shows the verified range under one sampling design.</p>
+      <div id="range7"></div>
+      <p class="note" id="mode7"></p></article>
+      <article class="card"><h3>Will the sample catch an incompatible row?</h3>
+      <p class="note" id="hit7"></p>
+      <div class="sizer"><label for="size7">Rows per group</label><input id="size7" type="number" step="1" min="1" value="128"></div>
+      <div class="bar7"><div id="fill7"></div></div>
+      <div class="sample-footer"><output id="chance7" for="size7"></output><button class="secondary" id="set957" type="button">Use 95% target</button></div>
+      <p class="note" id="detail7"></p></article></div>
+      <article class="card external-card"><h3>Across all five sources</h3>
+      <p id="group7" class="note"></p><div class="table-scroll"><table class="external-table"><thead><tr><th>Source</th><th>Audit rows</th><th>Grid feasible</th><th>Full feasible</th><th>Lost</th><th>Full with wider calibration</th></tr></thead><tbody id="table7"></tbody></table></div>
+      <p class="note">The model and training rows stay fixed. The third calculation recomputes the maximum residual across all omitted training-group rows. This changes the envelope. The sampled grid uses fixed positions, while probabilities describe hypothetical repeat sampling of the same archive.</p>
+      <p class="note"><a href="https://www.nonlinearbenchmark.org/benchmarks/silverbox">Silverbox</a> · <a href="https://doi.org/10.1103/PhysRevE.100.032803">Lyon</a> · <a href="https://doi.org/10.18419/DARUS-3003">DaRUS</a> · <a href="https://doi.org/10.24432/C5VW2C">NASA/UCI</a> · <a href="https://www.nonlinearbenchmark.org/benchmarks/emps">EMPS</a></p></article>
+    </div>
+  </section>
+  <section id="explore" class="panel" hidden>
     <div class="intro"><div><h2>Interactive sign audit</h2><p>One-coefficient model explorer with certified rational inner and outer bounds.</p></div><span class="tag">SYNTHETIC / USER INPUT</span></div>
     <div class="workspace">
       <aside class="controls card">
@@ -66,7 +91,7 @@
         <a href="https://github.com/shaikhamalkawi-ux/MCSA-Certified-Fuzzy-Audit" target="_blank" rel="noopener">Generate certificates using the full Python package ↗</a></article>
     </div>
   </section>
-  <footer><strong>Scope</strong> — Finite fixed-basis models with positive ridge regularization. The interactive solver is scalar; the verifier accepts multivariate certificates within browser limits. No experimental measurement records are bundled. This tool is not a statistical confidence interval, a sensor calibration or a safety clearance.</footer>
+
   <section id="external" class="panel" hidden>
     <div class="intro"><div><h2>Independent Lyon benchmark · C05</h2><p>Real experimental paper-paper friction data; published aggregate results.</p></div><span class="tag">OBSERVED DATA</span></div>
     <div class="kpis">
@@ -95,6 +120,7 @@
       <p id="c06Sign" class="note"></p><p id="c06Model" class="note"></p>
     </article><article class="card external-card"><h3>Sources and limits</h3><p>NASA: 1,503 laboratory rows from the original project's workbook; six chord groups, 768 sampled. EMPS: published separate estimation and pulse-validation recordings; 49,682 native rows, 640 sampled; overlapping audit/test halves. EMPS inputs include logged closed-loop motor force; this is a descriptive model, not causal control. Lyon uses C05 threshold records.</p><p>284 new exact certificate replays, 72 new scenario decisions and 81 retrospective Lyon scenario decisions. The scenario radius is hypothetical, not instrument calibration. Values rounded for display; gate statuses were determined using exact bounds.</p><p><a href="https://doi.org/10.24432/C5VW2C">NASA/UCI source</a> · <a href="https://www.nonlinearbenchmark.org/benchmarks/emps">EMPS benchmark</a> · <a href="c06_summary.json" download>Download aggregate C06 results</a></p></article>
   </section>
+  <footer><strong>Scope</strong> — Finite fixed-basis models with positive ridge regularization. The interactive solver is scalar; the verifier accepts multivariate certificates within browser limits. No experimental measurement records are bundled. This tool is not a statistical confidence interval, a sensor calibration or a safety clearance.</footer>
 </main>
 <script type="module" src="app.js"></script>
 </body></html>
