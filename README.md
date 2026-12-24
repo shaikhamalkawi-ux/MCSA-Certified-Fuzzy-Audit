@@ -32,3 +32,7 @@ When citing the software, cite the version/commit using CITATION.cff.
 
 ## C05: independent Lyon experimental benchmark
 The new [external study and reproduction instructions](external_c05/README.md) use nine publicly documented paper-paper pulling-force recordings (Colas et al., 2019, DOI 10.1103/PhysRevE.100.032803). The grouped analysis gives 21 nonempty and 6 empty gates across 27, 18 withheld signs across 81, and 219 exact certificate replays plus nine checked saturation ceilings. New modules: `mcsa.row_bound` and `mcsa.budget_ceiling`. The [live application](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/) now includes an independent-benchmark panel with aggregate results and a fixed-objective repair diagnostic. No raw or processed measurement arrays or manuscript have been uploaded. The original v0.1.0 core and its certificate format remain unchanged.
+
+
+## C06: original NASA data, independent EMPS and measurement-center robustness
+[Reproduction and protocol](external_c06/README.md): 24 new primary gates (19 nonempty, five empty), 90 central-budget sign requests (24 withheld), 284 checked certificate replays and 153 measurement-box classifications (72 new, 81 retrospective Lyon). The exact robust-common/possible-union calculus is implemented in `mcsa.measurement_box`. The application exposes dataset, prediction-budget and scenario-radius controls, with aggregate results only. The hypothetical radius is not a calibrated sensor error. C05 remains available at its pinned commit.

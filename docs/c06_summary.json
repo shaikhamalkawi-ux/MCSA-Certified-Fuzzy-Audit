@@ -1,0 +1,1074 @@
+{
+  "version": "C06",
+  "scope": "Aggregate results only; box radius is a standardized hypothetical scenario, not a calibrated sensor-error bound.",
+  "dataset_summary": [
+    {
+      "dataset": "NASA",
+      "native": 1503,
+      "sampled": 768,
+      "central_signs": 72,
+      "withheld": 24,
+      "robust_signs": {
+        "UNIVERSAL_PROTECTION": 36,
+        "NOT_CERTIFIED": 24,
+        "UNIVERSAL_REVERSAL_WITNESS": 12
+      },
+      "nrmse": {
+        "tsk": 0.8515189613756511,
+        "mean": 1.0242300566921523,
+        "ridge": 0.8306741992060118,
+        "extra_trees": 0.7486249734759288
+      }
+    },
+    {
+      "dataset": "EMPS",
+      "native": 49682,
+      "sampled": 640,
+      "central_signs": 18,
+      "withheld": 0,
+      "robust_signs": {
+        "NOT_CERTIFIED": 18
+      },
+      "nrmse": {
+        "tsk": 0.0046896385415674,
+        "mean": 1.0046070746185218,
+        "ridge": 0.0015261663075276499,
+        "extra_trees": 0.0043584627618603496
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "native": 2362329,
+      "sampled": 1152,
+      "central_signs": null,
+      "withheld": null,
+      "robust_signs": null,
+      "nrmse": null
+    }
+  ],
+  "rows": [
+    {
+      "dataset": "NASA",
+      "fold": "A0",
+      "eps": 0.01,
+      "tau": 2.2114586375412126,
+      "threshold": [
+        2.7422101828758643,
+        2.742210182876866
+      ],
+      "margin": [
+        -0.5307515453356534,
+        -0.5307515453346517
+      ],
+      "gate": "EMPTY",
+      "boxes": {
+        "0.01": "UNIVERSALLY_EMPTY",
+        "0.05": "UNIVERSALLY_EMPTY",
+        "0.1": "UNIVERSALLY_EMPTY"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A0",
+      "eps": 0.05,
+      "tau": 2.2114586375412126,
+      "threshold": [
+        2.702210182875864,
+        2.7022101828808616
+      ],
+      "margin": [
+        -0.4907515453396486,
+        -0.4907515453346517
+      ],
+      "gate": "EMPTY",
+      "boxes": {
+        "0.01": "UNIVERSALLY_EMPTY",
+        "0.05": "UNIVERSALLY_EMPTY",
+        "0.1": "UNIVERSALLY_EMPTY"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A0",
+      "eps": 0.1,
+      "tau": 2.2114586375412126,
+      "threshold": [
+        2.652210182875864,
+        2.65221018288587
+      ],
+      "margin": [
+        -0.4407515453446576,
+        -0.4407515453346517
+      ],
+      "gate": "EMPTY",
+      "boxes": {
+        "0.01": "UNIVERSALLY_EMPTY",
+        "0.05": "UNIVERSALLY_EMPTY",
+        "0.1": "UNIVERSALLY_EMPTY"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A1",
+      "eps": 0.01,
+      "tau": 3.4575357279005243,
+      "threshold": [
+        2.0214589500616293,
+        2.021458950062629
+      ],
+      "margin": [
+        1.436076777837895,
+        1.436076777838895
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A1",
+      "eps": 0.05,
+      "tau": 3.4575357279005243,
+      "threshold": [
+        1.9814589500616293,
+        1.98145895006663
+      ],
+      "margin": [
+        1.4760767778338943,
+        1.476076777838895
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A1",
+      "eps": 0.1,
+      "tau": 3.4575357279005243,
+      "threshold": [
+        1.9314589500616293,
+        1.9314589500716308
+      ],
+      "margin": [
+        1.5260767778288935,
+        1.526076777838895
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A2",
+      "eps": 0.01,
+      "tau": 2.560528667387125,
+      "threshold": [
+        2.135861514539286,
+        2.1358615145402866
+      ],
+      "margin": [
+        0.4246671528468386,
+        0.4246671528478384
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A2",
+      "eps": 0.05,
+      "tau": 2.560528667387125,
+      "threshold": [
+        2.095861514539286,
+        2.095861514544287
+      ],
+      "margin": [
+        0.4646671528428381,
+        0.4646671528478384
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A2",
+      "eps": 0.1,
+      "tau": 2.560528667387125,
+      "threshold": [
+        2.0464856728446343,
+        2.046485672854332
+      ],
+      "margin": [
+        0.5140429945327932,
+        0.5140429945424904
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A3",
+      "eps": 0.01,
+      "tau": 6.840001989895169,
+      "threshold": [
+        1.752810097784253,
+        1.7528100977852537
+      ],
+      "margin": [
+        5.087191892109916,
+        5.0871918921109165
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A3",
+      "eps": 0.05,
+      "tau": 6.840001989895169,
+      "threshold": [
+        1.7128100977842529,
+        1.7128100977892515
+      ],
+      "margin": [
+        5.127191892105918,
+        5.1271918921109165
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A3",
+      "eps": 0.1,
+      "tau": 6.840001989895169,
+      "threshold": [
+        1.6628100977842528,
+        1.6628100977942524
+      ],
+      "margin": [
+        5.177191892100916,
+        5.177191892110917
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A4",
+      "eps": 0.01,
+      "tau": 3.4020607512946013,
+      "threshold": [
+        3.3829877748264288,
+        3.382987774827435
+      ],
+      "margin": [
+        0.0190729764671662,
+        0.0190729764681722
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "POSSIBLE_NO_COMMON",
+        "0.1": "POSSIBLE_NO_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A4",
+      "eps": 0.05,
+      "tau": 3.4020607512946013,
+      "threshold": [
+        3.3429877748264287,
+        3.342987774831433
+      ],
+      "margin": [
+        0.0590729764631681,
+        0.0590729764681722
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "POSSIBLE_NO_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A4",
+      "eps": 0.1,
+      "tau": 3.4020607512946013,
+      "threshold": [
+        3.292987774826429,
+        3.292987774836434
+      ],
+      "margin": [
+        0.1090729764581677,
+        0.1090729764681722
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A5",
+      "eps": 0.01,
+      "tau": 2.599909546061324,
+      "threshold": [
+        2.641984732025575,
+        2.6419847320265752
+      ],
+      "margin": [
+        -0.0420751859652508,
+        -0.0420751859642514
+      ],
+      "gate": "EMPTY",
+      "boxes": {
+        "0.01": "UNIVERSALLY_EMPTY",
+        "0.05": "POSSIBLE_NO_COMMON",
+        "0.1": "POSSIBLE_NO_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A5",
+      "eps": 0.05,
+      "tau": 2.599909546061324,
+      "threshold": [
+        2.601984732025575,
+        2.601984732030577
+      ],
+      "margin": [
+        -0.0020751859692525,
+        -0.0020751859642514
+      ],
+      "gate": "EMPTY",
+      "boxes": {
+        "0.01": "POSSIBLE_NO_COMMON",
+        "0.05": "POSSIBLE_NO_COMMON",
+        "0.1": "POSSIBLE_NO_COMMON"
+      }
+    },
+    {
+      "dataset": "NASA",
+      "fold": "A5",
+      "eps": 0.1,
+      "tau": 2.599909546061324,
+      "threshold": [
+        2.5519847320255757,
+        2.5519847320355744
+      ],
+      "margin": [
+        0.0479248140257496,
+        0.0479248140357485
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "POSSIBLE_NO_COMMON",
+        "0.1": "POSSIBLE_NO_COMMON"
+      }
+    },
+    {
+      "dataset": "EMPS",
+      "fold": "E0",
+      "eps": 0.01,
+      "tau": 0.0197979570742358,
+      "threshold": [
+        0.014895852705134,
+        0.0148958527061251
+      ],
+      "margin": [
+        0.0049021043681106,
+        0.0049021043691017
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "POSSIBLE_NO_COMMON",
+        "0.05": "POSSIBLE_NO_COMMON",
+        "0.1": "POSSIBLE_NO_COMMON"
+      }
+    },
+    {
+      "dataset": "EMPS",
+      "fold": "E0",
+      "eps": 0.05,
+      "tau": 0.0197979570742358,
+      "threshold": [
+        0.0009718480704271,
+        0.0009718480704306
+      ],
+      "margin": [
+        0.0188261090038052,
+        0.0188261090038087
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "POSSIBLE_NO_COMMON",
+        "0.1": "POSSIBLE_NO_COMMON"
+      }
+    },
+    {
+      "dataset": "EMPS",
+      "fold": "E0",
+      "eps": 0.1,
+      "tau": 0.0197979570742358,
+      "threshold": [
+        0.0009718480704271,
+        0.0009718480704306
+      ],
+      "margin": [
+        0.0188261090038052,
+        0.0188261090038087
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "POSSIBLE_NO_COMMON",
+        "0.1": "POSSIBLE_NO_COMMON"
+      }
+    },
+    {
+      "dataset": "EMPS",
+      "fold": "E1",
+      "eps": 0.01,
+      "tau": 0.0197979570742358,
+      "threshold": [
+        0.0145726655854925,
+        0.0145726655864901
+      ],
+      "margin": [
+        0.0052252914877456,
+        0.0052252914887433
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "POSSIBLE_NO_COMMON",
+        "0.05": "POSSIBLE_NO_COMMON",
+        "0.1": "POSSIBLE_NO_COMMON"
+      }
+    },
+    {
+      "dataset": "EMPS",
+      "fold": "E1",
+      "eps": 0.05,
+      "tau": 0.0197979570742358,
+      "threshold": [
+        0.0010700584556902,
+        0.0010700584556975
+      ],
+      "margin": [
+        0.0187278986185382,
+        0.0187278986185456
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "POSSIBLE_NO_COMMON",
+        "0.1": "POSSIBLE_NO_COMMON"
+      }
+    },
+    {
+      "dataset": "EMPS",
+      "fold": "E1",
+      "eps": 0.1,
+      "tau": 0.0197979570742358,
+      "threshold": [
+        0.0010700584556902,
+        0.0010700584556975
+      ],
+      "margin": [
+        0.0187278986185382,
+        0.0187278986185456
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "POSSIBLE_NO_COMMON",
+        "0.1": "POSSIBLE_NO_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k1002_v1100",
+      "eps": 0.01,
+      "tau": 6.198825643320578,
+      "threshold": [
+        1.146729699888094,
+        1.146729699889094
+      ],
+      "margin": [
+        5.0520959434314845,
+        5.052095943432485
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k1002_v1100",
+      "eps": 0.05,
+      "tau": 6.198825643320578,
+      "threshold": [
+        1.1286767868754006,
+        1.1286767868782108
+      ],
+      "margin": [
+        5.070148856442367,
+        5.0701488564451775
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k1002_v1100",
+      "eps": 0.1,
+      "tau": 6.198825643320578,
+      "threshold": [
+        1.114182111029584,
+        1.1141821110338457
+      ],
+      "margin": [
+        5.084643532286733,
+        5.084643532290994
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k1002_v42",
+      "eps": 0.01,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.2534829797959115,
+        2.2534829797969107
+      ],
+      "margin": [
+        3.945342663523668,
+        3.945342663524667
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k1002_v42",
+      "eps": 0.05,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.2134829797959115,
+        2.213482979800911
+      ],
+      "margin": [
+        3.9853426635196674,
+        3.985342663524667
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k1002_v42",
+      "eps": 0.1,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.163482979795911,
+        2.163482979805911
+      ],
+      "margin": [
+        4.035342663514667,
+        4.035342663524667
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k1002_v4300",
+      "eps": 0.01,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.801751005356352,
+        2.801751005357352
+      ],
+      "margin": [
+        3.3970746379632266,
+        3.3970746379642263
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k1002_v4300",
+      "eps": 0.05,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.761751005356352,
+        2.7617510053613525
+      ],
+      "margin": [
+        3.437074637959226,
+        3.4370746379642263
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k1002_v4300",
+      "eps": 0.1,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.711751005356352,
+        2.711751005366352
+      ],
+      "margin": [
+        3.4870746379542266,
+        3.4870746379642266
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k168_v1100",
+      "eps": 0.01,
+      "tau": 4.799190382498604,
+      "threshold": [
+        2.714624214141466,
+        2.714624214142465
+      ],
+      "margin": [
+        2.084566168356139,
+        2.0845661683571377
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k168_v1100",
+      "eps": 0.05,
+      "tau": 4.799190382498604,
+      "threshold": [
+        2.674624214141466,
+        2.674624214146467
+      ],
+      "margin": [
+        2.124566168352137,
+        2.1245661683571377
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k168_v1100",
+      "eps": 0.1,
+      "tau": 4.799190382498604,
+      "threshold": [
+        2.6246242141414657,
+        2.6246242141514613
+      ],
+      "margin": [
+        2.1745661683471424,
+        2.174566168357138
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k168_v42",
+      "eps": 0.01,
+      "tau": 4.799190382498604,
+      "threshold": [
+        4.998946218443514,
+        4.998946218444514
+      ],
+      "margin": [
+        -0.1997558359459103,
+        -0.1997558359449101
+      ],
+      "gate": "EMPTY",
+      "boxes": {
+        "0.01": "UNIVERSALLY_EMPTY",
+        "0.05": "UNIVERSALLY_EMPTY",
+        "0.1": "UNIVERSALLY_EMPTY"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k168_v42",
+      "eps": 0.05,
+      "tau": 4.799190382498604,
+      "threshold": [
+        4.958946218443514,
+        4.958946218448516
+      ],
+      "margin": [
+        -0.1597558359499129,
+        -0.1597558359449101
+      ],
+      "gate": "EMPTY",
+      "boxes": {
+        "0.01": "UNIVERSALLY_EMPTY",
+        "0.05": "UNIVERSALLY_EMPTY",
+        "0.1": "UNIVERSALLY_EMPTY"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k168_v42",
+      "eps": 0.1,
+      "tau": 4.799190382498604,
+      "threshold": [
+        4.908946218443514,
+        4.90894621844352
+      ],
+      "margin": [
+        -0.1097558359449159,
+        -0.1097558359449101
+      ],
+      "gate": "EMPTY",
+      "boxes": {
+        "0.01": "UNIVERSALLY_EMPTY",
+        "0.05": "UNIVERSALLY_EMPTY",
+        "0.1": "UNIVERSALLY_EMPTY"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k168_v4300",
+      "eps": 0.01,
+      "tau": 4.799190382498604,
+      "threshold": [
+        7.733783964749238,
+        7.733783964750237
+      ],
+      "margin": [
+        -2.9345935822516336,
+        -2.934593582250634
+      ],
+      "gate": "EMPTY",
+      "boxes": {
+        "0.01": "UNIVERSALLY_EMPTY",
+        "0.05": "UNIVERSALLY_EMPTY",
+        "0.1": "UNIVERSALLY_EMPTY"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k168_v4300",
+      "eps": 0.05,
+      "tau": 4.799190382498604,
+      "threshold": [
+        7.693783964749238,
+        7.693783964754241
+      ],
+      "margin": [
+        -2.894593582255637,
+        -2.8945935822506343
+      ],
+      "gate": "EMPTY",
+      "boxes": {
+        "0.01": "UNIVERSALLY_EMPTY",
+        "0.05": "UNIVERSALLY_EMPTY",
+        "0.1": "UNIVERSALLY_EMPTY"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k168_v4300",
+      "eps": 0.1,
+      "tau": 4.799190382498604,
+      "threshold": [
+        7.643783964749238,
+        7.643783964759235
+      ],
+      "margin": [
+        -2.844593582260631,
+        -2.844593582250634
+      ],
+      "gate": "EMPTY",
+      "boxes": {
+        "0.01": "UNIVERSALLY_EMPTY",
+        "0.05": "UNIVERSALLY_EMPTY",
+        "0.1": "UNIVERSALLY_EMPTY"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k2254_v1100",
+      "eps": 0.01,
+      "tau": 4.683482864810296,
+      "threshold": [
+        1.473523743061708,
+        1.4735237430627086
+      ],
+      "margin": [
+        3.209959121747588,
+        3.209959121748588
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k2254_v1100",
+      "eps": 0.05,
+      "tau": 4.683482864810296,
+      "threshold": [
+        1.4335237430617078,
+        1.4335237430667085
+      ],
+      "margin": [
+        3.249959121743588,
+        3.249959121748588
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k2254_v1100",
+      "eps": 0.1,
+      "tau": 4.683482864810296,
+      "threshold": [
+        1.383523743061708,
+        1.3835237430717084
+      ],
+      "margin": [
+        3.2999591217385875,
+        3.299959121748588
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k2254_v42",
+      "eps": 0.01,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.401463959678706,
+        3.4014639596797065
+      ],
+      "margin": [
+        1.2820189051305897,
+        1.28201890513159
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k2254_v42",
+      "eps": 0.05,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.361463959678706,
+        3.361463959683705
+      ],
+      "margin": [
+        1.3220189051265905,
+        1.32201890513159
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k2254_v42",
+      "eps": 0.1,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.311463959678706,
+        3.311463959688705
+      ],
+      "margin": [
+        1.3720189051215903,
+        1.37201890513159
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k2254_v4300",
+      "eps": 0.01,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.895711162978857,
+        3.895711162979858
+      ],
+      "margin": [
+        0.7877717018304379,
+        0.787771701831439
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k2254_v4300",
+      "eps": 0.05,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.855711162978857,
+        3.8557111629838574
+      ],
+      "margin": [
+        0.8277717018264384,
+        0.827771701831439
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    },
+    {
+      "dataset": "Lyon",
+      "fold": "k2254_v4300",
+      "eps": 0.1,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.805711162978857,
+        3.805711162978858
+      ],
+      "margin": [
+        0.8777717018314382,
+        0.877771701831439
+      ],
+      "gate": "NONEMPTY",
+      "boxes": {
+        "0.01": "ROBUST_COMMON",
+        "0.05": "ROBUST_COMMON",
+        "0.1": "ROBUST_COMMON"
+      }
+    }
+  ],
+  "certificates_replayed": 284,
+  "box_decisions": 153,
+  "lyon_threshold_rechecks": 27
+}

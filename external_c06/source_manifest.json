@@ -1,0 +1,17 @@
+{
+  "NASA": {
+    "source": "https://doi.org/10.24432/C5VW2C",
+    "file": "airfoil_original.xlsx",
+    "sha256": "83f628a348ab1a5d420a24cfa57ddf13499e63bbe0af43874a06700f40e2a8c6",
+    "native_rows": 1503, "sampled": 768,
+    "mirror_crosscheck": "rupakc/UCI-Data-Analysis master Airfoil Dataset/airfoil_self_noise.dat, Git blob 9f6fdafab6a323514c2a0407dea680fcb23d6795; 1503 x 5 exact equality (displacement thickness omitted)"
+  },
+  "EMPS": {
+    "source": "https://www.nonlinearbenchmark.org/benchmarks/emps",
+    "archive": "https://drive.google.com/file/d/1zwoXYa9-3f8NQ0ohzmjpF7UxbNgRTHkS/view",
+    "file": "EMPS.zip",
+    "sha256": "f0e575c2aba2cb1e236516eefb17674b7e1e4a28de6bfcdc5b5ad68193ef9f59",
+    "native_rows": 49682, "eligible": 49680, "sampled": 640,
+    "data_files": ["DATA_EMPS.mat", "DATA_EMPS_PULSES.mat"]
+  }
+}
