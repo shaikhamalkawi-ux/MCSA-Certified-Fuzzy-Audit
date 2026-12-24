@@ -1,0 +1,703 @@
+{
+  "version": "C05",
+  "source": "Colas et al., Physical Review E 100, 032803 (2019)",
+  "doi": "10.1103/PhysRevE.100.032803",
+  "source_commit": "84acb9815970600307a3edb4758b1594fb7f2e1c",
+  "records": 9,
+  "native": 2362329,
+  "sampled": 1152,
+  "gates": 27,
+  "nonempty": 21,
+  "empty": 6,
+  "signs": 81,
+  "withheld": 18,
+  "withheld_protected": 12,
+  "replays": 219,
+  "saturation_ceiling_checks": 9,
+  "rows": [
+    {
+      "k": 168,
+      "v": 42,
+      "epsilon": 0.01,
+      "tau": 4.799190382498604,
+      "threshold": [
+        4.998946218443513,
+        4.998946218444514
+      ],
+      "margin": [
+        -0.1997558359459103,
+        -0.1997558359449101
+      ],
+      "status": "EMPTY",
+      "nominal_misses": 1,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        4.197256198870437,
+        4.197256198951408
+      ],
+      "ceiling": 12.0,
+      "repair_bracket": [
+        0.2074951171875,
+        0.210400390625
+      ],
+      "nrmse": 4.39067643534461
+    },
+    {
+      "k": 168,
+      "v": 42,
+      "epsilon": 0.05,
+      "tau": 4.799190382498604,
+      "threshold": [
+        4.958946218443513,
+        4.958946218448517
+      ],
+      "margin": [
+        -0.1597558359499129,
+        -0.1597558359449101
+      ],
+      "status": "EMPTY",
+      "nominal_misses": 1,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        4.197256198870437,
+        4.197256198951408
+      ],
+      "ceiling": 12.0,
+      "repair_bracket": [
+        0.2074951171875,
+        0.210400390625
+      ],
+      "nrmse": 4.39067643534461
+    },
+    {
+      "k": 168,
+      "v": 42,
+      "epsilon": 0.1,
+      "tau": 4.799190382498604,
+      "threshold": [
+        4.908946218443513,
+        4.90894621844352
+      ],
+      "margin": [
+        -0.1097558359449159,
+        -0.1097558359449101
+      ],
+      "status": "EMPTY",
+      "nominal_misses": 1,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        4.197256198870437,
+        4.197256198951408
+      ],
+      "ceiling": 12.0,
+      "repair_bracket": [
+        0.2074951171875,
+        0.210400390625
+      ],
+      "nrmse": 4.39067643534461
+    },
+    {
+      "k": 168,
+      "v": 1100,
+      "epsilon": 0.01,
+      "tau": 4.799190382498604,
+      "threshold": [
+        2.7146242141414656,
+        2.714624214142465
+      ],
+      "margin": [
+        2.084566168356139,
+        2.084566168357138
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        2.0139046997343386,
+        2.0139046998053964
+      ],
+      "ceiling": 10.0,
+      "repair_bracket": null,
+      "nrmse": 4.899427582632138
+    },
+    {
+      "k": 168,
+      "v": 1100,
+      "epsilon": 0.05,
+      "tau": 4.799190382498604,
+      "threshold": [
+        2.6746242141414656,
+        2.674624214146467
+      ],
+      "margin": [
+        2.124566168352137,
+        2.124566168357138
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        2.0139046997343386,
+        2.0139046998053964
+      ],
+      "ceiling": 10.0,
+      "repair_bracket": null,
+      "nrmse": 4.899427582632138
+    },
+    {
+      "k": 168,
+      "v": 1100,
+      "epsilon": 0.1,
+      "tau": 4.799190382498604,
+      "threshold": [
+        2.6246242141414657,
+        2.6246242141514617
+      ],
+      "margin": [
+        2.174566168347142,
+        2.174566168357138
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        2.0139046997343386,
+        2.0139046998053964
+      ],
+      "ceiling": 10.0,
+      "repair_bracket": null,
+      "nrmse": 4.899427582632138
+    },
+    {
+      "k": 168,
+      "v": 4300,
+      "epsilon": 0.01,
+      "tau": 4.799190382498604,
+      "threshold": [
+        7.733783964749238,
+        7.733783964750238
+      ],
+      "margin": [
+        -2.9345935822516336,
+        -2.934593582250634
+      ],
+      "status": "EMPTY",
+      "nominal_misses": 121,
+      "pair_improved": false,
+      "saturation_status": "EMPTY",
+      "saturation_threshold": [
+        6.955655207258223,
+        6.955655207335746
+      ],
+      "ceiling": 11.0,
+      "repair_bracket": null,
+      "nrmse": 2.37535010703864
+    },
+    {
+      "k": 168,
+      "v": 4300,
+      "epsilon": 0.05,
+      "tau": 4.799190382498604,
+      "threshold": [
+        7.693783964749238,
+        7.693783964754242
+      ],
+      "margin": [
+        -2.894593582255637,
+        -2.894593582250634
+      ],
+      "status": "EMPTY",
+      "nominal_misses": 121,
+      "pair_improved": false,
+      "saturation_status": "EMPTY",
+      "saturation_threshold": [
+        6.955655207258223,
+        6.955655207335746
+      ],
+      "ceiling": 11.0,
+      "repair_bracket": null,
+      "nrmse": 2.37535010703864
+    },
+    {
+      "k": 168,
+      "v": 4300,
+      "epsilon": 0.1,
+      "tau": 4.799190382498604,
+      "threshold": [
+        7.643783964749238,
+        7.643783964759235
+      ],
+      "margin": [
+        -2.8445935822606314,
+        -2.844593582250634
+      ],
+      "status": "EMPTY",
+      "nominal_misses": 121,
+      "pair_improved": false,
+      "saturation_status": "EMPTY",
+      "saturation_threshold": [
+        6.955655207258223,
+        6.955655207335746
+      ],
+      "ceiling": 11.0,
+      "repair_bracket": null,
+      "nrmse": 2.37535010703864
+    },
+    {
+      "k": 1002,
+      "v": 42,
+      "epsilon": 0.01,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.253482979795911,
+        2.253482979796911
+      ],
+      "margin": [
+        3.9453426635236672,
+        3.9453426635246673
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        2.141855429608175,
+        2.141855429621114
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.1385626670374684
+    },
+    {
+      "k": 1002,
+      "v": 42,
+      "epsilon": 0.05,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.213482979795911,
+        2.2134829798009115
+      ],
+      "margin": [
+        3.985342663519667,
+        3.9853426635246674
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        2.141855429608175,
+        2.141855429621114
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.1385626670374684
+    },
+    {
+      "k": 1002,
+      "v": 42,
+      "epsilon": 0.1,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.163482979795911,
+        2.163482979805911
+      ],
+      "margin": [
+        4.035342663514667,
+        4.035342663524667
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        2.141855429608175,
+        2.141855429621114
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.1385626670374684
+    },
+    {
+      "k": 1002,
+      "v": 1100,
+      "epsilon": 0.01,
+      "tau": 6.198825643320578,
+      "threshold": [
+        1.1467296998880938,
+        1.146729699889094
+      ],
+      "margin": [
+        5.052095943431484,
+        5.052095943432485
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        1.083032362192521,
+        1.083032362199884
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.2650961717768052
+    },
+    {
+      "k": 1002,
+      "v": 1100,
+      "epsilon": 0.05,
+      "tau": 6.198825643320578,
+      "threshold": [
+        1.1286767868754006,
+        1.1286767868782108
+      ],
+      "margin": [
+        5.070148856442367,
+        5.070148856445178
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        1.083032362192521,
+        1.083032362199884
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.2650961717768052
+    },
+    {
+      "k": 1002,
+      "v": 1100,
+      "epsilon": 0.1,
+      "tau": 6.198825643320578,
+      "threshold": [
+        1.1141821110295838,
+        1.1141821110338457
+      ],
+      "margin": [
+        5.084643532286733,
+        5.084643532290995
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        1.083032362192521,
+        1.083032362199884
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.2650961717768052
+    },
+    {
+      "k": 1002,
+      "v": 4300,
+      "epsilon": 0.01,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.801751005356352,
+        2.801751005357352
+      ],
+      "margin": [
+        3.397074637963226,
+        3.3970746379642267
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        2.640724633705356,
+        2.6407246337224426
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 0.6735633352322683
+    },
+    {
+      "k": 1002,
+      "v": 4300,
+      "epsilon": 0.05,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.761751005356352,
+        2.7617510053613525
+      ],
+      "margin": [
+        3.437074637959226,
+        3.4370746379642267
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        2.640724633705356,
+        2.6407246337224426
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 0.6735633352322683
+    },
+    {
+      "k": 1002,
+      "v": 4300,
+      "epsilon": 0.1,
+      "tau": 6.198825643320578,
+      "threshold": [
+        2.711751005356352,
+        2.7117510053663523
+      ],
+      "margin": [
+        3.487074637954226,
+        3.4870746379642266
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        2.640724633705356,
+        2.6407246337224426
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 0.6735633352322683
+    },
+    {
+      "k": 2254,
+      "v": 42,
+      "epsilon": 0.01,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.401463959678705,
+        3.401463959679707
+      ],
+      "margin": [
+        1.2820189051305892,
+        1.2820189051315902
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        3.217604998202628,
+        3.217604998221982
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.467188278477751
+    },
+    {
+      "k": 2254,
+      "v": 42,
+      "epsilon": 0.05,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.361463959678705,
+        3.361463959683705
+      ],
+      "margin": [
+        1.3220189051265905,
+        1.3220189051315905
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        3.217604998202628,
+        3.217604998221982
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.467188278477751
+    },
+    {
+      "k": 2254,
+      "v": 42,
+      "epsilon": 0.1,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.3114639596787057,
+        3.3114639596887057
+      ],
+      "margin": [
+        1.3720189051215903,
+        1.37201890513159
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        3.217604998202628,
+        3.217604998221982
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.467188278477751
+    },
+    {
+      "k": 2254,
+      "v": 1100,
+      "epsilon": 0.01,
+      "tau": 4.683482864810296,
+      "threshold": [
+        1.473523743061708,
+        1.4735237430627086
+      ],
+      "margin": [
+        3.209959121747587,
+        3.209959121748588
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        1.3017612947141,
+        1.301761294732271
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.6154132197306756
+    },
+    {
+      "k": 2254,
+      "v": 1100,
+      "epsilon": 0.05,
+      "tau": 4.683482864810296,
+      "threshold": [
+        1.4335237430617078,
+        1.4335237430667085
+      ],
+      "margin": [
+        3.2499591217435877,
+        3.249959121748588
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        1.3017612947141,
+        1.301761294732271
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.6154132197306756
+    },
+    {
+      "k": 2254,
+      "v": 1100,
+      "epsilon": 0.1,
+      "tau": 4.683482864810296,
+      "threshold": [
+        1.3835237430617078,
+        1.383523743071709
+      ],
+      "margin": [
+        3.299959121738587,
+        3.2999591217485884
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        1.3017612947141,
+        1.301761294732271
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 1.6154132197306756
+    },
+    {
+      "k": 2254,
+      "v": 4300,
+      "epsilon": 0.01,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.895711162978857,
+        3.8957111629798575
+      ],
+      "margin": [
+        0.7877717018304379,
+        0.7877717018314391
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        3.701010333492929,
+        3.701010333513358
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 0.8838612094760742
+    },
+    {
+      "k": 2254,
+      "v": 4300,
+      "epsilon": 0.05,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.855711162978857,
+        3.855711162983858
+      ],
+      "margin": [
+        0.8277717018264384,
+        0.8277717018314391
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        3.701010333492929,
+        3.701010333513358
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 0.8838612094760742
+    },
+    {
+      "k": 2254,
+      "v": 4300,
+      "epsilon": 0.1,
+      "tau": 4.683482864810296,
+      "threshold": [
+        3.8057111629788567,
+        3.805711162978858
+      ],
+      "margin": [
+        0.877771701831438,
+        0.877771701831439
+      ],
+      "status": "NONEMPTY",
+      "nominal_misses": 0,
+      "pair_improved": false,
+      "saturation_status": "NONEMPTY",
+      "saturation_threshold": [
+        3.701010333492929,
+        3.701010333513358
+      ],
+      "ceiling": 4.0,
+      "repair_bracket": null,
+      "nrmse": 0.8838612094760742
+    }
+  ]
+}
