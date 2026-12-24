@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {scalarAudit,verify,binary,decimal} from './math.js';
+let demo=JSON.parse(fs.readFileSync(new URL('demo.json',import.meta.url))),m=demo.model;
+let x=scalarAudit(m,'.25','.01','.0625');
+assert.equal(x.status,'NONEMPTY');assert.equal(x.p.status,'REVERSIBLE');assert.equal(x.d.status,'PROTECTED');assert.deepEqual(x.M.map(y=>y.str()),['1/16','1/16']);
+for(let k of ['threshold','prediction','joint'])await verify(m,demo[k]);
+let changed=structuredClone(demo.joint);changed.lower_exact='0';await assert.rejects(()=>verify(m,changed));
+let changedModel=structuredClone(m);changedModel.a[0]=0;await assert.rejects(()=>verify(changedModel,demo.threshold));
+let bad=structuredClone(demo.joint);bad.delta[0]=1000;await assert.rejects(()=>verify(m,bad));
+let two={P:[[1]],Q:[[1],[1]],beta:[1],y:[1.001],a:[.9895,1.0105],lam:.001};
+assert.equal(scalarAudit(two,'.01','.01','.01').status,'EMPTY');
+two.a=[.985,.991];assert.equal(scalarAudit(two,'.01','.01','.01').status,'EMPTY');
+let at=scalarAudit({P:[[1]],Q:[[1]],beta:[.125],y:[.25],a:[.25],lam:1},'0','.01','.125');assert.equal(at.status,'NONEMPTY');assert.equal(at.M[0].str(),'0');
+assert.equal(binary(.125).str(),'1/8');assert.equal(decimal('.001').str(),'1/1000');
+console.log('PASS: 11 browser mathematics and certificate checks');
