@@ -1,0 +1,66 @@
+import {scalarAudit,verify,decimal} from './math.js';
+const $=id=>document.getElementById(id);
+const presets={
+protect:{beta:.125,lam:1,training:"1, 4.25\n1, -3.75",audit:"1, 0.125",eps:.25,eta:.01,tau:.0625,gamma:.001},
+conflict:{beta:1,lam:.001,training:"1, 1.001",audit:"1, 0.9895\n1, 1.0105",eps:.01,eta:.01,tau:.01,gamma:.001},
+objective:{beta:1,lam:.001,training:"1, 1.001",audit:"1, 0.985\n1, 0.991",eps:.01,eta:.01,tau:.01,gamma:.001}
+};
+let last=null,curve=[],demo=null;
+function setPreset(k){for(let [id,value] of Object.entries(presets[k]))$(id).value=value;$('preset').value=k}
+function rows(id){let r=$(id).value.trim().split(/\n+/).map(line=>line.trim().split(/[,\s]+/).map(Number));if(r.some(x=>x.length!==2||x.some(v=>!Number.isFinite(v)||Math.abs(v)>1e6)))throw Error("Enter two finite values per row, between −1,000,000 and 1,000,000.");return r}
+function setup(){let tr=rows("training"),au=rows("audit"),beta=Number($("beta").value),lam=Number($("lam").value);
+  if(!Number.isFinite(beta)||Math.abs(beta)>1e6||!Number.isFinite(lam)||lam<1e-8||lam>1e6)throw Error("Beta must be finite and lambda between 10⁻⁸ and 10⁶.");
+  let inputs=Object.fromEntries(["eps","eta","tau","gamma"].map(k=>[k,$(k).value]));
+  if(Object.values(inputs).some(x=>!x||!Number.isFinite(Number(x))||Number(x)>1e6||Number(x)<0))throw Error("Use finite nonnegative budgets no greater than 1,000,000.");
+  return {model:{P:tr.map(r=>[r[0]]),Q:au.map(r=>[r[0]]),beta:[beta],y:tr.map(r=>r[1]),a:au.map(r=>r[1]),lam},...inputs}
+}
+const fmt=x=>{let v=typeof x==="number"?x:x.num();if(!Number.isFinite(v))return "outside display range";if(Math.abs(v)<1e-10&&v!==0)return v.toExponential(3);return Number(v.toPrecision(8)).toString()};
+function range(x){if(!x)return "∅";return x[0].cmp(x[1])===0?fmt(x[0]):"["+fmt(x[0])+", "+fmt(x[1])+"]"}
+function valStatus(el,v){el.textContent=v;el.className="status "+(["NONEMPTY","PROTECTED","VERIFIED"].includes(v)?"good":["EMPTY","WITHHELD","REJECTED"].includes(v)?"bad":v==="UNRESOLVED"||v==="REVERSIBLE"?"warn":"")}
+function decisionText(d){return d.l?("Minimum signed coefficient: "+range([d.l,d.u])):d.reason||"No sign claim is admitted."}
+function run(){
+  $("exploreError").hidden=true;
+  try{
+    let s=setup(),a=scalarAudit(s.model,s.eps,s.eta,s.tau,s.gamma);last={input:s,a};valStatus($("gate"),a.status);$("threshold").textContent=range(a.threshold);$("margin").textContent=range(a.M);
+    valStatus($("pStatus"),a.p.status);valStatus($("dStatus"),a.d.status);$("pDetail").textContent=decisionText(a.p);$("dDetail").textContent=decisionText(a.d);
+    $("explanation").textContent=a.status==="EMPTY"?"The measurement-conditioned set is certified empty. A coefficient sign must not be reported by vacuity.":a.status==="UNRESOLVED"?"The exact enclosures do not resolve feasibility. No joint sign is reported.":a.p.status==="REVERSIBLE"&&a.d.status==="PROTECTED"?"A reversal is feasible before conditioning. After adding the measurement envelope, every admitted coefficient has its original sign.": "A nonempty joint set is certified. Sign protection and reversibility are checked on the respective sets.";
+    $("rangeText").textContent="Prediction-only coefficient outer bounds "+range(a.C.outer.map(v=>v.add(a.nominal)))+"; joint outer bounds "+range(a.D.outer?.map(v=>v.add(a.nominal)))+".";
+    let maxE=Math.max(Number(s.eps)*2,.02),n=s.model.Q.length>10?7:15;curve=[];
+    for(let i=0;i<n;i++){let ep=maxE*i/(n-1),r=scalarAudit(s.model,String(ep),s.eta,s.tau,s.gamma);curve.push({x:ep,lo:r.M[0].num(),hi:r.M[1].num()})}
+    drawAll()
+  }catch(e){$("exploreError").textContent=e.message;$("exploreError").hidden=false;last=null;curve=[];["threshold","margin"].forEach(id=>$(id).textContent="—");["gate","pStatus","dStatus"].forEach(id=>valStatus($(id),"—"));$("pDetail").textContent="";$("dDetail").textContent="";$("explanation").textContent="";$("rangeText").textContent="";drawAll()}
+}
+function canvas(id){let el=$(id),d=devicePixelRatio||1,w=el.clientWidth,h=el.clientHeight;el.width=w*d;el.height=h*d;let c=el.getContext("2d");c.scale(d,d);c.clearRect(0,0,w,h);c.font="11px system-ui";c.fillStyle="#5a7184";return {c,w,h}}
+function line(c,x0,y0,x1,y1,color,width=1,dash=[]){c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([])}
+function dot(c,x,y,color){c.fillStyle=color;c.beginPath();c.arc(x,y,4,0,2*Math.PI);c.fill()}
+function drawIntervals(){let {c,w,h}=canvas("intervalPlot");if(!last||w<40)return;let a=last.a,C=a.C.outer.map(x=>x.add(a.nominal).num()),D=a.D.outer?.map(x=>x.add(a.nominal).num()),nom=a.nominal.num();
+  let lo=Math.min(0,nom,...C,...(D||[])),hi=Math.max(0,nom,...C,...(D||[])),span=hi-lo||1;lo-=span*.09;hi+=span*.09;
+  let l=72,r=w-17,xf=x=>l+(x-lo)/(hi-lo)*(r-l);let rows=[46,95,140];
+  for(let i=0;i<5;i++){let x=lo+(hi-lo)*i/4;line(c,xf(x),22,xf(x),153,"#e1e9ef");c.fillStyle="#5a7184";c.textAlign="center";c.fillText(fmt(x),xf(x),173)}
+  line(c,xf(0),15,xf(0),153,"#8797a4",1.2,[4,4]);c.textAlign="left";c.fillText("Nominal",4,rows[0]+4);c.fillText("C",4,rows[1]+4);c.fillText("D",4,rows[2]+4);
+  dot(c,xf(nom),rows[0],"#203e56");
+  for(let [v,y,color] of [[C,rows[1],"#1264a3"],[D,rows[2],"#159779"]]){if(v){line(c,xf(v[0]),y,xf(v[1]),y,color,7);dot(c,xf(v[0]),y,color);dot(c,xf(v[1]),y,color)}else{c.fillStyle="#b04139";c.fillText("Empty",l,y+4)}}
+}
+function drawCurve(){let {c,w,h}=canvas("curvePlot");if(!curve.length||w<50)return;let l=59,r=w-18,t=15,b=h-35,minY=Math.min(0,...curve.map(x=>x.lo)),maxY=Math.max(0,...curve.map(x=>x.hi)),span=maxY-minY||1;minY-=.09*span;maxY+=.09*span;let maxX=curve.at(-1).x,xf=x=>l+x/maxX*(r-l),yf=y=>b-(y-minY)/(maxY-minY)*(b-t);
+  for(let i=0;i<5;i++){let y=minY+(maxY-minY)*i/4;line(c,l,yf(y),r,yf(y),"#e1e9ef");c.fillStyle="#5a7184";c.textAlign="right";c.fillText(fmt(y),l-6,yf(y)+4)}
+  for(let i=0;i<5;i++){let x=maxX*i/4;c.fillStyle="#5a7184";c.textAlign="center";c.fillText(fmt(x),xf(x),b+17)}
+  line(c,l,yf(0),r,yf(0),"#748c9b",1.3,[4,4]);
+  for(let i=1;i<curve.length;i++){let a=curve[i-1],z=curve[i];line(c,xf(a.x),yf((a.lo+a.hi)/2),xf(z.x),yf((z.lo+z.hi)/2),"#1264a3",2.4)}
+  for(let a of curve)dot(c,xf(a.x),yf((a.lo+a.hi)/2),"#1264a3");
+  c.fillStyle="#5a7184";c.textAlign="center";c.fillText("Prediction budget ε",w/2,h-3)
+}
+function drawAll(){drawIntervals();drawCurve()}
+function asJSON(x){if(x&&typeof x.str==="function")return x.str();if(Array.isArray(x))return x.map(asJSON);if(x&&typeof x==="object")return Object.fromEntries(Object.entries(x).map(([k,v])=>[k,asJSON(v)]));return x}
+function save(){if(!last)return;let data={scope:"Scalar exact-rational browser audit; not a Python certificate",input:last.input,result:asJSON(last.a)},a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=url;a.download="MCSA_scalar_audit.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
+function tab(which){let ex=which==="explore";$("explore").hidden=!ex;$("verify").hidden=ex;$("exploreTab").classList.toggle("active",ex);$("verifyTab").classList.toggle("active",!ex);$("exploreTab").setAttribute("aria-selected",String(ex));$("verifyTab").setAttribute("aria-selected",String(!ex));if(ex)requestAnimationFrame(drawAll)}
+async function loadDemo(kind){try{demo??=await (await fetch("demo.json")).json();$("modelJson").value=JSON.stringify(demo.model,null,2);$("certJson").value=JSON.stringify(demo[kind],null,2);await replay()}catch(e){valStatus($("verifyStatus"),"REJECTED");$("verifyMessage").textContent=e.message}}
+async function replay(){valStatus($("verifyStatus"),"CHECKING");$("verifyMessage").textContent="Checking represented inputs and exact certificate bounds…";["vl","vu","fingerprint"].forEach(id=>$(id).textContent="—");
+ try{let m=JSON.parse($("modelJson").value),cert=JSON.parse($("certJson").value);if(cert.certificate)cert=cert.certificate;let r=await verify(m,cert);valStatus($("verifyStatus"),"VERIFIED");$("verifyMessage").textContent="The primal witness and both exact bounds were verified successfully."; $("vl").textContent=fmt(r.lower)+" (exact: "+r.lower.str()+")";$("vu").textContent=fmt(r.upper)+" (exact: "+r.upper.str()+")";$("fingerprint").textContent=r.fingerprint}
+ catch(e){valStatus($("verifyStatus"),"REJECTED");$("verifyMessage").textContent=e.message}}
+$("preset").addEventListener("change",e=>{if(e.target.value!=="custom"){setPreset(e.target.value);run()}});
+for(let id of ["beta","lam","training","audit","eps","eta","tau","gamma"])$(id).addEventListener("input",()=>$("preset").value="custom");
+$("run").onclick=run;$("reset").onclick=()=>{setPreset("protect");run()};$("download").onclick=save;
+$("exploreTab").onclick=()=>tab("explore");$("verifyTab").onclick=()=>tab("verify");
+$("demoThreshold").onclick=()=>loadDemo("threshold");$("demoSign").onclick=()=>loadDemo("joint");$("demoReversal").onclick=()=>loadDemo("prediction");$("verifyRun").onclick=replay;
+$("loadJson").onchange=async e=>{try{let o=JSON.parse(await e.target.files[0].text());if(o.model&&o.certificate){$("modelJson").value=JSON.stringify(o.model,null,2);$("certJson").value=JSON.stringify(o.certificate,null,2)}else{$("certJson").value=JSON.stringify(o,null,2)}}catch(err){valStatus($("verifyStatus"),"REJECTED");$("verifyMessage").textContent=err.message}};
+window.addEventListener("resize",()=>{if(!$("explore").hidden)drawAll()});setPreset("protect");run();
