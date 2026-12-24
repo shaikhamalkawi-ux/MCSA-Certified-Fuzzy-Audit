@@ -1,0 +1,60 @@
+{
+  "repo": "https://github.com/npusteln/stickslip",
+  "commit": "84acb9815970600307a3edb4758b1594fb7f2e1c",
+  "files": [
+    {
+      "name": "k1002Nm_v1100.mat",
+      "path": "data_raw/k1002Nm_v1100.mat",
+      "sha": "81398bede62b67f3e4c02f830fa5f42a5849ff1d",
+      "size": 123502
+    },
+    {
+      "name": "k1002Nm_v42.mat",
+      "path": "data_raw/k1002Nm_v42.mat",
+      "sha": "a1c9a86127628b149728244e644968d95e300a63",
+      "size": 2643261
+    },
+    {
+      "name": "k1002Nm_v4300.mat",
+      "path": "data_raw/k1002Nm_v4300.mat",
+      "sha": "1fc7eb21db72956d8f80c264fde2edd647e0a7b6",
+      "size": 34637
+    },
+    {
+      "name": "k168Nm_v1100.mat",
+      "path": "data_raw/k168Nm_v1100.mat",
+      "sha": "637655ac520aba4a582f4573068babb717f92f75",
+      "size": 150889
+    },
+    {
+      "name": "k168Nm_v42.mat",
+      "path": "data_raw/k168Nm_v42.mat",
+      "sha": "ed1269b7097b47ff8ea50ec071c13fce4ebb4a79",
+      "size": 2639173
+    },
+    {
+      "name": "k168Nm_v4300.mat",
+      "path": "data_raw/k168Nm_v4300.mat",
+      "sha": "bd321ceb0c88d2175ca6c828aac33a900a3189a9",
+      "size": 43189
+    },
+    {
+      "name": "k2254Nm_v1100.mat",
+      "path": "data_raw/k2254Nm_v1100.mat",
+      "sha": "587a09bae0e0e55b133fee0fe81cc4c716988600",
+      "size": 115972
+    },
+    {
+      "name": "k2254Nm_v42.mat",
+      "path": "data_raw/k2254Nm_v42.mat",
+      "sha": "206c82765b8140e6a2830b91a4c7434261ae57c5",
+      "size": 2519038
+    },
+    {
+      "name": "k2254Nm_v4300.mat",
+      "path": "data_raw/k2254Nm_v4300.mat",
+      "sha": "8714743abff8d53b303a83f17f2aa90052537d9f",
+      "size": 32313
+    }
+  ]
+}
