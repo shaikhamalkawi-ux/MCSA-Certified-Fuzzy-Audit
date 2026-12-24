@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Interactive MCSA audit explorer and exact certificate verifier"><title>Measurement-Conditioned Sign Auditing (MCSA)</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="headerline"><span class="brand"><span class="mark">M</span> MCSA / Research companion</span><a class="gh" href="https://github.com/shaikhamalkawi-ux/MCSA-Certified-Fuzzy-Audit" target="_blank" rel="noopener">Python source ↗</a></div>
+    <h1>Measurement-Conditioned Sign Auditing (MCSA):<br><span>A Certified Framework for Trustworthy Fuzzy Models in Intelligent Motion Systems</span></h1>
+    <p>Explore how measurement constraints change feasible coefficient signs. Replay exact certificates for your own finite, fixed-basis model.</p>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="tabs" aria-label="Tool mode"><button id="exploreTab" class="tab active" type="button" aria-controls="explore" aria-selected="true">Interactive audit</button><button id="verifyTab" class="tab" type="button" aria-controls="verify" aria-selected="false">Certificate verifier</button></nav>
+  <section id="explore" class="panel">
+    <div class="intro"><div><h2>Interactive sign audit</h2><p>One-coefficient model explorer with certified rational inner and outer bounds.</p></div><span class="tag">SYNTHETIC / USER INPUT</span></div>
+    <div class="workspace">
+      <aside class="controls card">
+        <h3>Model & budgets</h3>
+        <label for="preset">Example</label>
+        <select id="preset"><option value="protect">Reversible → protected</option><option value="conflict">Conflicting measurement rows</option><option value="objective">Objective-limited incompatibility</option><option value="custom">Custom model</option></select>
+        <div class="two"><div><label for="beta">Nominal coefficient β</label><input id="beta" inputmode="decimal" type="number" step="any"></div><div><label for="lam">Ridge λ</label><input id="lam" type="number" step="any" min="0"></div></div>
+        <label for="training">Training rows P, y</label><textarea id="training" rows="3" spellcheck="false"></textarea>
+        <label for="audit">Audit rows Q, a</label><textarea id="audit" rows="3" spellcheck="false"></textarea>
+        <small>One pair per line: design value, measured output.</small>
+        <div class="two"><div><label for="eps">Prediction budget ε</label><input id="eps" type="number" step="any" min="0"></div><div><label for="eta">Objective budget η</label><input id="eta" type="number" step="any" min="0"></div></div>
+        <div class="two"><div><label for="tau">Measurement envelope τ</label><input id="tau" type="number" step="any" min="0"></div><div><label for="gamma">Reversal margin γ</label><input id="gamma" type="number" step="any" min="0"></div></div>
+        <div class="actions"><button id="run" class="primary">Run audit</button><button id="reset" class="secondary">Reset</button></div>
+        <div id="exploreError" class="error" role="alert" hidden></div>
+      </aside>
+      <div class="results">
+        <div class="kpis">
+          <article class="card kpi"><label>Joint feasibility</label><div id="gate" class="status">—</div><p>D<sub>ε,τ</sub> = admissible measurement-conditioned set</p></article>
+          <article class="card kpi"><label>Minimum envelope τ*</label><div id="threshold" class="metric">—</div><p>Certified threshold interval</p></article>
+          <article class="card kpi"><label>Compatibility margin MCM</label><div id="margin" class="metric">—</div><p>τ − τ*; positive means compatible</p></article>
+        </div>
+        <article class="card">
+          <div class="cardhead"><h3>Coefficient sign decision</h3><button class="textbtn" id="download">Export audit ↓</button></div>
+          <div class="decision-grid"><div class="decision"><label>Prediction-only C<sub>ε</sub></label><div id="pStatus" class="status">—</div><p id="pDetail"></p></div><span class="arrow" aria-hidden="true">→</span><div class="decision"><label>Measurement-conditioned D<sub>ε,τ</sub></label><div id="dStatus" class="status">—</div><p id="dDetail"></p></div></div>
+          <p class="note" id="explanation"></p>
+        </article>
+        <article class="card">
+          <div class="cardhead"><h3>Admissible coefficient range</h3><span class="muted">Nominal sign and feasible sets</span></div>
+          <canvas id="intervalPlot" aria-label="Ranges of nominal, prediction-only and joint feasible coefficient values" role="img"></canvas>
+          <div class="legend"><span><i class="blue"></i> Prediction-only</span><span><i class="green"></i> Measurement-conditioned</span><span><i class="grey"></i> Zero boundary</span></div>
+          <p id="rangeText" class="note"></p>
+        </article>
+        <article class="card">
+          <div class="cardhead"><h3>Compatibility curve</h3><span class="muted">Same model, varying ε</span></div>
+          <canvas id="curvePlot" aria-label="Measurement compatibility margin versus prediction budget" role="img"></canvas>
+          <div class="legend"><span><i class="blue"></i> MCM</span><span><i class="grey"></i> Feasibility boundary</span></div>
+          <p class="note">The curve varies prediction budget only. Values above zero indicate compatibility. Displayed decimals are approximate representations of exact rational enclosures.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="verify" class="panel" hidden>
+    <div class="intro"><div><h2>Exact certificate verifier</h2><p>Replay a Python MCSA threshold or signed-extremum certificate against its represented model. No numerical optimization.</p></div><span class="tag">SOLVER-FREE</span></div>
+    <div class="verify-grid">
+      <article class="card"><h3>Input model and certificate</h3><div class="actions"><button id="demoThreshold" class="secondary">Threshold demo</button><button id="demoSign" class="secondary">Protected sign demo</button><button id="demoReversal" class="secondary">Reversal demo</button></div>
+        <label for="modelJson">Model JSON</label><textarea id="modelJson" class="mono" rows="10" spellcheck="false" placeholder='{"P":[[1]],"Q":[[1]],"beta":[1],"y":[1],"a":[1],"lam":0.001}'></textarea>
+        <label for="certJson">Certificate JSON</label><textarea id="certJson" class="mono" rows="12" spellcheck="false" placeholder="Paste Python MCSA certificate object"></textarea>
+        <div class="actions"><button id="verifyRun" class="primary">Verify certificate</button><label class="file secondary">Load JSON <input type="file" id="loadJson" accept=".json,application/json"></label></div>
+      </article>
+      <article class="card verifier"><h3>Verification result</h3><div id="verifyStatus" class="status">READY</div><p id="verifyMessage">Load a synthetic demo or paste your own model and certificate.</p><div class="detail"><label>Certified lower bound</label><output id="vl">—</output><label>Certified upper bound</label><output id="vu">—</output><label>Model fingerprint</label><output id="fingerprint" class="hash">—</output></div>
+        <p class="note">The verifier checks the binary64 model fingerprint, primal feasibility, multiplier validity and rational bound equality. It verifies an interval; a sign or gate conclusion follows only by applying the corresponding decision condition. The verifier does not establish measurement quality. Inputs stay in your browser.</p>
+        <a href="https://github.com/shaikhamalkawi-ux/MCSA-Certified-Fuzzy-Audit" target="_blank" rel="noopener">Generate certificates using the full Python package ↗</a></article>
+    </div>
+  </section>
+  <footer><strong>Scope</strong> — Finite fixed-basis models with positive ridge regularization. The interactive solver is scalar; the verifier accepts multivariate certificates within browser limits. No experimental measurement records are bundled. This tool is not a statistical confidence interval, a sensor calibration or a safety clearance.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
