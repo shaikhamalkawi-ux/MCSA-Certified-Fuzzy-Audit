@@ -1,0 +1,101 @@
+{
+  "model": {
+    "P": [
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "Q": [
+      [
+        1
+      ]
+    ],
+    "beta": [
+      0.125
+    ],
+    "y": [
+      4.25,
+      -3.75
+    ],
+    "a": [
+      0.125
+    ],
+    "lam": 1
+  },
+  "threshold": {
+    "version": "0.1.0",
+    "model_sha256": "1e9a3c32b1753010edcc403ac5d61c1010b57d044df753c431791ccbcf8733ec",
+    "kind": "threshold",
+    "epsilon": "1/4",
+    "eta": "1/100",
+    "tau": null,
+    "j": null,
+    "delta": [
+      0.0
+    ],
+    "dual": {
+      "mu": [],
+      "rho": "0",
+      "trial": [
+        0.0
+      ]
+    },
+    "lower_exact": "0",
+    "upper_exact": "0"
+  },
+  "prediction": {
+    "version": "0.1.0",
+    "model_sha256": "1e9a3c32b1753010edcc403ac5d61c1010b57d044df753c431791ccbcf8733ec",
+    "kind": "sign",
+    "epsilon": "1/4",
+    "eta": "1/100",
+    "tau": null,
+    "j": 0,
+    "delta": [
+      -0.25
+    ],
+    "dual": {
+      "mu": [
+        [
+          2,
+          "1"
+        ]
+      ],
+      "rho": "0",
+      "trial": [
+        0.0
+      ]
+    },
+    "lower_exact": "-1/8",
+    "upper_exact": "-1/8"
+  },
+  "joint": {
+    "version": "0.1.0",
+    "model_sha256": "1e9a3c32b1753010edcc403ac5d61c1010b57d044df753c431791ccbcf8733ec",
+    "kind": "sign",
+    "epsilon": "1/4",
+    "eta": "1/100",
+    "tau": "1/16",
+    "j": 0,
+    "delta": [
+      -0.0625
+    ],
+    "dual": {
+      "mu": [
+        [
+          7,
+          "1"
+        ]
+      ],
+      "rho": "0",
+      "trial": [
+        0.0
+      ]
+    },
+    "lower_exact": "1/16",
+    "upper_exact": "1/16"
+  }
+}
