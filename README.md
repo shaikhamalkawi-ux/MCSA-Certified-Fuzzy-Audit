@@ -45,3 +45,7 @@ Five experimental sources, including a new Silverbox one-step audit, provide 2,8
 
 ## C08 temporal acquisition extension
 See [C08 grouped engineering audits](external_c08/README.md) and the [aggregate summary](docs/c08_summary.json). The preceding C07 and earlier results remain in the application. C08 reports 15 audit models and 7,958,408 eligible held-out row appearances; overlapping PAMY2 pilot runs are excluded.
+
+## C09 · Model and budget sensitivity
+
+See [C09 protocol implementation and source requirements](external_c09/README.md) and the [interactive model sensitivity + historical Hannover aggregate](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/). Same 15 C08 audit cohorts, affine versus fixed Gaussian TSK widths and objective caps, separately checked calibration. The six locked sensitivity cohorts and all nine remaining exploratory coverage cases are explicitly identified in the aggregate. The Hannover native-record extension is retrospective, not another independent measurement cohort. The code, verification scripts and aggregate JSON are public; original native records and private evidence are not duplicated here.

@@ -43,6 +43,21 @@
 <div class="table-scroll"><table class="external-table"><thead><tr><th>Sampling design</th><th>Detection lower bound</th><th>Detection upper bound</th></tr></thead><tbody id="c08Rows"></tbody></table></div>
 <p id="c08Fit" class="note"></p><p class="note">The probabilities are conditional on finite observed rows and randomized index design. They are not uncertainty intervals, general performance guarantees, or physical causal sign conclusions. <a href="c08_summary.json" download>Download C08 aggregate results</a>.</p>
 </article>
+      <article class="card external-card">
+        <h3>Model and budget sensitivity · C09</h3>
+        <p id="c09Overview" class="note">Loading verified comparisons…</p>
+        <div class="archive-controls"><div><label for="c09Case">Audit</label><select id="c09Case"></select></div><div><label for="c09Eps">Prediction budget ε</label><select id="c09Eps"><option>0.01</option><option selected>0.05</option><option>0.10</option></select></div><div><label for="c09Eta">Objective degradation η</label><select id="c09Eta"><option>0.001</option><option selected>0.01</option><option>0.10</option></select></div></div>
+        <p id="c09Scope" class="reading" aria-live="polite"></p>
+        <div class="table-scroll"><table class="external-table"><thead><tr><th>Model</th><th>NRMSE</th><th>Training envelope</th><th>Fixed grid</th><th>Full record</th><th>Full, wider envelope</th></tr></thead><tbody id="c09Rows"></tbody></table></div>
+        <p class="note">Each basis is refitted and calibrated only on its training groups. Alternative η is tested for the original basis at ε=0.05 in all 15 audits (six locked, nine exploratory coverage extension). Blank or unavailable comparisons are not inferred. <a href="c09_summary.json" download>Download C09 aggregates</a>.</p>
+      </article><article class="card external-card">
+        <h3>Historical Hannover full-record extension · C09</h3>
+        <div class="archive-controls"><div><label for="h9Case">Historical fold</label><select id="h9Case"></select></div><div><label for="h9Eps">Prediction budget ε</label><select id="h9Eps"><option>0.01</option><option selected>0.05</option><option>0.10</option></select></div></div>
+        <p id="h9Status" class="reading" aria-live="polite"></p><p id="h9Fit" class="note"></p>
+        <div class="table-scroll"><table class="external-table"><thead><tr><th>128 rows per texture</th><th>Detection lower</th><th>Detection upper</th></tr></thead><tbody id="h9Rows"></tbody></table></div>
+        <p class="note">23 previously studied textures, rotated folds, not an independent new source. R7 frozen sampled model; only the full-record measurement audit is extended. No sensor-error calibration.</p>
+      </article>
+
 <article class="card external-card" id="extensionStudy">
         <h3>Full-record threshold certificates · C07 extension</h3>
         <p class="note">Central budget ε = 0.05. The certified margin is τ minus the minimum feasible maximum residual. A wholly negative interval certifies incompatibility. Positive or zero lower margin certifies compatibility.</p>
@@ -149,4 +164,5 @@
 <script type="module" src="app.js"></script>
 <script type="module" src="extension.js"></script>
 <script type="module" src="temporal.js"></script>
+<script type="module" src="sensitivity.js"></script>
 </body></html>
