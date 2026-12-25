@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 class Element {constructor(tag='div'){this.tag=tag;this.value='';this.hidden=false;this.textContent='';this.children=[];this.style={};this.classList={toggle(){}};this.clientWidth=0;this.clientHeight=0} addEventListener(){} setAttribute(){} append(x){this.children.push(x)} replaceChildren(){this.children=[]} getContext(){return {scale(){},clearRect(){}}}}
+const waitFor=async pred=>{for(let i=0;i<500;i++){if(pred())return;await new Promise(r=>setTimeout(r,20));}throw new Error('Timed out waiting for rendered test data');};
 const e={};const $=id=>e[id]??=new Element();
 globalThis.document={getElementById:$,createElement:tag=>new Element(tag)};
 globalThis.window={addEventListener(){}};
@@ -8,13 +9,13 @@ globalThis.devicePixelRatio=1;globalThis.requestAnimationFrame=()=>{};
 globalThis.fetch=async name=>({ok:true,json:async()=>JSON.parse(await fs.readFile(new URL(name,import.meta.url),'utf8'))});
 $('c06Dataset').value='NASA';$('c06Eps').value='0.05';$('c06H').value='0.05';$('extEps').value='0.05';
 $('source7').value='Silverbox';$('eps7').value='0.05';
-await import('./app.js');$('transferTab').onclick();await new Promise(r=>setTimeout(r,100));
+await import('./app.js');$('transferTab').onclick();await waitFor(()=>$('c06Rows').children.length===6);
 assert.equal($('c06Rows').children.length,6);assert.equal($('c06Robust').textContent,'4 / 6');
 $('c06Dataset').value='EMPS';$('c06Dataset').onchange();assert.equal($('c06Rows').children.length,2);assert.equal($('c06Robust').textContent,'0 / 2');
 $('c06H').value='0.01';$('c06H').onchange();assert.equal($('c06Robust').textContent,'2 / 2');
 $('c06Dataset').value='Lyon';$('c06Dataset').onchange();assert.equal($('c06Rows').children.length,9);
-$('externalTab').onclick();await new Promise(r=>setTimeout(r,100));assert.equal($('extRows').children.length,9);
+$('externalTab').onclick();await waitFor(()=>$('extRows').children.length===9);assert.equal($('extRows').children.length,9);
 console.log('PASS C06 DOM-contract mock: dataset, radius and preserved Lyon panel; no actual browser render');
-$('archiveTab').onclick();assert.equal($('steps7').children.length,3);assert.equal($('table7').children.length,5);assert.match($('sign7').textContent,/9 protected/);
+$('archiveTab').onclick();await waitFor(()=>$('steps7').children.length===3);assert.equal($('steps7').children.length,3);assert.equal($('table7').children.length,5);assert.match($('sign7').textContent,/9 protected/);
 $('source7').value='Lyon';$('source7').onchange();$('fold7').value='k2254_v42';$('fold7').onchange();$('set957').onclick();assert.equal($('size7').value,'583227');assert.match($('chance7').textContent,/95.000/);
 $('eps7').value='0.01';$('eps7').onchange();assert.match($('sign7').textContent,/0.05 only/);console.log('PASS C07 DOM-contract mock.');
