@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Malkawi
     given-names: Ghassan
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-26
 license: CC0-1.0
 repository-code: "https://github.com/shaikhamalkawi-ux/MCSA-Certified-Fuzzy-Audit"

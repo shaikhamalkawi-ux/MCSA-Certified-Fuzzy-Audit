@@ -1,0 +1,2264 @@
+{
+  "version": "C10",
+  "source_cohorts": 15,
+  "new_model_fits": 24,
+  "new_verified": 261,
+  "reused": 45,
+  "unresolved": 0,
+  "proof_counts": {
+    "verified": 261,
+    "zero": 136,
+    "scalar": 110,
+    "ellipsoid": 4,
+    "subset": 11
+  },
+  "curves": [
+    {
+      "case": "ARTS_0.05Hz",
+      "tau": 0.09193689219428924,
+      "td": 0.12551206072716944,
+      "rows": 497661,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 0.08354310006106919,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 0.08354310006106919,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 0.09193689219428924,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 0.09193689219428924,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 0.1003306843275093,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 0.1003306843275093,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 0.10872447646072934,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 0.10872447646072934,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 0.11711826859394939,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 0.11711826859394939,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 0.12551206072716944,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 0.12551206072716944,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 0.1339058528603895,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 0.1339058528603895,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "ARTS_0.1Hz",
+      "tau": 0.10686404551478638,
+      "td": 0.18232612913337942,
+      "rows": 251901,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 0.08799852461013813,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 0.08799852461013813,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 0.10686404551478638,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 0.10686404551478638,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 0.12572956641943464,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 0.12572956641943464,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 0.1445950873240829,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 0.1445950873240829,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 0.16346060822873115,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 0.16346060822873115,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 0.18232612913337942,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 0.18232612913337942,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 0.2011916500380277,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 0.2011916500380277,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "ARTS_0.5Hz",
+      "tau": 0.14527571287385715,
+      "td": 0.19780622733371836,
+      "rows": 55293,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 0.13214308425889185,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 0.13214308425889185,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 0.14527571287385715,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 0.14527571287385715,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 0.15840834148882246,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 0.15840834148882246,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 0.17154097010378777,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 0.17154097010378777,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 0.18467359871875305,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 0.18467359871875305,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 0.19780622733371836,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 0.19780622733371836,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 0.21093885594868367,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 0.21093885594868367,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "ARTS_1Hz",
+      "tau": 0.2707970210256528,
+      "td": 0.35305409947098626,
+      "rows": 30717,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 0.25023275141431944,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 0.25023275141431944,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 0.2707970210256528,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 0.2707970210256528,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 0.2913612906369861,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 0.2913612906369861,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 0.3119255602483195,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 0.3119255602483195,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 0.3324898298596529,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 0.3324898298596529,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 0.35305409947098626,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 0.35305409947098626,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 0.3736183690823196,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 0.3736183690823196,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "F16_FullMSine",
+      "tau": 4.15711770610158,
+      "td": 6.656911807924176,
+      "rows": 196560,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 3.5321691806459317,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 3.5321691806459317,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 4.15711770610158,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 4.15711770610158,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 4.782066231557229,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 4.782066231557229,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 5.4070147570128775,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 5.4070147570128775,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 6.031963282468527,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 6.031963282468527,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 6.656911807924176,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 6.656911807924176,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 7.281860333379824,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 7.281860333379824,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "F16_SineSw",
+      "tau": 1.828007622240509,
+      "td": 7.625916686205298,
+      "rows": 333684,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 0.3785303562493118,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 0.3785303562493118,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 1.828007622240509,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 1.828007622240509,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 3.2774848882317063,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 3.2774848882317063,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 4.726962154222903,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 4.726962154222903,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 6.176439420214101,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 6.176439420214101,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 7.625916686205298,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 7.625916686205298,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 9.075393952196496,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 9.075393952196496,
+          "state": "EMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "F16_SpecialOddMSine1",
+      "tau": 0.6605875705042826,
+      "td": 0.9649352884478519,
+      "rows": 32764,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 0.5845006410183903,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 0.5845006410183903,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 0.6605875705042826,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 0.6605875705042826,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 0.736674499990175,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 0.736674499990175,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 0.8127614294760672,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 0.8127614294760672,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 0.8888483589619596,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 0.8888483589619596,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 0.9649352884478519,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 0.9649352884478519,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 1.0410222179337443,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 1.0410222179337443,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "F16_SpecialOddMSine2",
+      "tau": 1.5467584468291422,
+      "td": 1.8923664162949698,
+      "rows": 32764,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 1.4603564544626852,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 1.4603564544626852,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 1.5467584468291422,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 1.5467584468291422,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 1.6331604391955992,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 1.6331604391955992,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 1.7195624315620561,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 1.7195624315620561,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 1.8059644239285129,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 1.8059644239285129,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 1.8923664162949698,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 1.8923664162949698,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 1.9787684086614268,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 1.9787684086614268,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "F16_SpecialOddMSine3",
+      "tau": 1.5007357794920124,
+      "td": 1.5239311332697174,
+      "rows": 32764,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 1.4949369410475861,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 1.4949369410475861,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 1.5007357794920124,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 1.5007357794920124,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 1.5065346179364387,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 1.5065346179364387,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 1.512333456380865,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 1.512333456380865,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 1.518132294825291,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 1.518132294825291,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 1.5239311332697174,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 1.5239311332697174,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 1.5297299717141437,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 1.5297299717141437,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "FSM100",
+      "tau": 2.664779913999888,
+      "td": 4.233146943000163,
+      "rows": 49146,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 2.2726881567498194,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 2.2726881567498194,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 2.664779913999888,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 2.664779913999888,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 3.0568716712499566,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 3.0568716712499566,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 3.4489634285000257,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 3.4489634285000257,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 3.8410551857500943,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 3.8410551857500943,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 4.233146943000163,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 4.233146943000163,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 4.6252387002502315,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 4.6252387002502315,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "FSM200",
+      "tau": 3.1007118401910923,
+      "td": 3.910639444462248,
+      "rows": 49146,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 2.8982299391233033,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 2.8982299391233033,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 3.1007118401910923,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 3.1007118401910923,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 3.303193741258881,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 3.303193741258881,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 3.50567564232667,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 3.50567564232667,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 3.708157543394459,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 3.708157543394459,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 3.910639444462248,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 3.910639444462248,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 4.113121345530037,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 4.113121345530037,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "FSM300",
+      "tau": 2.716681544838807,
+      "td": 4.0405580367585126,
+      "rows": 49146,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 2.3857124218588805,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 2.3857124218588805,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 2.716681544838807,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 2.716681544838807,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 3.047650667818733,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 3.047650667818733,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 3.37861979079866,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 3.37861979079866,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 3.7095889137785862,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 3.7095889137785862,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 4.0405580367585126,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 4.0405580367585126,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 4.371527159738439,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 4.371527159738439,
+          "state": "EMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "NanoDrone",
+      "tau": 7.439027978389379,
+      "td": 20.19924400017707,
+      "rows": 19494,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 4.248973972942456,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 4.248973972942456,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 7.439027978389379,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 7.439027978389379,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 10.629081983836302,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 10.629081983836302,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 13.819135989283225,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 13.819135989283225,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 17.009189994730146,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 17.009189994730146,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 20.19924400017707,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 20.19924400017707,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 23.389298005623996,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 23.389298005623996,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "PAMY2_Fast_full",
+      "tau": 5.251545007648085,
+      "td": 14.065814047211516,
+      "rows": 1642684,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 3.047977747757227,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 3.047977747757227,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 5.251545007648085,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 5.251545007648085,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 7.455112267538943,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 7.455112267538943,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 9.6586795274298,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 9.6586795274298,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 11.862246787320657,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 11.862246787320657,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 14.065814047211516,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 14.065814047211516,
+          "state": "NONEMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 16.269381307102375,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 16.269381307102375,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    },
+    {
+      "case": "PAMY2_Slow_full",
+      "tau": 1.1258242749175698,
+      "td": 7.651275554796581,
+      "rows": 4684684,
+      "gates": [
+        {
+          "alpha": "-0.25",
+          "scope": "grid",
+          "tau": 0.0,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "-0.25",
+          "scope": "full",
+          "tau": 0.0,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0",
+          "scope": "grid",
+          "tau": 1.1258242749175698,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0",
+          "scope": "full",
+          "tau": 1.1258242749175698,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "0.25",
+          "scope": "grid",
+          "tau": 2.7571870948873225,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.25",
+          "scope": "full",
+          "tau": 2.7571870948873225,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "grid",
+          "tau": 4.388549914857076,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.50",
+          "scope": "full",
+          "tau": 4.388549914857076,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "grid",
+          "tau": 6.019912734826828,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "0.75",
+          "scope": "full",
+          "tau": 6.019912734826828,
+          "state": "EMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "grid",
+          "tau": 7.651275554796581,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1",
+          "scope": "full",
+          "tau": 7.651275554796581,
+          "state": "EMPTY",
+          "reused": true
+        },
+        {
+          "alpha": "1.25",
+          "scope": "grid",
+          "tau": 9.282638374766334,
+          "state": "NONEMPTY",
+          "reused": false
+        },
+        {
+          "alpha": "1.25",
+          "scope": "full",
+          "tau": 9.282638374766334,
+          "state": "NONEMPTY",
+          "reused": false
+        }
+      ]
+    }
+  ],
+  "curve_totals": [
+    {
+      "alpha": "-0.25",
+      "grid": {
+        "NONEMPTY": 10,
+        "EMPTY": 5
+      },
+      "full": {
+        "EMPTY": 14,
+        "NONEMPTY": 1
+      }
+    },
+    {
+      "alpha": "0",
+      "grid": {
+        "NONEMPTY": 11,
+        "EMPTY": 4
+      },
+      "full": {
+        "EMPTY": 12,
+        "NONEMPTY": 3
+      }
+    },
+    {
+      "alpha": "0.25",
+      "grid": {
+        "NONEMPTY": 13,
+        "EMPTY": 2
+      },
+      "full": {
+        "EMPTY": 11,
+        "NONEMPTY": 4
+      }
+    },
+    {
+      "alpha": "0.50",
+      "grid": {
+        "NONEMPTY": 14,
+        "EMPTY": 1
+      },
+      "full": {
+        "EMPTY": 8,
+        "NONEMPTY": 7
+      }
+    },
+    {
+      "alpha": "0.75",
+      "grid": {
+        "NONEMPTY": 15
+      },
+      "full": {
+        "NONEMPTY": 11,
+        "EMPTY": 4
+      }
+    },
+    {
+      "alpha": "1",
+      "grid": {
+        "NONEMPTY": 15
+      },
+      "full": {
+        "NONEMPTY": 12,
+        "EMPTY": 3
+      }
+    },
+    {
+      "alpha": "1.25",
+      "grid": {
+        "NONEMPTY": 15
+      },
+      "full": {
+        "NONEMPTY": 13,
+        "EMPTY": 2
+      }
+    }
+  ],
+  "variants": [
+    {
+      "case": "ARTS_1Hz",
+      "variant": "lam0.0001",
+      "n_coeff": 18,
+      "lam": 0.0001,
+      "tau": 0.27162315030254724,
+      "td": 0.36460385182611876,
+      "base_tau": 0.2707970210256528,
+      "rmse": 0.035866082374321144,
+      "base_rmse": 0.0359621199021257,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "ARTS_1Hz",
+      "variant": "lam0.01",
+      "n_coeff": 18,
+      "lam": 0.01,
+      "tau": 0.35224911637368933,
+      "td": 0.42464832179870265,
+      "base_tau": 0.2707970210256528,
+      "rmse": 0.0694089396500374,
+      "base_rmse": 0.0359621199021257,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "ARTS_1Hz",
+      "variant": "n2",
+      "n_coeff": 12,
+      "lam": 0.001,
+      "tau": 0.26988317736421397,
+      "td": 0.369321958330967,
+      "base_tau": 0.2707970210256528,
+      "rmse": 0.03666854037485255,
+      "base_rmse": 0.0359621199021257,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "ARTS_1Hz",
+      "variant": "n5",
+      "n_coeff": 30,
+      "lam": 0.001,
+      "tau": 0.25865998710517535,
+      "td": 0.3474982934155957,
+      "base_tau": 0.2707970210256528,
+      "rmse": 0.038156858207046555,
+      "base_rmse": 0.0359621199021257,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "F16_SineSw",
+      "variant": "lam0.0001",
+      "n_coeff": 15,
+      "lam": 0.0001,
+      "tau": 2.080842214690431,
+      "td": 8.182006636555041,
+      "base_tau": 1.828007622240509,
+      "rmse": 0.27199055922146587,
+      "base_rmse": 0.27043823867273364,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "EMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "F16_SineSw",
+      "variant": "lam0.01",
+      "n_coeff": 15,
+      "lam": 0.01,
+      "tau": 2.202046513818816,
+      "td": 8.202319799055651,
+      "base_tau": 1.828007622240509,
+      "rmse": 0.2972483721535554,
+      "base_rmse": 0.27043823867273364,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "F16_SineSw",
+      "variant": "n2",
+      "n_coeff": 10,
+      "lam": 0.001,
+      "tau": 2.073874663195478,
+      "td": 7.625327551309019,
+      "base_tau": 1.828007622240509,
+      "rmse": 0.2698961536322427,
+      "base_rmse": 0.27043823867273364,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "EMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "F16_SineSw",
+      "variant": "n5",
+      "n_coeff": 25,
+      "lam": 0.001,
+      "tau": 2.4796968310346656,
+      "td": 7.672441116853729,
+      "base_tau": 1.828007622240509,
+      "rmse": 0.2707349242775617,
+      "base_rmse": 0.27043823867273364,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "EMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "FSM200",
+      "variant": "lam0.0001",
+      "n_coeff": 15,
+      "lam": 0.0001,
+      "tau": 3.098421230499097,
+      "td": 3.8672874096277625,
+      "base_tau": 3.1007118401910923,
+      "rmse": 0.9234604629168174,
+      "base_rmse": 0.9221046480075098,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "FSM200",
+      "variant": "lam0.01",
+      "n_coeff": 15,
+      "lam": 0.01,
+      "tau": 3.102655818626305,
+      "td": 3.9261377785365914,
+      "base_tau": 3.1007118401910923,
+      "rmse": 0.9191303929321717,
+      "base_rmse": 0.9221046480075098,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "FSM200",
+      "variant": "n2",
+      "n_coeff": 10,
+      "lam": 0.001,
+      "tau": 3.136822804725463,
+      "td": 3.90527559242277,
+      "base_tau": 3.1007118401910923,
+      "rmse": 0.9187160787917366,
+      "base_rmse": 0.9221046480075098,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "FSM200",
+      "variant": "n5",
+      "n_coeff": 25,
+      "lam": 0.001,
+      "tau": 3.0952459807283366,
+      "td": 3.8854952558876024,
+      "base_tau": 3.1007118401910923,
+      "rmse": 0.9219296812125546,
+      "base_rmse": 0.9221046480075098,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "NanoDrone",
+      "variant": "lam0.0001",
+      "n_coeff": 15,
+      "lam": 0.0001,
+      "tau": 7.462231278015153,
+      "td": 20.182097263993345,
+      "base_tau": 7.439027978389379,
+      "rmse": 0.4146990863692276,
+      "base_rmse": 0.41239793487636894,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "NanoDrone",
+      "variant": "lam0.01",
+      "n_coeff": 15,
+      "lam": 0.01,
+      "tau": 7.446820212464114,
+      "td": 20.187235408511874,
+      "base_tau": 7.439027978389379,
+      "rmse": 0.41098390864327633,
+      "base_rmse": 0.41239793487636894,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "NanoDrone",
+      "variant": "n2",
+      "n_coeff": 10,
+      "lam": 0.001,
+      "tau": 7.412702790404085,
+      "td": 20.25433787848082,
+      "base_tau": 7.439027978389379,
+      "rmse": 0.413470747696101,
+      "base_rmse": 0.41239793487636894,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "NanoDrone",
+      "variant": "n5",
+      "n_coeff": 25,
+      "lam": 0.001,
+      "tau": 7.435352517892147,
+      "td": 20.1923317289291,
+      "base_tau": 7.439027978389379,
+      "rmse": 0.4121831436385427,
+      "base_rmse": 0.41239793487636894,
+      "gates": {
+        "grid": "NONEMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "PAMY2_Fast_full",
+      "variant": "lam0.0001",
+      "n_coeff": 15,
+      "lam": 0.0001,
+      "tau": 5.245422673487793,
+      "td": 14.064338869869335,
+      "base_tau": 5.251545007648085,
+      "rmse": 0.1340729339644132,
+      "base_rmse": 0.13412916022283985,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "PAMY2_Fast_full",
+      "variant": "lam0.01",
+      "n_coeff": 15,
+      "lam": 0.01,
+      "tau": 5.297756679639411,
+      "td": 14.10815041680704,
+      "base_tau": 5.251545007648085,
+      "rmse": 0.13766948130445703,
+      "base_rmse": 0.13412916022283985,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "PAMY2_Fast_full",
+      "variant": "n2",
+      "n_coeff": 10,
+      "lam": 0.001,
+      "tau": 5.2432276666882265,
+      "td": 14.074865327132873,
+      "base_tau": 5.251545007648085,
+      "rmse": 0.13407064664851193,
+      "base_rmse": 0.13412916022283985,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "PAMY2_Fast_full",
+      "variant": "n5",
+      "n_coeff": 25,
+      "lam": 0.001,
+      "tau": 5.25404108283613,
+      "td": 14.069732220346385,
+      "base_tau": 5.251545007648085,
+      "rmse": 0.1341874209248236,
+      "base_rmse": 0.13412916022283985,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "NONEMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "PAMY2_Slow_full",
+      "variant": "lam0.0001",
+      "n_coeff": 15,
+      "lam": 0.0001,
+      "tau": 1.1399988622918853,
+      "td": 7.680511329775742,
+      "base_tau": 1.1258242749175698,
+      "rmse": 0.1824618463695528,
+      "base_rmse": 0.18304869457081807,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "EMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "PAMY2_Slow_full",
+      "variant": "lam0.01",
+      "n_coeff": 15,
+      "lam": 0.01,
+      "tau": 1.1326464236716973,
+      "td": 7.680622947006133,
+      "base_tau": 1.1258242749175698,
+      "rmse": 0.18675069530220006,
+      "base_rmse": 0.18304869457081807,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "EMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "PAMY2_Slow_full",
+      "variant": "n2",
+      "n_coeff": 10,
+      "lam": 0.001,
+      "tau": 1.1366923983774098,
+      "td": 7.657146689050109,
+      "base_tau": 1.1258242749175698,
+      "rmse": 0.18290654673328283,
+      "base_rmse": 0.18304869457081807,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "EMPTY",
+        "common": "EMPTY"
+      }
+    },
+    {
+      "case": "PAMY2_Slow_full",
+      "variant": "n5",
+      "n_coeff": 25,
+      "lam": 0.001,
+      "tau": 1.130365260663498,
+      "td": 7.6462003449554645,
+      "base_tau": 1.1258242749175698,
+      "rmse": 0.1834434251595675,
+      "base_rmse": 0.18304869457081807,
+      "gates": {
+        "grid": "EMPTY",
+        "full": "EMPTY",
+        "wider": "EMPTY",
+        "common": "EMPTY"
+      }
+    }
+  ],
+  "model_totals": [
+    {
+      "variant": "baseline",
+      "n": 6,
+      "rmse_lower": 0,
+      "grid": {
+        "NONEMPTY": 3,
+        "EMPTY": 3
+      },
+      "full": {
+        "EMPTY": 6
+      },
+      "wider": {
+        "NONEMPTY": 4,
+        "EMPTY": 2
+      },
+      "common": {
+        "EMPTY": 6
+      }
+    },
+    {
+      "variant": "n2",
+      "n": 6,
+      "rmse_lower": 4,
+      "grid": {
+        "NONEMPTY": 3,
+        "EMPTY": 3
+      },
+      "full": {
+        "EMPTY": 6
+      },
+      "wider": {
+        "NONEMPTY": 4,
+        "EMPTY": 2
+      },
+      "common": {
+        "EMPTY": 6
+      }
+    },
+    {
+      "variant": "n5",
+      "n": 6,
+      "rmse_lower": 2,
+      "grid": {
+        "NONEMPTY": 3,
+        "EMPTY": 3
+      },
+      "full": {
+        "EMPTY": 6
+      },
+      "wider": {
+        "NONEMPTY": 4,
+        "EMPTY": 2
+      },
+      "common": {
+        "EMPTY": 6
+      }
+    },
+    {
+      "variant": "lam0.0001",
+      "n": 6,
+      "rmse_lower": 3,
+      "grid": {
+        "NONEMPTY": 3,
+        "EMPTY": 3
+      },
+      "full": {
+        "EMPTY": 6
+      },
+      "wider": {
+        "NONEMPTY": 4,
+        "EMPTY": 2
+      },
+      "common": {
+        "EMPTY": 6
+      }
+    },
+    {
+      "variant": "lam0.01",
+      "n": 6,
+      "rmse_lower": 2,
+      "grid": {
+        "NONEMPTY": 3,
+        "EMPTY": 3
+      },
+      "full": {
+        "EMPTY": 6
+      },
+      "wider": {
+        "NONEMPTY": 5,
+        "EMPTY": 1
+      },
+      "common": {
+        "EMPTY": 6
+      }
+    }
+  ],
+  "joint": [
+    {
+      "case": "ARTS_0.1Hz",
+      "eps": "0.01",
+      "scope": "calibrated",
+      "tau": 0.10631105415917,
+      "eligible_rows": 251901,
+      "nominal_rows": 251882,
+      "misses": 19,
+      "covered_misses": 19,
+      "uncovered_misses": 0,
+      "subset_size": 147,
+      "status": "JOINT_ONLY",
+      "direction_count": 2,
+      "support_size": 2,
+      "strict_empty": true,
+      "margin": 0.003432988385949434,
+      "cardinality_minimal": true
+    },
+    {
+      "case": "ARTS_0.1Hz",
+      "eps": "0.05",
+      "scope": "calibrated",
+      "tau": 0.10631105415917,
+      "eligible_rows": 251901,
+      "nominal_rows": 251882,
+      "misses": 19,
+      "covered_misses": 19,
+      "uncovered_misses": 0,
+      "subset_size": 147,
+      "status": "JOINT_ONLY",
+      "direction_count": 2,
+      "support_size": 2,
+      "strict_empty": true,
+      "margin": 0.0034329883860647783,
+      "cardinality_minimal": true
+    },
+    {
+      "case": "ARTS_0.1Hz",
+      "eps": "0.10",
+      "scope": "calibrated",
+      "tau": 0.10631105415917,
+      "eligible_rows": 251901,
+      "nominal_rows": 251882,
+      "misses": 19,
+      "covered_misses": 19,
+      "uncovered_misses": 0,
+      "subset_size": 147,
+      "status": "JOINT_ONLY",
+      "direction_count": 2,
+      "support_size": 2,
+      "strict_empty": true,
+      "margin": 0.003432988386071178,
+      "cardinality_minimal": true
+    },
+    {
+      "case": "F16_SpecialOddMSine2",
+      "eps": "0.05",
+      "scope": "full",
+      "tau": 1.5648667520731685,
+      "eligible_rows": 32764,
+      "nominal_rows": 32761,
+      "misses": 3,
+      "covered_misses": 3,
+      "uncovered_misses": 0,
+      "subset_size": 163,
+      "status": "JOINT_ONLY",
+      "direction_count": 2,
+      "support_size": 6,
+      "strict_empty": true,
+      "margin": 0.001584424194503318,
+      "cardinality_minimal": false
+    }
+  ]
+}

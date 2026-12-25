@@ -58,6 +58,22 @@
         <p class="note">23 previously studied textures, rotated folds, not an independent new source. R7 frozen sampled model; only the full-record measurement audit is extended. No sensor-error calibration.</p>
       </article>
 
+<article class="card external-card" id="c10Study">
+<h3>Envelope, rule-count and joint-conflict sensitivity · C10</h3>
+<p id="c10Overview" class="note">Loading checked C10 results…</p>
+<div class="archive-controls"><div><label for="c10Case">Audit cohort</label><select id="c10Case"></select></div></div>
+<p id="c10Envelope" class="reading" aria-live="polite"></p>
+<div class="table-scroll"><table class="external-table"><thead><tr><th>Envelope position α</th><th>τ (training SD)</th><th>Grid</th><th>Full record</th><th>Across 15 full records</th></tr></thead><tbody id="c10Curve"></tbody></table></div>
+<p class="note">α=0 uses the original training envelope; α=1 uses the wider train-only envelope. Other levels are sensitivity probes, not chosen operating thresholds or physical calibration.</p>
+<h3>One-factor fitted-model variants</h3>
+<p id="c10VariantNote" class="note"></p>
+<div class="table-scroll"><table class="external-table"><thead><tr><th>Model</th><th>NRMSE</th><th>Grid</th><th>Full</th><th>Wider</th><th>Common baseline τ</th></tr></thead><tbody id="c10Variants"></tbody></table></div>
+<h3>Verified joint-only incompatibility (affine ridge)</h3>
+<label for="c10Joint">Retrospective evidence case</label><select id="c10Joint"></select>
+<p id="c10JointResult" class="reading" aria-live="polite"></p>
+<p class="note">Every individual row has a verified feasible perturbation; the full record has an exact incompatibility certificate. A two-row support is cardinality-minimal when no single row is individually incompatible. These are retrospective finite-record results, not a physical failure diagnosis. <a href="c10_summary.json" download>Download C10 aggregates</a>.</p>
+</article>
+
 <article class="card external-card" id="extensionStudy">
         <h3>Full-record threshold certificates · C07 extension</h3>
         <p class="note">Central budget ε = 0.05. The certified margin is τ minus the minimum feasible maximum residual. A wholly negative interval certifies incompatibility. Positive or zero lower margin certifies compatibility.</p>
@@ -165,4 +181,5 @@
 <script type="module" src="extension.js"></script>
 <script type="module" src="temporal.js"></script>
 <script type="module" src="sensitivity.js"></script>
+<script type="module" src="sensitivity_c10.js"></script>
 </body></html>
