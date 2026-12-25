@@ -34,6 +34,21 @@
       <p id="group7" class="note"></p><div class="table-scroll"><table class="external-table"><thead><tr><th>Source</th><th>Audit rows</th><th>Grid feasible</th><th>Full feasible</th><th>Lost</th><th>Full with wider calibration</th></tr></thead><tbody id="table7"></tbody></table></div>
       <p class="note">The model and training rows stay fixed. The third calculation recomputes the maximum residual across all omitted training-group rows. This changes the envelope. The sampled grid uses fixed positions, while probabilities describe hypothetical repeat sampling of the same archive.</p>
       <p class="note"><a href="https://www.nonlinearbenchmark.org/benchmarks/silverbox">Silverbox</a> · <a href="https://doi.org/10.1103/PhysRevE.100.032803">Lyon</a> · <a href="https://doi.org/10.18419/DARUS-3003">DaRUS</a> · <a href="https://doi.org/10.24432/C5VW2C">NASA/UCI</a> · <a href="https://www.nonlinearbenchmark.org/benchmarks/emps">EMPS</a></p></article>
+      <article class="card external-card" id="extensionStudy">
+        <h3>Full-record threshold certificates · C07 extension</h3>
+        <p class="note">Central budget ε = 0.05. The certified margin is τ minus the minimum feasible maximum residual. A wholly negative interval certifies incompatibility. Positive or zero lower margin certifies compatibility.</p>
+        <label for="computeFold">Threshold audit</label><select id="computeFold"></select>
+        <p id="computeSummary" class="reading" aria-live="polite">Loading results…</p>
+        <div class="table-scroll"><table class="external-table"><thead><tr><th>Iteration</th><th>Rows used</th><th>Lower threshold</th><th>Upper threshold</th></tr></thead><tbody id="computeTrace"></tbody></table></div>
+        <p id="computeDirect" class="note"></p>
+        <h3>NASA: original four versus five predictors</h3>
+        <p class="note">RMSE in training output SD on the untouched held-out chord. The fifth input (displacement thickness) changes the model space.</p>
+        <div class="table-scroll"><table class="external-table"><thead><tr><th>Chord (m)</th><th>TSK 4</th><th>TSK 5</th><th>Ridge 4</th><th>Ridge 5</th></tr></thead><tbody id="featureStats"></tbody></table></div>
+        <h3>Independent robot inverse dynamics</h3>
+        <p class="note">Prepared 10 Hz and raw 250 Hz mappings use the same system but different feature processing. Do not attribute their differences solely to sampling density.</p>
+        <div class="table-scroll"><table class="external-table"><thead><tr><th>Model/data</th><th>Full rows</th><th>ε</th><th>Grid</th><th>Full</th><th>Recalibrated</th><th>Mandatory rows</th></tr></thead><tbody id="robotStats"></tbody></table></div>
+        <p class="note"><a href="https://doi.org/10.26204/DATA/5">Robot data source</a> · <a href="c07_extension.json" download>Download certificate and transfer aggregates ↓</a>. These are finite-record conditional findings, not physical causal sign claims.</p>
+      </article>
     </div>
   </section>
   <section id="explore" class="panel" hidden>
@@ -123,4 +138,5 @@
   <footer><strong>Scope</strong> — Finite fixed-basis models with positive ridge regularization. The interactive solver is scalar; the verifier accepts multivariate certificates within browser limits. No experimental measurement records are bundled. This tool is not a statistical confidence interval, a sensor calibration or a safety clearance.</footer>
 </main>
 <script type="module" src="app.js"></script>
+<script type="module" src="extension.js"></script>
 </body></html>
