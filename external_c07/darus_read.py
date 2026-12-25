@@ -1,8 +1,9 @@
 import re,hashlib,json
 from pathlib import Path
-import numpy as np,pandas as pd,h5py
+import numpy as np,pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 def prep_record(p,m,n=None):
+ import h5py
  b=p.read_bytes(); assert len(b)==m['filesize'] and hashlib.md5(b).hexdigest()==m['md5'],p.name
  with h5py.File(p) as f:
   g=next(f[k] for k in f if k!='#refs#');Y=g['Y'];X=g['X']

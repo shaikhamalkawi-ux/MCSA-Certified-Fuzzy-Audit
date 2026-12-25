@@ -42,3 +42,6 @@ The new [external study and reproduction instructions](external_c05/README.md) u
 [Study code and reproduction guide](external_c07/README.md) · [Full-record audit](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/) · [Aggregate CSV](docs/audit_summary.csv)
 
 Five experimental sources, including a new Silverbox one-step audit, provide 2,846,045 eligible audit rows. Holding the trained model and envelope fixed, 20 of 50 feasible grids become incompatible on the full record. At the central budget, 45 of 216 sign statements are newly withheld. We bound the chance of missing a contradiction under random subsets and randomly shifted grids. The bounds coincide for 22 of 36 incompatible comparisons. Expanding calibration separately changes the question and restores feasibility in 24 cases. The original C06 experiment remains available at commit 9fa96d1ca0d27f2c61032c6a68d17240cea09a54.
+
+## C08 temporal acquisition extension
+See [C08 grouped engineering audits](external_c08/README.md) and the [aggregate summary](docs/c08_summary.json). The preceding C07 and earlier results remain in the application. C08 reports 15 audit models and 7,958,408 eligible held-out row appearances; overlapping PAMY2 pilot runs are excluded.

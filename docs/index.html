@@ -34,7 +34,16 @@
       <p id="group7" class="note"></p><div class="table-scroll"><table class="external-table"><thead><tr><th>Source</th><th>Audit rows</th><th>Grid feasible</th><th>Full feasible</th><th>Lost</th><th>Full with wider calibration</th></tr></thead><tbody id="table7"></tbody></table></div>
       <p class="note">The model and training rows stay fixed. The third calculation recomputes the maximum residual across all omitted training-group rows. This changes the envelope. The sampled grid uses fixed positions, while probabilities describe hypothetical repeat sampling of the same archive.</p>
       <p class="note"><a href="https://www.nonlinearbenchmark.org/benchmarks/silverbox">Silverbox</a> · <a href="https://doi.org/10.1103/PhysRevE.100.032803">Lyon</a> · <a href="https://doi.org/10.18419/DARUS-3003">DaRUS</a> · <a href="https://doi.org/10.24432/C5VW2C">NASA/UCI</a> · <a href="https://www.nonlinearbenchmark.org/benchmarks/emps">EMPS</a></p></article>
-      <article class="card external-card" id="extensionStudy">
+      <article class="card external-card" id="temporalStudy">
+<h3>Temporal acquisition and independent engineering records · C08</h3>
+<p id="c08Overview">Loading verified results…</p>
+<p class="note">Fixed models; compare conditional incompatibility detection at equal budgets. Source records are not bundled.</p>
+<div class="archive-controls"><div><label for="c08Case">Audit</label><select id="c08Case"></select></div><div><label for="c08Eps">Prediction budget ε</label><select id="c08Eps"><option>0.01</option><option selected>0.05</option><option>0.10</option></select></div><div><label for="c08Budget">Rows per stratum</label><select id="c08Budget"><option>32</option><option>64</option><option selected>128</option><option>256</option><option>512</option><option>1024</option></select></div></div>
+<p id="c08Status" class="reading" aria-live="polite"></p><p id="c08Scope" class="note"></p>
+<div class="table-scroll"><table class="external-table"><thead><tr><th>Sampling design</th><th>Detection lower bound</th><th>Detection upper bound</th></tr></thead><tbody id="c08Rows"></tbody></table></div>
+<p id="c08Fit" class="note"></p><p class="note">The probabilities are conditional on finite observed rows and randomized index design. They are not uncertainty intervals, general performance guarantees, or physical causal sign conclusions. <a href="c08_summary.json" download>Download C08 aggregate results</a>.</p>
+</article>
+<article class="card external-card" id="extensionStudy">
         <h3>Full-record threshold certificates · C07 extension</h3>
         <p class="note">Central budget ε = 0.05. The certified margin is τ minus the minimum feasible maximum residual. A wholly negative interval certifies incompatibility. Positive or zero lower margin certifies compatibility.</p>
         <label for="computeFold">Threshold audit</label><select id="computeFold"></select>
@@ -139,4 +148,5 @@
 </main>
 <script type="module" src="app.js"></script>
 <script type="module" src="extension.js"></script>
+<script type="module" src="temporal.js"></script>
 </body></html>
