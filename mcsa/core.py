@@ -75,12 +75,17 @@ def _problem(e,kind,tau,j):
         A=np.vstack([np.column_stack([B,np.zeros(n)]),np.column_stack([m.Q,-np.ones(m.m)]),np.column_stack([-m.Q,-np.ones(m.m)])])
         h+= [-r for r in e.rf]+e.rf
         c=np.r_[np.zeros(m.p),1.];const=F(0)
-    elif kind=="sign":
-        if not isinstance(j,(int,np.integer)) or not 0<=j<m.p or m.beta[j]==0:raise ValueError("nonzero nominal coefficient and valid integer index required")
+    elif kind in ("sign","functional"):
         A=B
         if tau is not None:
             A=np.vstack([A,m.Q,-m.Q]);h += [tau-r for r in e.rf]+[tau+r for r in e.rf]
-        c=np.zeros(m.p);c[j]=np.sign(m.beta[j]);const=abs(_frac(m.beta[j]))
+        if kind=="sign":
+            if not isinstance(j,(int,np.integer)) or not 0<=j<m.p or m.beta[j]==0:raise ValueError("nonzero nominal coefficient and valid integer index required")
+            c=np.zeros(m.p);c[j]=np.sign(m.beta[j]);const=abs(_frac(m.beta[j]))
+        else:
+            c=np.array(j,dtype=np.float64)
+            if c.shape!=(m.p,) or not np.isfinite(c).all():raise ValueError("invalid functional vector")
+            const=_dot(_vec(c),_vec(m.beta))
     else:raise ValueError("unknown kind")
     return A,h,c,const
 
@@ -110,7 +115,7 @@ def _lower(e,A,h,c,const,record,kind):
 
 def _cert(e,kind,tau,j,delta,dual):
     A,h,c,const=_problem(e,kind,tau,j)
-    if not e.accept(delta,tau if kind=="sign" else None):raise ValueError("infeasible primal")
+    if not e.accept(delta,tau if kind in ("sign","functional") else None):raise ValueError("infeasible primal")
     p,q,J,r=e.values(delta)
     upper=r if kind=="threshold" else const+_dot(_vec(c),_vec(delta))
     lower=_lower(e,A,h,c,const,dual,kind)
@@ -165,7 +170,7 @@ def _solve(e,kind,tau=None,j=None,initial=None):
     bounds=[(-float(e.B),float(e.B))]*m.p+([(0,None)] if kind=="threshold" else [])
     if initial is None:initial=np.zeros(m.p)
     initial=np.asarray(initial,dtype=float)
-    if not e.accept(initial,tau if kind=="sign" else None):raise ValueError("a certified feasible seed is required")
+    if not e.accept(initial,tau if kind in ("sign","functional") else None):raise ValueError("a certified feasible seed is required")
     seed=np.r_[initial,float(e.values(initial)[3])] if kind=="threshold" else initial
     mu=np.zeros(len(A));dual=_make_dual(e,A,c,mu,0,kind,initial)
     best_d=initial.copy();best_u=e.values(initial)[3] if kind=="threshold" else const+_dot(_vec(c),_vec(initial))
@@ -177,7 +182,7 @@ def _solve(e,kind,tau=None,j=None,initial=None):
             d=z[:m.p]
             for mix in (1.,1.-1e-10,1.-1e-8,1.-1e-6,1.-1e-4,0.999,0.99,0.9,0.5,0.):
                 alt=initial+mix*(d-initial)
-                if e.accept(alt,tau if kind=="sign" else None):
+                if e.accept(alt,tau if kind in ("sign","functional") else None):
                     val=e.values(alt)[3] if kind=="threshold" else const+_dot(_vec(c),_vec(alt))
                     if val<best_u:best_d=alt;best_u=val
                     break

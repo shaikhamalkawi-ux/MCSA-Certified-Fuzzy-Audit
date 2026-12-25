@@ -52,3 +52,41 @@ See [C09 protocol implementation and source requirements](external_c09/README.md
 
 ## C10: stronger targeted audit
 The frozen C09 results stay intact. C10 evaluates seven envelope positions on all 15 previously audited engineering cohorts, 24 rule-count/ridge variants on six designated cohorts and four retrospective joint-conflict cases from two real apparatus sources. The 261 new compatibility decisions are exactly verified, independently replayed, and 45 previously verified endpoint decisions are reused rather than recomputed. All individual rows in each of four conflict cases are feasible independently; exact joint certificates remain empty. ARTS has cardinality-minimal two-row conflict support at three budgets, F16 has a six-row support (not asserted minimal). Neither larger budgets nor changing rule count proves causal/physical validity. See [C10 reproducibility instructions](external_c10/README.md), [public aggregates](docs/c10_summary.json), and the [application](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/). This is a secondary sensitivity analysis of existing records, not new independent acquisition.
+
+## Fixed-basis feature-effect audits (version 0.6.0)
+The original package now supports finite contrast extrema through
+`mcsa.audit_effect(model, epsilon, eta, phi0, phi1, h, tau=...)` and solver-free
+`mcsa.verify_effect`. The returned effect is a contrast of the represented
+fixed-feature endpoint arrays, not a certified causal effect or analytic
+derivative. The exact rational check encloses contrast-vector rounding. The
+old coordinate-sign and threshold certificate schema remains supported.
+Use `mcsa.core_sampling` for exact known-core coverage, stratified draws,
+contiguous windows, shifted phases and fractional-packing repair bounds.
+`mcsa.decision.decision` is a conservative reporting policy, not operational
+equipment control.
+
+### Independent engineering benchmark
+45 fixed-model/split cases (five maps; battery, hydraulic, PV), with all
+eligible audit records used in each gate. The accompanying web app is
+[Engineering feature effects](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/engineering.html).
+
+From a clean source checkout, Python 3.12 tested:
+```sh
+python -m pip install '.[benchmark]'
+python benchmark/download.py native
+python benchmark/prepare.py native work/task
+python benchmark/solar.py native work/task/solar.csv
+python benchmark/run.py work/task work/audits --fold-list 0 1 4
+python benchmark/run.py work/task work/audits --verify
+python benchmark/compare.py work/audits work/compare
+python benchmark/summarize.py work work/summary.json
+python benchmark/scaling.py work/audits work/scaling.csv
+python benchmark/synthetic_cores.py work/gold_cores.json
+```
+See `benchmark/PROTOCOL.md`, source hashes in `benchmark/source_manifest.csv`,
+and aggregate outcome JSON in `docs/engineering_summary.json`. Native data
+remain with their providers; the download script validates exact hashes.
+Benchmark aggregate release does not include private manuscript, raw data,
+private fitted arrays or per-case private exact certificates. The research
+archive contains certificates for local replay. The source package can be
+built as a wheel and installed locally; PyPI publication is not claimed.

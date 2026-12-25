@@ -1,0 +1,5128 @@
+{
+  "cases": [
+    {
+      "domain": "battery",
+      "fold": 0,
+      "family": "affine",
+      "p": 6,
+      "train_rows": 384,
+      "calibration_rows": 694,
+      "audit_rows": 937,
+      "grid_rows": 128,
+      "tau": [
+        0.39682445024367213,
+        2.5801218459044204
+      ],
+      "rmse": 0.07567696582255205,
+      "mae": 0.04494757784318824,
+      "nrmse": 0.26119585194767575,
+      "seconds": 0.3784585239991429,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.2373923172845112,
+          "threshold_upper": 1.2373923172895152,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.7541248885279,
+          "threshold_upper": 2.754124888532856,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0028228067584177,
+          "status": "POSITIVE",
+          "lower": 0.9771302986055997,
+          "upper": 1.0285153149112365,
+          "min_witness_upper": 0.9771302986081863,
+          "max_witness_lower": 1.028515314908677
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.04626509385200504,
+          "status": "POSITIVE",
+          "lower": 0.02424304474993975,
+          "upper": 0.06828714295408757,
+          "min_witness_upper": 0.024243659504464,
+          "max_witness_lower": 0.068287142950274
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0028228067584177,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.04626509385200504,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.39682445024367213,
+          "mandatory_singletons": 25,
+          "uniform_detection_lower": 0.9758565005367141
+        },
+        {
+          "tau": 2.5801218459044204,
+          "mandatory_singletons": 2,
+          "uniform_detection_lower": 0.2546771383484297
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SPARSE_MISSED_CONFLICT",
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SPARSE_MISSED_CONFLICT",
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 0,
+      "family": "hinge_spline",
+      "p": 21,
+      "train_rows": 384,
+      "calibration_rows": 694,
+      "audit_rows": 937,
+      "grid_rows": 128,
+      "tau": [
+        0.39682445024367213,
+        2.5801218459044204
+      ],
+      "rmse": 0.0685494375138091,
+      "mae": 0.041460961074183386,
+      "nrmse": 0.23659548896208016,
+      "seconds": 1.5059392839975771,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.140259201022957,
+          "threshold_upper": 1.1402592010279575,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.3657174824291975,
+          "threshold_upper": 2.365717482434199,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 0.9321841050639301,
+          "status": "POSITIVE",
+          "lower": 0.8309934103941214,
+          "upper": 1.0333747997337384,
+          "min_witness_upper": 0.8309934104013762,
+          "max_witness_lower": 1.0333747997208507
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.02305941764697973,
+          "status": "REVERSIBLE",
+          "lower": -0.001606007092360459,
+          "upper": 0.04772484230243364,
+          "min_witness_upper": -0.0016060060928908574,
+          "max_witness_lower": 0.04772484141818045
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 0.9321841050639301,
+          "status": "POSITIVE",
+          "lower": 0.8326240030256828,
+          "upper": 1.0317442071021772,
+          "min_witness_upper": 0.8326240030320384,
+          "max_witness_lower": 1.0317442070886207
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.02305941764697973,
+          "status": "REVERSIBLE",
+          "lower": -0.0006592384866475633,
+          "upper": 0.04677807378060472,
+          "min_witness_upper": -0.0006592384845276631,
+          "max_witness_lower": 0.04677807377795129
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.39682445024367213,
+          "mandatory_singletons": 30,
+          "uniform_detection_lower": 0.9886857415811371
+        },
+        {
+          "tau": 2.5801218459044204,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "REVERSIBLE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "WITHHOLD_DIRECTION",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 0,
+      "family": "quadratic",
+      "p": 11,
+      "train_rows": 384,
+      "calibration_rows": 694,
+      "audit_rows": 937,
+      "grid_rows": 128,
+      "tau": [
+        0.39682445024367213,
+        2.5801218459044204
+      ],
+      "rmse": 0.07598210380258551,
+      "mae": 0.046957194787739714,
+      "nrmse": 0.26224902280078993,
+      "seconds": 0.44340001700038556,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.1711058732353816,
+          "threshold_upper": 1.171105873240367,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.693263525569334,
+          "threshold_upper": 2.6932635255743342,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.020454711896287,
+          "status": "POSITIVE",
+          "lower": 0.982689975732151,
+          "upper": 1.0582194480604228,
+          "min_witness_upper": 0.9826899757360041,
+          "max_witness_lower": 1.0582194480566802
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.0582871715440896,
+          "status": "POSITIVE",
+          "lower": 0.003608034141875143,
+          "upper": 0.11296630894631642,
+          "min_witness_upper": 0.0036126226032479063,
+          "max_witness_lower": 0.11296630893993861
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.020454711896287,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.0582871715440896,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.39682445024367213,
+          "mandatory_singletons": 34,
+          "uniform_detection_lower": 0.9938500243796631
+        },
+        {
+          "tau": 2.5801218459044204,
+          "mandatory_singletons": 2,
+          "uniform_detection_lower": 0.2546771383484297
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SPARSE_MISSED_CONFLICT",
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SPARSE_MISSED_CONFLICT",
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 0,
+      "family": "rbf",
+      "p": 12,
+      "train_rows": 384,
+      "calibration_rows": 694,
+      "audit_rows": 937,
+      "grid_rows": 128,
+      "tau": [
+        0.39682445024367213,
+        2.5801218459044204
+      ],
+      "rmse": 0.07251363778887085,
+      "mae": 0.04282724236563621,
+      "nrmse": 0.25027775881634273,
+      "seconds": 0.5537730520009063,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.1625711707486237,
+          "threshold_upper": 1.1625711707536224,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.6681329931467657,
+          "threshold_upper": 2.6681329931517666,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0348404092675525,
+          "status": "POSITIVE",
+          "lower": 0.996551601900008,
+          "upper": 1.073129216635099,
+          "min_witness_upper": 0.9965516019046241,
+          "max_witness_lower": 1.0731292166321151
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.07467750209314185,
+          "status": "POSITIVE",
+          "lower": 0.022595445906538492,
+          "upper": 0.12675955827974186,
+          "min_witness_upper": 0.022595445913225626,
+          "max_witness_lower": 0.12675955827609728
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0348404092675525,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.07467750209314185,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.39682445024367213,
+          "mandatory_singletons": 41,
+          "uniform_detection_lower": 0.9978986701255061
+        },
+        {
+          "tau": 2.5801218459044204,
+          "mandatory_singletons": 2,
+          "uniform_detection_lower": 0.2546771383484297
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SPARSE_MISSED_CONFLICT",
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SPARSE_MISSED_CONFLICT",
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 0,
+      "family": "tsk",
+      "p": 18,
+      "train_rows": 384,
+      "calibration_rows": 694,
+      "audit_rows": 937,
+      "grid_rows": 128,
+      "tau": [
+        0.39682445024367213,
+        2.5801218459044204
+      ],
+      "rmse": 0.0800464362059276,
+      "mae": 0.0506330812789811,
+      "nrmse": 0.2762768944675624,
+      "seconds": 0.9075231580027321,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.2384502863776385,
+          "threshold_upper": 1.238450286382639,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.6424637860318936,
+          "threshold_upper": 2.642463786036893,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.090141184757495,
+          "status": "POSITIVE",
+          "lower": 1.0361163230138615,
+          "upper": 1.1441660465011305,
+          "min_witness_upper": 1.0361213374984313,
+          "max_witness_lower": 1.144166046495568
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.0884676852732419,
+          "status": "POSITIVE",
+          "lower": 0.033161748538023665,
+          "upper": 0.14377362200845872,
+          "min_witness_upper": 0.0331617485402879,
+          "max_witness_lower": 0.14377362200054822
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.090141184757495,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.0884676852732419,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.39682445024367213,
+          "mandatory_singletons": 48,
+          "uniform_detection_lower": 0.9992885222813693
+        },
+        {
+          "tau": 2.5801218459044204,
+          "mandatory_singletons": 2,
+          "uniform_detection_lower": 0.2546771383484297
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SPARSE_MISSED_CONFLICT",
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SPARSE_MISSED_CONFLICT",
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 1,
+      "family": "affine",
+      "p": 6,
+      "train_rows": 384,
+      "calibration_rows": 683,
+      "audit_rows": 694,
+      "grid_rows": 128,
+      "tau": [
+        0.5476680149187206,
+        2.751691024339103
+      ],
+      "rmse": 0.08455802508898268,
+      "mae": 0.046782224158990526,
+      "nrmse": 0.28581351847662445,
+      "seconds": 0.5141911629980314,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.9952627159375151,
+          "threshold_upper": 1.995262715942452,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.461073459557735,
+          "threshold_upper": 2.4610734599364443,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0441118801507219,
+          "status": "POSITIVE",
+          "lower": 1.0222699614126447,
+          "upper": 1.065953798888799,
+          "min_witness_upper": 1.0222699614150468,
+          "max_witness_lower": 1.0659537988868335
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.04042488798280333,
+          "status": "POSITIVE",
+          "lower": 0.014320252791600494,
+          "upper": 0.06652952317399692,
+          "min_witness_upper": 0.014320252795206634,
+          "max_witness_lower": 0.066529523172361
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0441118801507219,
+          "status": "POSITIVE",
+          "lower": 1.0223061354687928,
+          "upper": 1.065917624832651,
+          "min_witness_upper": 1.0223061354710496,
+          "max_witness_lower": 1.0659176248305475
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.04042488798280333,
+          "status": "POSITIVE",
+          "lower": 0.01432025279160944,
+          "upper": 0.06652952317400403,
+          "min_witness_upper": 0.014320252794320748,
+          "max_witness_lower": 0.06652952317147509
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.5476680149187206,
+          "mandatory_singletons": 28,
+          "uniform_detection_lower": 0.997078047191459
+        },
+        {
+          "tau": 2.751691024339103,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 1,
+      "family": "hinge_spline",
+      "p": 21,
+      "train_rows": 384,
+      "calibration_rows": 683,
+      "audit_rows": 694,
+      "grid_rows": 128,
+      "tau": [
+        0.5476680149187206,
+        2.751691024339103
+      ],
+      "rmse": 0.07745676046964482,
+      "mae": 0.04004173665228516,
+      "nrmse": 0.2618106231352222,
+      "seconds": 1.325669576999644,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.483344727782332,
+          "threshold_upper": 1.483344727787331,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.549308588173549,
+          "threshold_upper": 2.5493085881785524,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 0.93801481536456,
+          "status": "POSITIVE",
+          "lower": 0.825149306309322,
+          "upper": 1.0508803244197622,
+          "min_witness_upper": 0.8251493063185149,
+          "max_witness_lower": 1.0508803244065958
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": -0.04243642498688849,
+          "status": "REVERSIBLE",
+          "lower": -0.15983643643476714,
+          "upper": 0.0749635864902891,
+          "min_witness_upper": -0.15983631377209614,
+          "max_witness_lower": 0.07496358635914659
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 0.93801481536456,
+          "status": "POSITIVE",
+          "lower": 0.8276071526710508,
+          "upper": 1.04842247805802,
+          "min_witness_upper": 0.8276071526826608,
+          "max_witness_lower": 1.0484224780475984
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": -0.04243642498688849,
+          "status": "REVERSIBLE",
+          "lower": -0.1515278887133547,
+          "upper": 0.06665503873957762,
+          "min_witness_upper": -0.15152788870117087,
+          "max_witness_lower": 0.0666550387269588
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.5476680149187206,
+          "mandatory_singletons": 27,
+          "uniform_detection_lower": 0.9963841511627146
+        },
+        {
+          "tau": 2.751691024339103,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "REVERSIBLE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "WITHHOLD_DIRECTION",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 1,
+      "family": "quadratic",
+      "p": 11,
+      "train_rows": 384,
+      "calibration_rows": 683,
+      "audit_rows": 694,
+      "grid_rows": 128,
+      "tau": [
+        0.5476680149187206,
+        2.751691024339103
+      ],
+      "rmse": 0.08140090927406833,
+      "mae": 0.04339741993106403,
+      "nrmse": 0.2751421909669138,
+      "seconds": 0.6740721269998176,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.8607727362805266,
+          "threshold_upper": 1.8607727362855264,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.52360108857995,
+          "threshold_upper": 2.523601088584952,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0883797752803481,
+          "status": "POSITIVE",
+          "lower": 1.0466112221453405,
+          "upper": 1.130148328415356,
+          "min_witness_upper": 1.0466112221496457,
+          "max_witness_lower": 1.1297558512326387
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.08651901700648887,
+          "status": "POSITIVE",
+          "lower": 0.019535391755599853,
+          "upper": 0.1535026422573954,
+          "min_witness_upper": 0.019535391766546967,
+          "max_witness_lower": 0.15350264225490404
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0883797752803481,
+          "status": "POSITIVE",
+          "lower": 1.0478211153745505,
+          "upper": 1.1289384351861684,
+          "min_witness_upper": 1.0478211153796613,
+          "max_witness_lower": 1.128938435183129
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.08651901700648887,
+          "status": "POSITIVE",
+          "lower": 0.0216181150648436,
+          "upper": 0.15141991894813978,
+          "min_witness_upper": 0.021618115071573143,
+          "max_witness_lower": 0.15141991894186452
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.5476680149187206,
+          "mandatory_singletons": 27,
+          "uniform_detection_lower": 0.9963841511627146
+        },
+        {
+          "tau": 2.751691024339103,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 1,
+      "family": "rbf",
+      "p": 12,
+      "train_rows": 384,
+      "calibration_rows": 683,
+      "audit_rows": 694,
+      "grid_rows": 128,
+      "tau": [
+        0.5476680149187206,
+        2.751691024339103
+      ],
+      "rmse": 0.07971988982142522,
+      "mae": 0.03830715241343913,
+      "nrmse": 0.2694601982301868,
+      "seconds": 0.8620269189996179,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.9519776449092556,
+          "threshold_upper": 1.9519776449142574,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.444904665521765,
+          "threshold_upper": 2.444904665526768,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0773193541450106,
+          "status": "POSITIVE",
+          "lower": 1.0379468123049207,
+          "upper": 1.1166918959851013,
+          "min_witness_upper": 1.0379468123098852,
+          "max_witness_lower": 1.1166918959823893
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.1143194459713468,
+          "status": "POSITIVE",
+          "lower": 0.07190209365370923,
+          "upper": 0.15673679828898773,
+          "min_witness_upper": 0.07190209365888967,
+          "max_witness_lower": 0.15673679828594822
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0773193541450106,
+          "status": "POSITIVE",
+          "lower": 1.0379468123049207,
+          "upper": 1.116691895985101,
+          "min_witness_upper": 1.0379468123106323,
+          "max_witness_lower": 1.1166918959829517
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.1143194459713468,
+          "status": "POSITIVE",
+          "lower": 0.07190209365370916,
+          "upper": 0.1567367982889878,
+          "min_witness_upper": 0.07190209365836572,
+          "max_witness_lower": 0.1567367982852089
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.5476680149187206,
+          "mandatory_singletons": 28,
+          "uniform_detection_lower": 0.997078047191459
+        },
+        {
+          "tau": 2.751691024339103,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 1,
+      "family": "tsk",
+      "p": 18,
+      "train_rows": 384,
+      "calibration_rows": 683,
+      "audit_rows": 694,
+      "grid_rows": 128,
+      "tau": [
+        0.5476680149187206,
+        2.751691024339103
+      ],
+      "rmse": 0.08065353894122514,
+      "mae": 0.03937420035324897,
+      "nrmse": 0.27261601389253,
+      "seconds": 1.2707722099985403,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.9283193746177594,
+          "threshold_upper": 1.928319374622759,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.5170276085392307,
+          "threshold_upper": 2.5170276085442307,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0721074934725614,
+          "status": "POSITIVE",
+          "lower": 1.0098015990953693,
+          "upper": 1.134413387849752,
+          "min_witness_upper": 1.0098015991026292,
+          "max_witness_lower": 1.1344133878442966
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.10265770672323779,
+          "status": "POSITIVE",
+          "lower": 0.03236536091440274,
+          "upper": 0.17295005253207127,
+          "min_witness_upper": 0.032365360926547654,
+          "max_witness_lower": 0.17295005252463583
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0721074934725614,
+          "status": "POSITIVE",
+          "lower": 1.0105701352599177,
+          "upper": 1.1336448516852013,
+          "min_witness_upper": 1.010570135266576,
+          "max_witness_lower": 1.1336448516795563
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.10265770672323779,
+          "status": "POSITIVE",
+          "lower": 0.03274702986819369,
+          "upper": 0.17256838357828094,
+          "min_witness_upper": 0.03274702987952165,
+          "max_witness_lower": 0.17256838356478998
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.5476680149187206,
+          "mandatory_singletons": 28,
+          "uniform_detection_lower": 0.997078047191459
+        },
+        {
+          "tau": 2.751691024339103,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 4,
+      "family": "affine",
+      "p": 6,
+      "train_rows": 384,
+      "calibration_rows": 667,
+      "audit_rows": 705,
+      "grid_rows": 128,
+      "tau": [
+        0.47026915078673437,
+        3.3277392054043413
+      ],
+      "rmse": 0.08121724399859478,
+      "mae": 0.04576601337718633,
+      "nrmse": 0.2703786281375357,
+      "seconds": 0.5286389680004504,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.4120250400965826,
+          "threshold_upper": 1.4120250401015833,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.9367588472622286,
+          "threshold_upper": 2.9367588472672295,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0500372799164963,
+          "status": "POSITIVE",
+          "lower": 1.0251324971429465,
+          "upper": 1.0749420626900457,
+          "min_witness_upper": 1.0251324971454459,
+          "max_witness_lower": 1.074942062687546
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.055441455910368684,
+          "status": "POSITIVE",
+          "lower": 0.03145570298647546,
+          "upper": 0.07942720883425985,
+          "min_witness_upper": 0.03145570299044482,
+          "max_witness_lower": 0.07942720874998352
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0500372799164963,
+          "status": "POSITIVE",
+          "lower": 1.029638607848828,
+          "upper": 1.070435951984165,
+          "min_witness_upper": 1.0296406477160434,
+          "max_witness_lower": 1.070435951982116
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.055441455910368684,
+          "status": "POSITIVE",
+          "lower": 0.03260222779672746,
+          "upper": 0.07828068402399165,
+          "min_witness_upper": 0.03260222779904502,
+          "max_witness_lower": 0.07828068402169239
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.47026915078673437,
+          "mandatory_singletons": 27,
+          "uniform_detection_lower": 0.9960070327569085
+        },
+        {
+          "tau": 3.3277392054043413,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 4,
+      "family": "hinge_spline",
+      "p": 21,
+      "train_rows": 384,
+      "calibration_rows": 667,
+      "audit_rows": 705,
+      "grid_rows": 128,
+      "tau": [
+        0.47026915078673437,
+        3.3277392054043413
+      ],
+      "rmse": 0.07412700651777282,
+      "mae": 0.038390975720525654,
+      "nrmse": 0.24677466684986696,
+      "seconds": 1.6050938699991093,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.3331767794025275,
+          "threshold_upper": 1.3331767794075335,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.9709304839093758,
+          "threshold_upper": 2.9709304839143744,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.018125294708167,
+          "status": "POSITIVE",
+          "lower": 0.9177100731199045,
+          "upper": 1.1185405162905566,
+          "min_witness_upper": 0.9177100731534205,
+          "max_witness_lower": 1.118540516240305
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": -0.03762526556147139,
+          "status": "REVERSIBLE",
+          "lower": -0.15218755468697842,
+          "upper": 0.07693702356403556,
+          "min_witness_upper": -0.15218755467788853,
+          "max_witness_lower": 0.07693702355024705
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.018125294708167,
+          "status": "POSITIVE",
+          "lower": 0.9187707405632785,
+          "upper": 1.1174798488530557,
+          "min_witness_upper": 0.9187707405732127,
+          "max_witness_lower": 1.1174798478603172
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": -0.03762526556147139,
+          "status": "REVERSIBLE",
+          "lower": -0.15090685890682295,
+          "upper": 0.07565632778387693,
+          "min_witness_upper": -0.15090685889547842,
+          "max_witness_lower": 0.07565632777248879
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.47026915078673437,
+          "mandatory_singletons": 19,
+          "uniform_detection_lower": 0.9789663485880356
+        },
+        {
+          "tau": 3.3277392054043413,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "REVERSIBLE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "WITHHOLD_DIRECTION",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 4,
+      "family": "quadratic",
+      "p": 11,
+      "train_rows": 384,
+      "calibration_rows": 667,
+      "audit_rows": 705,
+      "grid_rows": 128,
+      "tau": [
+        0.47026915078673437,
+        3.3277392054043413
+      ],
+      "rmse": 0.07772916995977455,
+      "mae": 0.04412514827673437,
+      "nrmse": 0.258766553816537,
+      "seconds": 0.8829395579996344,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.3028718635184706,
+          "threshold_upper": 1.3028718635234715,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.9122333608217246,
+          "threshold_upper": 2.912233360826725,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.105616468263861,
+          "status": "POSITIVE",
+          "lower": 1.0607168618611802,
+          "upper": 1.1505160746665508,
+          "min_witness_upper": 1.0607168618648104,
+          "max_witness_lower": 1.1505160746611802
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.12937814981028817,
+          "status": "POSITIVE",
+          "lower": 0.061648985790632924,
+          "upper": 0.1971073138299437,
+          "min_witness_upper": 0.0616489857976592,
+          "max_witness_lower": 0.19710731382330748
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.105616468263861,
+          "status": "POSITIVE",
+          "lower": 1.0617888284323718,
+          "upper": 1.149444108095335,
+          "min_witness_upper": 1.0617888284375268,
+          "max_witness_lower": 1.1494441080916882
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.12937814981028817,
+          "status": "POSITIVE",
+          "lower": 0.06252237196486007,
+          "upper": 0.19623392765565317,
+          "min_witness_upper": 0.0625223719707098,
+          "max_witness_lower": 0.19623392764800335
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.47026915078673437,
+          "mandatory_singletons": 20,
+          "uniform_detection_lower": 0.9828909949156324
+        },
+        {
+          "tau": 3.3277392054043413,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 4,
+      "family": "rbf",
+      "p": 12,
+      "train_rows": 384,
+      "calibration_rows": 667,
+      "audit_rows": 705,
+      "grid_rows": 128,
+      "tau": [
+        0.47026915078673437,
+        3.3277392054043413
+      ],
+      "rmse": 0.07823927071676394,
+      "mae": 0.04069149879743287,
+      "nrmse": 0.2604647195766199,
+      "seconds": 1.084252753000328,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.237539547573641,
+          "threshold_upper": 1.237539547578642,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.988229647170157,
+          "threshold_upper": 2.98822964717016,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.1122202991523709,
+          "status": "POSITIVE",
+          "lower": 1.0743022744691442,
+          "upper": 1.1501383238355973,
+          "min_witness_upper": 1.0743022744724344,
+          "max_witness_lower": 1.1501383238313054
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.13134697452798164,
+          "status": "POSITIVE",
+          "lower": 0.08787604895807526,
+          "upper": 0.17481790009789272,
+          "min_witness_upper": 0.08787604896468483,
+          "max_witness_lower": 0.17481790009588574
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.1122202991523709,
+          "status": "POSITIVE",
+          "lower": 1.0752661999814463,
+          "upper": 1.149174398323295,
+          "min_witness_upper": 1.0752661999848723,
+          "max_witness_lower": 1.1296725711229547
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.13134697452798164,
+          "status": "POSITIVE",
+          "lower": 0.09050570354184768,
+          "upper": 0.17218824551411682,
+          "min_witness_upper": 0.09050570354586078,
+          "max_witness_lower": 0.17218824550996487
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.47026915078673437,
+          "mandatory_singletons": 23,
+          "uniform_detection_lower": 0.9908107440463281
+        },
+        {
+          "tau": 3.3277392054043413,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "battery",
+      "fold": 4,
+      "family": "tsk",
+      "p": 18,
+      "train_rows": 384,
+      "calibration_rows": 667,
+      "audit_rows": 705,
+      "grid_rows": 128,
+      "tau": [
+        0.47026915078673437,
+        3.3277392054043413
+      ],
+      "rmse": 0.08113804329953034,
+      "mae": 0.047192669864534194,
+      "nrmse": 0.27011496274695745,
+      "seconds": 1.6703184910002165,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.2748707264306582,
+          "threshold_upper": 1.2748707264356578,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.962310949268585,
+          "threshold_upper": 2.962310949273585,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0632015497744125,
+          "status": "POSITIVE",
+          "lower": 1.011258449332076,
+          "upper": 1.11514465021675,
+          "min_witness_upper": 1.011258449337812,
+          "max_witness_lower": 1.1151389155394145
+        },
+        {
+          "scope": "grid",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.11300904755462264,
+          "status": "POSITIVE",
+          "lower": 0.04826615457041708,
+          "upper": 0.17775194053882895,
+          "min_witness_upper": 0.04826615457555678,
+          "max_witness_lower": 0.17767536392121305
+        },
+        {
+          "scope": "full",
+          "feature": "previous_capacity_Ah",
+          "supported": true,
+          "nominal": 1.0632015497744125,
+          "status": "POSITIVE",
+          "lower": 1.012326216289645,
+          "upper": 1.114076883259182,
+          "min_witness_upper": 1.012326216294775,
+          "max_witness_lower": 1.114076883254348
+        },
+        {
+          "scope": "full",
+          "feature": "discharge_throughput_Ah",
+          "supported": true,
+          "nominal": 0.11300904755462264,
+          "status": "POSITIVE",
+          "lower": 0.049320639564287186,
+          "upper": 0.17669745554495953,
+          "min_witness_upper": 0.04932063956879951,
+          "max_witness_lower": 0.17669745553755437
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.47026915078673437,
+          "mandatory_singletons": 27,
+          "uniform_detection_lower": 0.9960070327569085
+        },
+        {
+          "tau": 3.3277392054043413,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "previous_capacity_Ah",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "previous_capacity_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "discharge_throughput_Ah",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 0,
+      "family": "affine",
+      "p": 4,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        6.280225467162434,
+        13.228284871058928
+      ],
+      "rmse": 123.6851763371441,
+      "mae": 69.10856418783375,
+      "nrmse": 2.852772274721912,
+      "seconds": 0.19455650500094634,
+      "states": {
+        "grid": {
+          "threshold_lower": 13.28541685491752,
+          "threshold_upper": 13.285416854921868,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 13.285487828429273,
+          "threshold_upper": 13.285487828433652,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.27257755034788095,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.2524605678749763,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.27257755034788095,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.2524605678749763,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 6.280225467162434,
+          "mandatory_singletons": 7,
+          "uniform_detection_lower": 0.9110427178108169
+        },
+        {
+          "tau": 13.228284871058928,
+          "mandatory_singletons": 1,
+          "uniform_detection_lower": 0.29024943310657597
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "NEGATIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "temp_degC",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 0,
+      "family": "hinge_spline",
+      "p": 13,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        6.280225467162434,
+        13.228284871058928
+      ],
+      "rmse": 119.96516728922411,
+      "mae": 64.55843728792807,
+      "nrmse": 2.7669710575680195,
+      "seconds": 0.7606648069995572,
+      "states": {
+        "grid": {
+          "threshold_lower": 13.149686499482005,
+          "threshold_upper": 13.149686499491636,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 13.149715527598774,
+          "threshold_upper": 13.149715527603298,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.34565324544540105,
+          "status": "NEGATIVE",
+          "lower": -0.4408502566481117,
+          "upper": -0.25045623424269947,
+          "min_witness_upper": -0.4408502566391256,
+          "max_witness_lower": -0.25045623425268904
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.2669477045651338,
+          "status": "NEGATIVE",
+          "lower": -1.3262764257147792,
+          "upper": -1.2076189834154634,
+          "min_witness_upper": -1.3262764257097288,
+          "max_witness_lower": -1.2076189834219682
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.34565324544540105,
+          "status": "NEGATIVE",
+          "lower": -0.44085025664809285,
+          "upper": -0.25045623424270186,
+          "min_witness_upper": -0.4408502566390768,
+          "max_witness_lower": -0.25045623425269475
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.2669477045651338,
+          "status": "NEGATIVE",
+          "lower": -1.326271875092579,
+          "upper": -1.2076235340376587,
+          "min_witness_upper": -1.326271875087457,
+          "max_witness_lower": -1.2076235340440669
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 6.280225467162434,
+          "mandatory_singletons": 7,
+          "uniform_detection_lower": 0.9110427178108169
+        },
+        {
+          "tau": 13.228284871058928,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "NEGATIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "temp_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 0,
+      "family": "quadratic",
+      "p": 7,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        6.280225467162434,
+        13.228284871058928
+      ],
+      "rmse": 125.90723737872605,
+      "mae": 74.4165322512137,
+      "nrmse": 2.9040236398401182,
+      "seconds": 0.2305827300006058,
+      "states": {
+        "grid": {
+          "threshold_lower": 13.363412747038637,
+          "threshold_upper": 13.363412747043403,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 13.36354033981564,
+          "threshold_upper": 13.363540339820414,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.2867069326379857,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.2340663515460157,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.2867069326379857,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.2340663515460157,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 6.280225467162434,
+          "mandatory_singletons": 13,
+          "uniform_detection_lower": 0.9892296942626183
+        },
+        {
+          "tau": 13.228284871058928,
+          "mandatory_singletons": 1,
+          "uniform_detection_lower": 0.29024943310657597
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "NEGATIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "temp_degC",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 0,
+      "family": "rbf",
+      "p": 10,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        6.280225467162434,
+        13.228284871058928
+      ],
+      "rmse": 121.24839504410726,
+      "mae": 62.42182829289426,
+      "nrmse": 2.7965684326916618,
+      "seconds": 0.6788428319996456,
+      "states": {
+        "grid": {
+          "threshold_lower": 13.188855222062307,
+          "threshold_upper": 13.1888552220678,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 13.1889120020328,
+          "threshold_upper": 13.188912002037856,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.290831283401225,
+          "status": "NEGATIVE",
+          "lower": -0.3367474898384913,
+          "upper": -0.24265541701365995,
+          "min_witness_upper": -0.3367474898341972,
+          "max_witness_lower": -0.24265541701827884
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.2927166099980454,
+          "status": "NEGATIVE",
+          "lower": -1.3454707447563223,
+          "upper": -1.238254429909404,
+          "min_witness_upper": -1.3454707447519754,
+          "max_witness_lower": -1.2382544299155145
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.290831283401225,
+          "status": "NEGATIVE",
+          "lower": -0.33611811744448095,
+          "upper": -0.2469742993265118,
+          "min_witness_upper": -0.33611811743983694,
+          "max_witness_lower": -0.2469742993303883
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.2927166099980454,
+          "status": "NEGATIVE",
+          "lower": -1.345190548133199,
+          "upper": -1.243452702069478,
+          "min_witness_upper": -1.345190548128571,
+          "max_witness_lower": -1.2434527020746615
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 6.280225467162434,
+          "mandatory_singletons": 7,
+          "uniform_detection_lower": 0.9110427178108169
+        },
+        {
+          "tau": 13.228284871058928,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "NEGATIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "temp_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 0,
+      "family": "tsk",
+      "p": 12,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        6.280225467162434,
+        13.228284871058928
+      ],
+      "rmse": 122.65616928583802,
+      "mae": 64.2420688662618,
+      "nrmse": 2.8290384460336817,
+      "seconds": 0.2754830569974729,
+      "states": {
+        "grid": {
+          "threshold_lower": 13.300918925248936,
+          "threshold_upper": 13.300918925253939,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 13.300918925248936,
+          "threshold_upper": 13.300918925253937,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.27181901927347923,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.1440748987085645,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.27181901927347923,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.1440748987085645,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 6.280225467162434,
+          "mandatory_singletons": 7,
+          "uniform_detection_lower": 0.9110427178108169
+        },
+        {
+          "tau": 13.228284871058928,
+          "mandatory_singletons": 1,
+          "uniform_detection_lower": 0.29024943310657597
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "NEGATIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "temp_degC",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 1,
+      "family": "affine",
+      "p": 4,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        0.8827623234652607,
+        1.0199405345485797
+      ],
+      "rmse": 91.00978450158509,
+      "mae": 61.2445749606972,
+      "nrmse": 1.2540527149613867,
+      "seconds": 0.11042488599923672,
+      "states": {
+        "grid": {
+          "threshold_lower": 5.960458043020581,
+          "threshold_upper": 5.960458043020582,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 6.333359555928925,
+          "threshold_upper": 6.333359555928926,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": 0.10351362886894025,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.69557409534331,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": 0.10351362886894025,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.69557409534331,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.8827623234652607,
+          "mandatory_singletons": 170,
+          "uniform_detection_lower": 1.0
+        },
+        {
+          "tau": 1.0199405345485797,
+          "mandatory_singletons": 150,
+          "uniform_detection_lower": 1.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "temp_degC",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 1,
+      "family": "hinge_spline",
+      "p": 13,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        0.8827623234652607,
+        1.0199405345485797
+      ],
+      "rmse": 64.47003318579726,
+      "mae": 39.950760537216304,
+      "nrmse": 0.8883530555870248,
+      "seconds": 0.28916125500109047,
+      "states": {
+        "grid": {
+          "threshold_lower": 4.512438712971382,
+          "threshold_upper": 4.51243871297638,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 6.366581005955406,
+          "threshold_upper": 6.36658100595541,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.4686126101567423,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.5082969106598185,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.4686126101567423,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.5082969106598185,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.8827623234652607,
+          "mandatory_singletons": 71,
+          "uniform_detection_lower": 0.9999999999981076
+        },
+        {
+          "tau": 1.0199405345485797,
+          "mandatory_singletons": 40,
+          "uniform_detection_lower": 0.999999492442258
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "NEGATIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "temp_degC",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 1,
+      "family": "quadratic",
+      "p": 7,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        0.8827623234652607,
+        1.0199405345485797
+      ],
+      "rmse": 68.61232331907672,
+      "mae": 41.274186557184386,
+      "nrmse": 0.9454309864517704,
+      "seconds": 0.1900218880000466,
+      "states": {
+        "grid": {
+          "threshold_lower": 4.89348306975505,
+          "threshold_upper": 4.893483069760077,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 6.566836172619614,
+          "threshold_upper": 6.566836172624616,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.3420851751282411,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.1458711263662473,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.3420851751282411,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.1458711263662473,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.8827623234652607,
+          "mandatory_singletons": 69,
+          "uniform_detection_lower": 0.9999999999955952
+        },
+        {
+          "tau": 1.0199405345485797,
+          "mandatory_singletons": 56,
+          "uniform_detection_lower": 0.9999999990649576
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "NEGATIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "temp_degC",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 1,
+      "family": "rbf",
+      "p": 10,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        0.8827623234652607,
+        1.0199405345485797
+      ],
+      "rmse": 61.45640366425784,
+      "mae": 33.78112769884939,
+      "nrmse": 0.84682729762516,
+      "seconds": 0.24044122800114565,
+      "states": {
+        "grid": {
+          "threshold_lower": 4.437644931749138,
+          "threshold_upper": 4.43764493174914,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 6.680807523575536,
+          "threshold_upper": 6.680807523580539,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": 0.36237766886836664,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.1915911766507508,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": 0.36237766886836664,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.1915911766507508,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.8827623234652607,
+          "mandatory_singletons": 39,
+          "uniform_detection_lower": 0.9999992553349917
+        },
+        {
+          "tau": 1.0199405345485797,
+          "mandatory_singletons": 33,
+          "uniform_detection_lower": 0.999992749726131
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "temp_degC",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 1,
+      "family": "tsk",
+      "p": 12,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        0.8827623234652607,
+        1.0199405345485797
+      ],
+      "rmse": 60.03379254674429,
+      "mae": 28.9416796577272,
+      "nrmse": 0.8272246873781149,
+      "seconds": 0.2824415430004592,
+      "states": {
+        "grid": {
+          "threshold_lower": 4.7313142709177525,
+          "threshold_upper": 4.731314270922752,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 6.273298059002438,
+          "threshold_upper": 6.273298059002441,
+          "gates": [
+            "EMPTY",
+            "EMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.08834038614118311,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.0977440861783252,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.08834038614118311,
+          "status": "WITHHELD"
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -1.0977440861783252,
+          "status": "WITHHELD"
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.8827623234652607,
+          "mandatory_singletons": 42,
+          "uniform_detection_lower": 0.9999997650298773
+        },
+        {
+          "tau": 1.0199405345485797,
+          "mandatory_singletons": 36,
+          "uniform_detection_lower": 0.9999976644948118
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "REVERSIBLE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        },
+        {
+          "feature": "temp_degC",
+          "action": "WITHHOLD_REVIEW",
+          "flags": [
+            "SINGLETON_EXCLUSION"
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 4,
+      "family": "affine",
+      "p": 4,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        1.1063612004747814,
+        1.3861092317618335
+      ],
+      "rmse": 57.03018136678167,
+      "mae": 47.967943106880796,
+      "nrmse": 0.631692829213072,
+      "seconds": 0.3056633870000951,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.1975270091074008,
+          "threshold_upper": 1.197527009112401,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 1.1975270091074008,
+          "threshold_upper": 1.1975270091074013,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": 0.008459555293429583,
+          "status": "REVERSIBLE",
+          "lower": -0.028513571259842746,
+          "upper": 0.045432681846705916,
+          "min_witness_upper": -0.028509873947186414,
+          "max_witness_lower": 0.0454326818430036
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.23330706335532672,
+          "status": "NEGATIVE",
+          "lower": -0.27756678385246303,
+          "upper": -0.18904734285819305,
+          "min_witness_upper": -0.2775667395927316,
+          "max_witness_lower": -0.18904738711792185
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": 0.008459555293429583,
+          "status": "UNRESOLVED",
+          "lower": -0.028513571259842746,
+          "upper": 0.045432681846705916,
+          "min_witness_upper": 0.008459555293429583,
+          "max_witness_lower": 0.0454326818430036
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.23330706335532672,
+          "status": "NEGATIVE",
+          "lower": -0.27749477609438644,
+          "upper": -0.18911935061626994,
+          "min_witness_upper": -0.23330706335532556,
+          "max_witness_lower": -0.1891193510581555
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 1.1063612004747814,
+          "mandatory_singletons": 18,
+          "uniform_detection_lower": 0.9981959487558587
+        },
+        {
+          "tau": 1.3861092317618335,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "REVERSIBLE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "ABSTAIN_NUMERICAL",
+          "flags": []
+        },
+        {
+          "feature": "temp_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 4,
+      "family": "hinge_spline",
+      "p": 13,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        1.1063612004747814,
+        1.3861092317618335
+      ],
+      "rmse": 39.14049598518737,
+      "mae": 37.20498294317168,
+      "nrmse": 0.43353834852237233,
+      "seconds": 0.5646131069988769,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.6275329397459652,
+          "threshold_upper": 0.6275329397509654,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.6324168934560032,
+          "threshold_upper": 0.6324168934610042,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.23498063403091096,
+          "status": "NEGATIVE",
+          "lower": -0.3572272312168753,
+          "upper": -0.11273403684488026,
+          "min_witness_upper": -0.3572263528986416,
+          "max_witness_lower": -0.11273403686855382
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.7357816161732573,
+          "status": "NEGATIVE",
+          "lower": -0.8584307510513182,
+          "upper": -0.6131324812952145,
+          "min_witness_upper": -0.8584306935018963,
+          "max_witness_lower": -0.6131324813140083
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.23498063403091096,
+          "status": "NEGATIVE",
+          "lower": -0.3572272312168789,
+          "upper": -0.11273403684492285,
+          "min_witness_upper": -0.3572226056899514,
+          "max_witness_lower": -0.11273403686480661
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.7357816161732573,
+          "status": "NEGATIVE",
+          "lower": -0.8584307510513182,
+          "upper": -0.6131324812952145,
+          "min_witness_upper": -0.8584292964502617,
+          "max_witness_lower": -0.6131324813183087
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 1.1063612004747814,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        },
+        {
+          "tau": 1.3861092317618335,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "NEGATIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "temp_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 4,
+      "family": "quadratic",
+      "p": 7,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        1.1063612004747814,
+        1.3861092317618335
+      ],
+      "rmse": 49.01795200684549,
+      "mae": 45.14780160001073,
+      "nrmse": 0.542945648134841,
+      "seconds": 0.3858768850004708,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.1159974603829466,
+          "threshold_upper": 1.1159974603879468,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 1.1730895545743478,
+          "threshold_upper": 1.1730895545793478,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.24137870773337178,
+          "status": "NEGATIVE",
+          "lower": -0.2804962464522024,
+          "upper": -0.20226116901454755,
+          "min_witness_upper": -0.28049624644634547,
+          "max_witness_lower": -0.20226315860212338
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.44501059962356193,
+          "status": "NEGATIVE",
+          "lower": -0.49189946871966544,
+          "upper": -0.39812173052745725,
+          "min_witness_upper": -0.4918994687129692,
+          "max_witness_lower": -0.3981244210991788
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.24137870773337178,
+          "status": "NEGATIVE",
+          "lower": -0.2804962464522024,
+          "upper": -0.2022611690145387,
+          "min_witness_upper": -0.2804962464477618,
+          "max_witness_lower": -0.2022611690179701
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.44501059962356193,
+          "status": "NEGATIVE",
+          "lower": -0.49189946871966544,
+          "upper": -0.39812173052745703,
+          "min_witness_upper": -0.491899468715038,
+          "max_witness_lower": -0.3981217305322268
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 1.1063612004747814,
+          "mandatory_singletons": 5,
+          "uniform_detection_lower": 0.8215698830322724
+        },
+        {
+          "tau": 1.3861092317618335,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "NEGATIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "temp_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 4,
+      "family": "rbf",
+      "p": 10,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        1.1063612004747814,
+        1.3861092317618335
+      ],
+      "rmse": 68.47258729461723,
+      "mae": 67.41609389310685,
+      "nrmse": 0.7584342422742096,
+      "seconds": 0.5597828190002474,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.9424215656242169,
+          "threshold_upper": 0.942421565629217,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.9647497052573765,
+          "threshold_upper": 0.9647497052573785,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": 0.13673783653643112,
+          "status": "POSITIVE",
+          "lower": 0.07717079970987603,
+          "upper": 0.1963048733629354,
+          "min_witness_upper": 0.0771707997157292,
+          "max_witness_lower": 0.1962987504342897
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.4045808945421128,
+          "status": "NEGATIVE",
+          "lower": -0.46789000091047794,
+          "upper": -0.3412717881737788,
+          "min_witness_upper": -0.46789000090422833,
+          "max_witness_lower": -0.34127825296187253
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": 0.13673783653643112,
+          "status": "POSITIVE",
+          "lower": 0.07717845540579937,
+          "upper": 0.1962972176669994,
+          "min_witness_upper": 0.07717845541396921,
+          "max_witness_lower": 0.1962972176631414
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.4045808945421128,
+          "status": "NEGATIVE",
+          "lower": -0.46785985711528827,
+          "upper": -0.3413019319689533,
+          "min_witness_upper": -0.4678598571067979,
+          "max_witness_lower": -0.3413019319731915
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 1.1063612004747814,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        },
+        {
+          "tau": 1.3861092317618335,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "temp_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "hydraulic",
+      "fold": 4,
+      "family": "tsk",
+      "p": 12,
+      "train_rows": 384,
+      "calibration_rows": 441,
+      "audit_rows": 441,
+      "grid_rows": 128,
+      "tau": [
+        1.1063612004747814,
+        1.3861092317618335
+      ],
+      "rmse": 43.46322706757397,
+      "mae": 35.93763266145266,
+      "nrmse": 0.48141892967988886,
+      "seconds": 0.8362969680019887,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.9935557931622947,
+          "threshold_upper": 0.9935557931672884,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.9935557931622947,
+          "threshold_upper": 0.9935557931672948,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.05653003011125548,
+          "status": "REVERSIBLE",
+          "lower": -0.17431747525385913,
+          "upper": 0.061257415031349724,
+          "min_witness_upper": -0.17431747523848215,
+          "max_witness_lower": 0.06125741502316891
+        },
+        {
+          "scope": "grid",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.5457856106109427,
+          "status": "NEGATIVE",
+          "lower": -0.6235463871267116,
+          "upper": -0.4680248340951923,
+          "min_witness_upper": -0.6235463871148826,
+          "max_witness_lower": -0.4680248340989954
+        },
+        {
+          "scope": "full",
+          "feature": "pressure_bar",
+          "supported": true,
+          "nominal": -0.05653003011125548,
+          "status": "REVERSIBLE",
+          "lower": -0.17425344747768343,
+          "upper": 0.06119338725517399,
+          "min_witness_upper": -0.1742364406223007,
+          "max_witness_lower": 0.06118684942708275
+        },
+        {
+          "scope": "full",
+          "feature": "temp_degC",
+          "supported": true,
+          "nominal": -0.5457856106109427,
+          "status": "NEGATIVE",
+          "lower": -0.6235374626524669,
+          "upper": -0.4680337585694124,
+          "min_witness_upper": -0.6234233929685628,
+          "max_witness_lower": -0.46803790197144707
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 1.1063612004747814,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        },
+        {
+          "tau": 1.3861092317618335,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "pressure_bar",
+          "status": "REVERSIBLE"
+        },
+        {
+          "feature": "temp_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "pressure_bar",
+          "action": "WITHHOLD_DIRECTION",
+          "flags": []
+        },
+        {
+          "feature": "temp_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 0,
+      "family": "affine",
+      "p": 4,
+      "train_rows": 384,
+      "calibration_rows": 947,
+      "audit_rows": 487,
+      "grid_rows": 128,
+      "tau": [
+        0.6696875397336467,
+        1.0543886479365838
+      ],
+      "rmse": 821.5409143017172,
+      "mae": 663.6474635962511,
+      "nrmse": 0.297218526782158,
+      "seconds": 0.33945488300014404,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.7892433230847781,
+          "threshold_upper": 0.7892433230847782,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.7892433230847781,
+          "threshold_upper": 0.7892433230897782,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.233024973061032,
+          "status": "POSITIVE",
+          "lower": 0.19837716392692012,
+          "upper": 0.26767278219514284,
+          "min_witness_upper": 0.2330249730610354,
+          "max_witness_lower": 0.2676727818486505
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.06326444117534137,
+          "status": "REVERSIBLE",
+          "lower": -0.002340110384917932,
+          "upper": 0.12886899273559219,
+          "min_witness_upper": -0.0023401097288469376,
+          "max_witness_lower": 0.06326444117533798
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.233024973061032,
+          "status": "POSITIVE",
+          "lower": 0.19837716392692012,
+          "upper": 0.26767278219514284,
+          "min_witness_upper": 0.1983806287078488,
+          "max_witness_lower": 0.2676727818486505
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.06326444117534137,
+          "status": "REVERSIBLE",
+          "lower": -0.0018955523628400666,
+          "upper": 0.12842443471352427,
+          "min_witness_upper": -0.001889036363468006,
+          "max_witness_lower": 0.12842436955351103
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.6696875397336467,
+          "mandatory_singletons": 3,
+          "uniform_detection_lower": 0.6002957903322715
+        },
+        {
+          "tau": 1.0543886479365838,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "REVERSIBLE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "WITHHOLD_DIRECTION",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 0,
+      "family": "hinge_spline",
+      "p": 13,
+      "train_rows": 384,
+      "calibration_rows": 947,
+      "audit_rows": 487,
+      "grid_rows": 128,
+      "tau": [
+        0.6696875397336467,
+        1.0543886479365838
+      ],
+      "rmse": 814.670773051597,
+      "mae": 682.158645686284,
+      "nrmse": 0.2947330349148642,
+      "seconds": 0.5564436960012245,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.5597386533669224,
+          "threshold_upper": 0.5597386533719226,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.7515288946545836,
+          "threshold_upper": 0.7515288946595837,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.21651147778962604,
+          "status": "POSITIVE",
+          "lower": 0.09759292050886367,
+          "upper": 0.33543003507038843,
+          "min_witness_upper": 0.09759292050923339,
+          "max_witness_lower": 0.33540657328389945
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.39381072233929093,
+          "status": "POSITIVE",
+          "lower": 0.27000514654271257,
+          "upper": 0.5176162981358204,
+          "min_witness_upper": 0.2700051465553964,
+          "max_witness_lower": 0.5176161762175643
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.21651147778962604,
+          "status": "POSITIVE",
+          "lower": 0.09806920041556248,
+          "upper": 0.334953755163694,
+          "min_witness_upper": 0.09806920042567979,
+          "max_witness_lower": 0.33495375515000875
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.39381072233929093,
+          "status": "POSITIVE",
+          "lower": 0.27000859386863635,
+          "upper": 0.5176128508099234,
+          "min_witness_upper": 0.27000859388247356,
+          "max_witness_lower": 0.5176128507988059
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.6696875397336467,
+          "mandatory_singletons": 3,
+          "uniform_detection_lower": 0.6002957903322715
+        },
+        {
+          "tau": 1.0543886479365838,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 0,
+      "family": "quadratic",
+      "p": 7,
+      "train_rows": 384,
+      "calibration_rows": 947,
+      "audit_rows": 487,
+      "grid_rows": 128,
+      "tau": [
+        0.6696875397336467,
+        1.0543886479365838
+      ],
+      "rmse": 815.9494120841365,
+      "mae": 656.4643303963652,
+      "nrmse": 0.29519562320830367,
+      "seconds": 0.486305620001076,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.626065272032879,
+          "threshold_upper": 0.626065272037879,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.8110135213974101,
+          "threshold_upper": 0.8110135214024101,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.35658491680319954,
+          "status": "POSITIVE",
+          "lower": 0.3167176629280112,
+          "upper": 0.3964521706784027,
+          "min_witness_upper": 0.31671766293193415,
+          "max_witness_lower": 0.39645217067428534
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.006234937200915074,
+          "status": "REVERSIBLE",
+          "lower": -0.07392232315446391,
+          "upper": 0.08639219755615372,
+          "min_witness_upper": -0.07392232314584984,
+          "max_witness_lower": 0.08639219754855164
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.35658491680319954,
+          "status": "POSITIVE",
+          "lower": 0.31718677745533047,
+          "upper": 0.3959830561511091,
+          "min_witness_upper": 0.31718677745927804,
+          "max_witness_lower": 0.39598305614710133
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.006234937200915074,
+          "status": "REVERSIBLE",
+          "lower": -0.06844110476944876,
+          "upper": 0.08091097917131097,
+          "min_witness_upper": -0.0684411047620598,
+          "max_witness_lower": 0.08091097916368316
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.6696875397336467,
+          "mandatory_singletons": 6,
+          "uniform_detection_lower": 0.8412985829234058
+        },
+        {
+          "tau": 1.0543886479365838,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "REVERSIBLE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "WITHHOLD_DIRECTION",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 0,
+      "family": "rbf",
+      "p": 10,
+      "train_rows": 384,
+      "calibration_rows": 947,
+      "audit_rows": 487,
+      "grid_rows": 128,
+      "tau": [
+        0.6696875397336467,
+        1.0543886479365838
+      ],
+      "rmse": 830.8194246993032,
+      "mae": 678.3268393221464,
+      "nrmse": 0.30057532270442494,
+      "seconds": 0.5801085629973386,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.6300910714787543,
+          "threshold_upper": 0.6300910714837541,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.7985634966135008,
+          "threshold_upper": 0.7985634966185009,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.4104644951736603,
+          "status": "POSITIVE",
+          "lower": 0.3337659484971326,
+          "upper": 0.4871630418502765,
+          "min_witness_upper": 0.3337659485025033,
+          "max_witness_lower": 0.48716304184013653
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.06335811781641396,
+          "status": "REVERSIBLE",
+          "lower": -0.008340235703439666,
+          "upper": 0.13505647133624954,
+          "min_witness_upper": -0.00834023569757515,
+          "max_witness_lower": 0.1350564713276981
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.4104644951736603,
+          "status": "POSITIVE",
+          "lower": 0.33488280056279934,
+          "upper": 0.4860461897843166,
+          "min_witness_upper": 0.33488280056706177,
+          "max_witness_lower": 0.48603508979265625
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.06335811781641396,
+          "status": "REVERSIBLE",
+          "lower": -0.006071856618553487,
+          "upper": 0.1327880922513995,
+          "min_witness_upper": -0.0060718566121194285,
+          "max_witness_lower": 0.13278809224388421
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.6696875397336467,
+          "mandatory_singletons": 4,
+          "uniform_detection_lower": 0.7060026887567947
+        },
+        {
+          "tau": 1.0543886479365838,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "REVERSIBLE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "WITHHOLD_DIRECTION",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 0,
+      "family": "tsk",
+      "p": 12,
+      "train_rows": 384,
+      "calibration_rows": 947,
+      "audit_rows": 487,
+      "grid_rows": 128,
+      "tau": [
+        0.6696875397336467,
+        1.0543886479365838
+      ],
+      "rmse": 841.748974880811,
+      "mae": 663.7555502103045,
+      "nrmse": 0.3045294347234234,
+      "seconds": 0.7556652300008864,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.6190391740318864,
+          "threshold_upper": 0.6190391740368869,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.8248106343236359,
+          "threshold_upper": 0.8248106343286359,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.35733158211851684,
+          "status": "POSITIVE",
+          "lower": 0.27601718084150473,
+          "upper": 0.438645983395529,
+          "min_witness_upper": 0.27601718084755605,
+          "max_witness_lower": 0.43864598338542027
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.05948981212536805,
+          "status": "REVERSIBLE",
+          "lower": -0.1478160893999394,
+          "upper": 0.0288364651492107,
+          "min_witness_upper": -0.14781608939222993,
+          "max_witness_lower": 0.02883646513914071
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.35733158211851684,
+          "status": "POSITIVE",
+          "lower": 0.27630202585943675,
+          "upper": 0.438361138377597,
+          "min_witness_upper": 0.27630202586821956,
+          "max_witness_lower": 0.43836113837016977
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.05948981212536805,
+          "status": "REVERSIBLE",
+          "lower": -0.14305050041431067,
+          "upper": 0.024070876163599632,
+          "min_witness_upper": -0.14305050040782455,
+          "max_witness_lower": 0.024070876153207205
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.6696875397336467,
+          "mandatory_singletons": 6,
+          "uniform_detection_lower": 0.8412985829234058
+        },
+        {
+          "tau": 1.0543886479365838,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "REVERSIBLE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "WITHHOLD_DIRECTION",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 1,
+      "family": "affine",
+      "p": 4,
+      "train_rows": 384,
+      "calibration_rows": 995,
+      "audit_rows": 947,
+      "grid_rows": 128,
+      "tau": [
+        11.032974330651818,
+        12.660528655536172
+      ],
+      "rmse": 475.8095798916414,
+      "mae": 331.9914076780721,
+      "nrmse": 0.4361507395874257,
+      "seconds": 0.4219914120003523,
+      "states": {
+        "grid": {
+          "threshold_lower": 1.627594539580513,
+          "threshold_upper": 1.6275945395855131,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 1.821665867038478,
+          "threshold_upper": 1.821665867043478,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.7197757377105527,
+          "status": "POSITIVE",
+          "lower": 0.6895339619352353,
+          "upper": 0.7500175134858654,
+          "min_witness_upper": 0.6895339619352477,
+          "max_witness_lower": 0.7500175134815232
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.4116069460072289,
+          "status": "NEGATIVE",
+          "lower": -0.46162478078243235,
+          "upper": -0.3615891112320246,
+          "min_witness_upper": -0.4616247807749919,
+          "max_witness_lower": -0.36158911148918843
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.7197757377105527,
+          "status": "POSITIVE",
+          "lower": 0.6926635728137163,
+          "upper": 0.7468879026073879,
+          "min_witness_upper": 0.6926635728164375,
+          "max_witness_lower": 0.7468878754952142
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.4116069460072289,
+          "status": "NEGATIVE",
+          "lower": -0.45746662478804023,
+          "upper": -0.36574726722642775,
+          "min_witness_upper": -0.4574620388201485,
+          "max_witness_lower": -0.3657518531943093
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 11.032974330651818,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        },
+        {
+          "tau": 12.660528655536172,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 1,
+      "family": "hinge_spline",
+      "p": 13,
+      "train_rows": 384,
+      "calibration_rows": 995,
+      "audit_rows": 947,
+      "grid_rows": 128,
+      "tau": [
+        11.032974330651818,
+        12.660528655536172
+      ],
+      "rmse": 1118.616867148285,
+      "mae": 862.351817349217,
+      "nrmse": 1.0253798883847658,
+      "seconds": 0.7953897779989347,
+      "states": {
+        "grid": {
+          "threshold_lower": 3.114330802073617,
+          "threshold_upper": 3.1143308020786105,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 3.5409414237480066,
+          "threshold_upper": 3.5409414237530075,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.32198775991854856,
+          "status": "POSITIVE",
+          "lower": 0.24845808491446736,
+          "upper": 0.395517434922352,
+          "min_witness_upper": 0.24845808492379018,
+          "max_witness_lower": 0.3955117423293916
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.23679493230351434,
+          "status": "NEGATIVE",
+          "lower": -0.35081154548354815,
+          "upper": -0.12277831912357043,
+          "min_witness_upper": -0.3508115454712274,
+          "max_witness_lower": -0.1227783191342799
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.32198775991854856,
+          "status": "POSITIVE",
+          "lower": 0.24851702287482416,
+          "upper": 0.39545849696213264,
+          "min_witness_upper": 0.24851702288240934,
+          "max_witness_lower": 0.3954584969548372
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.23679493230351434,
+          "status": "NEGATIVE",
+          "lower": -0.3507925819720334,
+          "upper": -0.12279728263497607,
+          "min_witness_upper": -0.35079258196069857,
+          "max_witness_lower": -0.1227973977147688
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 11.032974330651818,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        },
+        {
+          "tau": 12.660528655536172,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 1,
+      "family": "quadratic",
+      "p": 7,
+      "train_rows": 384,
+      "calibration_rows": 995,
+      "audit_rows": 947,
+      "grid_rows": 128,
+      "tau": [
+        11.032974330651818,
+        12.660528655536172
+      ],
+      "rmse": 1037.899763975352,
+      "mae": 801.4743592667262,
+      "nrmse": 0.9513905747306635,
+      "seconds": 0.5596288650012866,
+      "states": {
+        "grid": {
+          "threshold_lower": 3.1294427504566555,
+          "threshold_upper": 3.129442750461652,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 3.3893608758735203,
+          "threshold_upper": 3.3893608758785208,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.7332499836755868,
+          "status": "POSITIVE",
+          "lower": 0.6966910214646171,
+          "upper": 0.7698089458865345,
+          "min_witness_upper": 0.6966910214684142,
+          "max_witness_lower": 0.7698089458829214
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.36656146179779664,
+          "status": "NEGATIVE",
+          "lower": -0.42700383041684853,
+          "upper": -0.30611909317875036,
+          "min_witness_upper": -0.42700383041074247,
+          "max_witness_lower": -0.3061190931848491
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.7332499836755868,
+          "status": "POSITIVE",
+          "lower": 0.7011880810362829,
+          "upper": 0.7653118863148717,
+          "min_witness_upper": 0.7011880810395821,
+          "max_witness_lower": 0.7653118863116941
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.36656146179779664,
+          "status": "NEGATIVE",
+          "lower": -0.42015732726208677,
+          "upper": -0.31296559633350074,
+          "min_witness_upper": -0.4201573272566394,
+          "max_witness_lower": -0.3129655963388428
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 11.032974330651818,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        },
+        {
+          "tau": 12.660528655536172,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 1,
+      "family": "rbf",
+      "p": 10,
+      "train_rows": 384,
+      "calibration_rows": 995,
+      "audit_rows": 947,
+      "grid_rows": 128,
+      "tau": [
+        11.032974330651818,
+        12.660528655536172
+      ],
+      "rmse": 934.5442998326843,
+      "mae": 724.7712803757739,
+      "nrmse": 0.8566498128139065,
+      "seconds": 0.7199455699992541,
+      "states": {
+        "grid": {
+          "threshold_lower": 2.570256953309051,
+          "threshold_upper": 2.5702569533140514,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.995120933509448,
+          "threshold_upper": 2.9951209335144484,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.5113881441111862,
+          "status": "POSITIVE",
+          "lower": 0.44774582211269975,
+          "upper": 0.5750304661095222,
+          "min_witness_upper": 0.4477458221245438,
+          "max_witness_lower": 0.5750293794935492
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.46030741642365514,
+          "status": "NEGATIVE",
+          "lower": -0.5331763257220553,
+          "upper": -0.38743850712502276,
+          "min_witness_upper": -0.5331763257127555,
+          "max_witness_lower": -0.38743850713111
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.5113881441111862,
+          "status": "POSITIVE",
+          "lower": 0.448520281937348,
+          "upper": 0.5742560062840762,
+          "min_witness_upper": 0.4485202819476691,
+          "max_witness_lower": 0.5742560062798978
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.46030741642365514,
+          "status": "NEGATIVE",
+          "lower": -0.5280734826331662,
+          "upper": -0.3925413502131837,
+          "min_witness_upper": -0.5280734826255838,
+          "max_witness_lower": -0.3925414109254421
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 11.032974330651818,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        },
+        {
+          "tau": 12.660528655536172,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 1,
+      "family": "tsk",
+      "p": 12,
+      "train_rows": 384,
+      "calibration_rows": 995,
+      "audit_rows": 947,
+      "grid_rows": 128,
+      "tau": [
+        11.032974330651818,
+        12.660528655536172
+      ],
+      "rmse": 807.1419609071154,
+      "mae": 630.9466965089313,
+      "nrmse": 0.7398664887786712,
+      "seconds": 1.0875423260004027,
+      "states": {
+        "grid": {
+          "threshold_lower": 2.110624666953219,
+          "threshold_upper": 2.1106246669582287,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 2.4604043969017173,
+          "threshold_upper": 2.460404396906725,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.6841589618854107,
+          "status": "POSITIVE",
+          "lower": 0.6473268253748543,
+          "upper": 0.720991098395967,
+          "min_witness_upper": 0.6473268257195316,
+          "max_witness_lower": 0.7209910983920438
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.3581431058347096,
+          "status": "NEGATIVE",
+          "lower": -0.4411953158256946,
+          "upper": -0.2750908958437246,
+          "min_witness_upper": -0.4411953153456123,
+          "max_witness_lower": -0.27509089585552365
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.6841589618854107,
+          "status": "POSITIVE",
+          "lower": 0.6477170628127502,
+          "upper": 0.7206008609580712,
+          "min_witness_upper": 0.647717063127439,
+          "max_witness_lower": 0.7201867094664215
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": -0.3581431058347096,
+          "status": "NEGATIVE",
+          "lower": -0.43603721350745356,
+          "upper": -0.28024899816196563,
+          "min_witness_upper": -0.4360306614646926,
+          "max_witness_lower": -0.2802489981709958
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 11.032974330651818,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        },
+        {
+          "tau": 12.660528655536172,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "NEGATIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 4,
+      "family": "affine",
+      "p": 4,
+      "train_rows": 384,
+      "calibration_rows": 793,
+      "audit_rows": 1135,
+      "grid_rows": 128,
+      "tau": [
+        0.8127019070559778,
+        0.9970590227878293
+      ],
+      "rmse": 665.871203146744,
+      "mae": 531.0299116030305,
+      "nrmse": 0.23798213864463458,
+      "seconds": 0.5729525090027892,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.7451470608761668,
+          "threshold_upper": 0.7451470608811669,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.8792776493870258,
+          "threshold_upper": 0.8792776493920259,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.15895414645861886,
+          "status": "POSITIVE",
+          "lower": 0.12477984901018294,
+          "upper": 0.19312844390705042,
+          "min_witness_upper": 0.12477984901361214,
+          "max_witness_lower": 0.19312502647729815
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.09278676245242909,
+          "status": "POSITIVE",
+          "lower": 0.029935120905301194,
+          "upper": 0.15563840399955453,
+          "min_witness_upper": 0.029941406069471904,
+          "max_witness_lower": 0.15563211883538636
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.15895414645861886,
+          "status": "POSITIVE",
+          "lower": 0.12482684682989377,
+          "upper": 0.19308144608734865,
+          "min_witness_upper": 0.12482688095720047,
+          "max_witness_lower": 0.193078033357374
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.09278676245242909,
+          "status": "POSITIVE",
+          "lower": 0.030503395623896267,
+          "upper": 0.15507012928095518,
+          "min_witness_upper": 0.03050962396059973,
+          "max_witness_lower": 0.1550639009442585
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.8127019070559778,
+          "mandatory_singletons": 1,
+          "uniform_detection_lower": 0.11277533039647578
+        },
+        {
+          "tau": 0.9970590227878293,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 4,
+      "family": "hinge_spline",
+      "p": 13,
+      "train_rows": 384,
+      "calibration_rows": 793,
+      "audit_rows": 1135,
+      "grid_rows": 128,
+      "tau": [
+        0.8127019070559778,
+        0.9970590227878293
+      ],
+      "rmse": 841.468404389456,
+      "mae": 673.0383596869068,
+      "nrmse": 0.30074051788414563,
+      "seconds": 0.9658488390014099,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.8226315742530299,
+          "threshold_upper": 0.82263157425803,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.8993835568810835,
+          "threshold_upper": 0.8993835568860836,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.20092844581180444,
+          "status": "POSITIVE",
+          "lower": 0.10116300620056984,
+          "upper": 0.30069388542303094,
+          "min_witness_upper": 0.10117298274458328,
+          "max_witness_lower": 0.3006839088790259
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.156798431289017,
+          "status": "POSITIVE",
+          "lower": 0.030753307584008353,
+          "upper": 0.2828435549940137,
+          "min_witness_upper": 0.0307534336292036,
+          "max_witness_lower": 0.2828309504815836
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.20092844581180444,
+          "status": "POSITIVE",
+          "lower": 0.10234828370494135,
+          "upper": 0.2995086079186626,
+          "min_witness_upper": 0.10235814172122028,
+          "max_witness_lower": 0.29949874990238856
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.156798431289017,
+          "status": "POSITIVE",
+          "lower": 0.037362289147066116,
+          "upper": 0.27623457343096575,
+          "min_witness_upper": 0.03737423276130255,
+          "max_witness_lower": 0.2762226298167314
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.8127019070559778,
+          "mandatory_singletons": 2,
+          "uniform_detection_lower": 0.212920619381706
+        },
+        {
+          "tau": 0.9970590227878293,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 4,
+      "family": "quadratic",
+      "p": 7,
+      "train_rows": 384,
+      "calibration_rows": 793,
+      "audit_rows": 1135,
+      "grid_rows": 128,
+      "tau": [
+        0.8127019070559778,
+        0.9970590227878293
+      ],
+      "rmse": 733.8270708545845,
+      "mae": 591.1274022567429,
+      "nrmse": 0.2622695423559491,
+      "seconds": 0.7156847610021941,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.7481544503155259,
+          "threshold_upper": 0.748154450320526,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.9235789568782043,
+          "threshold_upper": 0.9235789568832045,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.1779149518227298,
+          "status": "POSITIVE",
+          "lower": 0.13948140784403973,
+          "upper": 0.2163484958014281,
+          "min_witness_upper": 0.13948140784844199,
+          "max_witness_lower": 0.2163484957981045
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.0385297466479871,
+          "status": "REVERSIBLE",
+          "lower": -0.03111588690990197,
+          "upper": 0.10817538020567811,
+          "min_witness_upper": -0.031115886902979627,
+          "max_witness_lower": 0.10817538019844039
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.1779149518227298,
+          "status": "POSITIVE",
+          "lower": 0.14116782434271694,
+          "upper": 0.21460903138777573,
+          "min_witness_upper": 0.14116782434716316,
+          "max_witness_lower": 0.21460903138482174
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.0385297466479871,
+          "status": "REVERSIBLE",
+          "lower": -0.02723154961190812,
+          "upper": 0.10429104290741716,
+          "min_witness_upper": -0.02723154960488468,
+          "max_witness_lower": 0.10429104290076364
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.8127019070559778,
+          "mandatory_singletons": 1,
+          "uniform_detection_lower": 0.11277533039647578
+        },
+        {
+          "tau": 0.9970590227878293,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "REVERSIBLE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "WITHHOLD_DIRECTION",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 4,
+      "family": "rbf",
+      "p": 10,
+      "train_rows": 384,
+      "calibration_rows": 793,
+      "audit_rows": 1135,
+      "grid_rows": 128,
+      "tau": [
+        0.8127019070559778,
+        0.9970590227878293
+      ],
+      "rmse": 804.6209288705237,
+      "mae": 649.6163254480954,
+      "nrmse": 0.2875712428258296,
+      "seconds": 0.8852673590008635,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.7854690922487442,
+          "threshold_upper": 0.7854690922537444,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.8726991967179393,
+          "threshold_upper": 0.8726991967229393,
+          "gates": [
+            "EMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.18800568932712092,
+          "status": "POSITIVE",
+          "lower": 0.13074425057089534,
+          "upper": 0.24526712808538217,
+          "min_witness_upper": 0.1307442505776895,
+          "max_witness_lower": 0.24526712761617916
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.2520522965481876,
+          "status": "POSITIVE",
+          "lower": 0.1727814700900651,
+          "upper": 0.3313231230063148,
+          "min_witness_upper": 0.17278147009863906,
+          "max_witness_lower": 0.3313231229989386
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.18800568932712092,
+          "status": "POSITIVE",
+          "lower": 0.1369665498406555,
+          "upper": 0.23904482881359906,
+          "min_witness_upper": 0.13696654984720966,
+          "max_witness_lower": 0.2390448288098523
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.2520522965481876,
+          "status": "POSITIVE",
+          "lower": 0.17441653683737637,
+          "upper": 0.32968805625903114,
+          "min_witness_upper": 0.17441653684533273,
+          "max_witness_lower": 0.3296880562513828
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.8127019070559778,
+          "mandatory_singletons": 1,
+          "uniform_detection_lower": 0.11277533039647578
+        },
+        {
+          "tau": 0.9970590227878293,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    },
+    {
+      "domain": "solar",
+      "fold": 4,
+      "family": "tsk",
+      "p": 12,
+      "train_rows": 384,
+      "calibration_rows": 793,
+      "audit_rows": 1135,
+      "grid_rows": 128,
+      "tau": [
+        0.8127019070559778,
+        0.9970590227878293
+      ],
+      "rmse": 721.3190142626818,
+      "mae": 595.8124128540102,
+      "nrmse": 0.2577991672384159,
+      "seconds": 1.210358325002744,
+      "states": {
+        "grid": {
+          "threshold_lower": 0.7372772804875372,
+          "threshold_upper": 0.7372772804925373,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        },
+        "full": {
+          "threshold_lower": 0.7936741303305135,
+          "threshold_upper": 0.7936741303354559,
+          "gates": [
+            "NONEMPTY",
+            "NONEMPTY"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "scope": "grid",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.20564860755884798,
+          "status": "POSITIVE",
+          "lower": 0.1472862115082306,
+          "upper": 0.2640110036094669,
+          "min_witness_upper": 0.14729316473836074,
+          "max_witness_lower": 0.26401100313752823
+        },
+        {
+          "scope": "grid",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.10128693979875678,
+          "status": "POSITIVE",
+          "lower": 0.016494078800405064,
+          "upper": 0.18607980079711406,
+          "min_witness_upper": 0.016494078809600216,
+          "max_witness_lower": 0.18607201133760157
+        },
+        {
+          "scope": "full",
+          "feature": "poa_W_m2",
+          "supported": true,
+          "nominal": 0.20564860755884798,
+          "status": "POSITIVE",
+          "lower": 0.15110018254761576,
+          "upper": 0.26019703257008314,
+          "min_witness_upper": 0.15110563739013305,
+          "max_witness_lower": 0.26019157772756313
+        },
+        {
+          "scope": "full",
+          "feature": "module_degC",
+          "supported": true,
+          "nominal": 0.10128693979875678,
+          "status": "POSITIVE",
+          "lower": 0.01900349062715649,
+          "upper": 0.18357038897032749,
+          "min_witness_upper": 0.019011718972121956,
+          "max_witness_lower": 0.18356216062539163
+        }
+      ],
+      "singleton_bounds": [
+        {
+          "tau": 0.8127019070559778,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        },
+        {
+          "tau": 0.9970590227878293,
+          "mandatory_singletons": 0,
+          "uniform_detection_lower": 0.0
+        }
+      ],
+      "training_only": [
+        {
+          "feature": "poa_W_m2",
+          "status": "POSITIVE"
+        },
+        {
+          "feature": "module_degC",
+          "status": "POSITIVE"
+        }
+      ],
+      "actions": [
+        {
+          "feature": "poa_W_m2",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        },
+        {
+          "feature": "module_degC",
+          "action": "REPORT_CONDITIONAL",
+          "flags": []
+        }
+      ]
+    }
+  ],
+  "source_counts": {
+    "battery": 3686,
+    "hydraulic": 2205,
+    "solar": 4357
+  },
+  "models": 5,
+  "folds": 3,
+  "notes": "Finite-record retrospective comparisons, not causal or physical calibration. Calibration envelopes are shared affine residual quantiles from held-out calibration group."
+}
