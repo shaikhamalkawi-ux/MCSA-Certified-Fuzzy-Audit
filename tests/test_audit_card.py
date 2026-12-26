@@ -1,8 +1,9 @@
 import copy,json,tempfile,unittest
+from unittest.mock import patch
 from pathlib import Path
 import numpy as np
 from mcsa import Model
-from mcsa.audit_card import make_bundle,verify_bundle,decisions,load_csv
+from mcsa.audit_card import make_bundle,verify_bundle,decisions,load_csv,reissue_bundle
 class AuditCard(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -25,6 +26,28 @@ class AuditCard(unittest.TestCase):
             for k in path[:-1]:p=p[k]
             p[path[-1]]=v
             with self.subTest(path=path):self.assertFalse(verify_bundle(obj))
+    def test_reissue_without_solver(self):
+        with patch("mcsa.audit_card.reliability_window",side_effect=AssertionError("solver called")):
+            b=reissue_bundle(self.bundle,"3/2","0")
+            self.assertTrue(verify_bundle(b))
+        self.assertEqual(b["window"],self.bundle["window"])
+        for k in ("query_sha256","proof_sha256","ridge_lambda_exact"):
+            self.assertEqual(b["card"][k],self.bundle["card"][k])
+        self.assertNotEqual(b["card"]["report_sha256"],self.bundle["card"]["report_sha256"])
+        self.assertEqual(b["card"]["decisions"]["sign"],"NO_UNIQUE_STRICT_SIGN")
+    def test_legacy_upgrade_and_integrity(self):
+        legacy=copy.deepcopy(self.bundle)
+        for k in ("ridge_lambda_exact","query_sha256","proof_sha256","report_sha256"):
+            del legacy["card"][k]
+        legacy["card"]["schema"]="mcsa-audit-card/1.0"
+        self.assertTrue(verify_bundle(legacy))
+        upgraded=reissue_bundle(legacy,legacy["card"]["tau"],legacy["card"]["xi"])
+        self.assertEqual(upgraded,self.bundle)
+        for k,v in [("report_sha256","0"*64),("query_sha256","0"*64),("proof_sha256","0"*64),("ridge_lambda_exact","2"),("label","changed"),("fit_rows",True)]:
+            altered=copy.deepcopy(upgraded);altered["card"][k]=v
+            with self.subTest(k=k):
+                self.assertFalse(verify_bundle(altered))
+                with self.assertRaises(ValueError):reissue_bundle(altered,1)
     def test_false_sign_guard(self):
         with self.assertRaises(ValueError):decisions(self.bundle["card"]["bounds"],"-1")
     def test_csv_separation(self):
