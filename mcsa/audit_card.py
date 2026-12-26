@@ -1,12 +1,19 @@
 """Reusable, fail-closed report on *verified* fixed-feature window records."""
 from fractions import Fraction as F
 from pathlib import Path
-import csv, json
+import csv, json, hashlib
 import numpy as np
 from .core import Model
 from .windows import reliability_window, verify_window
 
-VERSION = "1.0"
+VERSION = "1.1"
+LEGACY_SCHEMA = "mcsa-audit-card/1.0"
+
+def _canonical(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode("ascii")
+
+def _digest(obj):
+    return hashlib.sha256(_canonical(obj)).hexdigest()
 LIMIT = "Finite represented fixed-feature model class only; not causal, metrological, or safety clearance."
 def fraction(x):
     return x if isinstance(x,F) else F(str(x))
@@ -93,6 +100,11 @@ def make_bundle(model,epsilon,eta,phi0,phi1,h,tau,xi=0,*,feature_names=None,unit
     card=dict(schema="mcsa-audit-card/"+VERSION,model_sha256=model.fingerprint(),fit_rows=model.n,audit_rows=model.m,features=names,
               label=label,units=units,phi0=p0.tolist(),phi1=p1.tolist(),step=h,epsilon=str(e),eta=str(g),tau=str(t),xi=str(x),
               bounds=b,decisions=s,training_coordinate_box=box,limitation=LIMIT,evidence="verified Python arithmetic; replay bundle to independently check",causality="NOT_ASSESSED")
+    card["ridge_lambda_exact"] = str(F.from_float(float(model.lam)))
+    # Bind the mathematical query to the represented model, not to text labels or tolerance.
+    card["query_sha256"] = _digest({k:card[k] for k in ("model_sha256","phi0","phi1","step","epsilon","eta","ridge_lambda_exact")})
+    card["proof_sha256"] = _digest(w)
+    card["report_sha256"] = _digest(card)
     return {"card":card,"model":model_dict(model),"window":w}
 def verify_bundle(bundle):
     """Recompute metadata, exact certificate and every card field; false on any mismatch."""
@@ -100,8 +112,22 @@ def verify_bundle(bundle):
         if set(bundle)!={"card","model","window"}:return False
         c=bundle["card"];m=Model(**bundle["model"])
         got=make_bundle(m,c["epsilon"],c["eta"],c["phi0"],c["phi1"],c["step"],c["tau"],c["xi"],feature_names=c["features"],units=c["units"],label=c["label"],window=bundle["window"])
-        return got["card"]==c
+        if c.get("schema")==LEGACY_SCHEMA:
+            # A C19 card has no content digests; all original fields still replay.
+            for k in ("ridge_lambda_exact","query_sha256","proof_sha256","report_sha256"):
+                del got["card"][k]
+            got["card"]["schema"]=LEGACY_SCHEMA
+        # Canonical serialization distinguishes booleans/integers and rejects nonfinite numbers.
+        return _canonical(got["card"])==_canonical(c)
     except (KeyError,TypeError,ValueError,ArithmeticError,OverflowError,AttributeError):return False
+def reissue_bundle(bundle,tau,xi=0):
+    """Verify the input proof and reissue a report at new tolerance/radius, without solving."""
+    if not verify_bundle(bundle):
+        raise ValueError("input bundle rejected")
+    c=bundle["card"]
+    return make_bundle(Model(**bundle["model"]),c["epsilon"],c["eta"],c["phi0"],c["phi1"],c["step"],tau,xi,
+                       feature_names=c["features"],units=c["units"],label=c["label"],window=bundle["window"])
+
 def main(argv=None):
     import argparse
     p=argparse.ArgumentParser(description=__doc__)
@@ -111,10 +137,17 @@ def main(argv=None):
     a.add_argument("--xi",default="0");a.add_argument("--phi0",required=True);a.add_argument("--phi1",required=True);a.add_argument("--step",type=float,required=True)
     a.add_argument("--intercept",action="store_true");a.add_argument("--units",default="supplied response units");a.add_argument("--label",default="fixed-feature contrast")
     v=sub.add_parser("verify");v.add_argument("bundle")
+    r=sub.add_parser("reissue");r.add_argument("bundle");r.add_argument("output");r.add_argument("--tau",required=True);r.add_argument("--xi",default="0")
     args=p.parse_args(argv)
     if args.cmd=="audit":
         m,n=load_csv(args.csv,args.lam,intercept=args.intercept)
         b=make_bundle(m,args.epsilon,args.eta,json.loads(args.phi0),json.loads(args.phi1),args.step,args.tau,args.xi,feature_names=n,units=args.units,label=args.label)
+        Path(args.output).write_text(json.dumps(b,indent=2,allow_nan=False)+"\n")
+        print(json.dumps(b["card"],indent=2))
+    elif args.cmd=="reissue":
+        if Path(args.bundle).resolve()==Path(args.output).resolve():
+            p.error("reissue output must differ from input")
+        b=reissue_bundle(json.loads(Path(args.bundle).read_text()),args.tau,args.xi)
         Path(args.output).write_text(json.dumps(b,indent=2,allow_nan=False)+"\n")
         print(json.dumps(b["card"],indent=2))
     else:
