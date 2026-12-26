@@ -21,7 +21,7 @@ export function caseReport(c,j,tau,xi){
 }
 export function importedCard(obj){
  const c=obj?.card??obj;
- if(c?.schema!=='mcsa-audit-card/1.0'||typeof c.model_sha256!=='string'||!c.bounds||!c.features||!c.decisions)throw Error('Choose a C19 Python audit bundle or card.');
+ if(!['mcsa-audit-card/1.0','mcsa-audit-card/1.1'].includes(c?.schema)||typeof c.model_sha256!=='string'||!c.bounds||!c.features||!c.decisions)throw Error('Choose an MCSA Python audit bundle or card (1.0 or 1.1).');
  const decisions=classify(c.bounds,c.tau,c.xi);
  if(Object.keys(decisions).some(k=>decisions[k]!==c.decisions[k]))throw Error('Card decisions do not match its own bounds.');
  return {card:c,decisions,notice:'Local preview only: model hashes and proof witnesses have NOT been verified in this browser. Use the Python verify command.'}
