@@ -1,6 +1,6 @@
 # Measurement-Conditioned Sign Auditing of Feature Directions in Engineering Regression Models
 
-## MCSA-Bench and Audit Card · v0.9.0
+## MCSA-Bench and Audit Card · v0.9.1
 
 [Interactive benchmark](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/benchmark.html) · [Colab](https://colab.research.google.com/github/shaikhamalkawi-ux/MCSA-Certified-Fuzzy-Audit/blob/main/study/c19/MCSA_Bench.ipynb) · [Quick start and reproduction](study/c19/README.md) · [Protocol](study/c19/PROTOCOL.md)
 
@@ -12,9 +12,11 @@ The fixed-feature CSV adapter and solver-free Python verification can be used lo
 python -m pip install .
 python -m mcsa.audit_card audit study/c19/example.csv my_audit.json --lambda .01 --epsilon .25 --eta .25 --tau .5 --xi .1 --phi0 '[0,1]' --phi1 '[1,1]' --step 1
 python -m mcsa.audit_card verify my_audit.json
+python -m mcsa.audit_card reissue my_audit.json revised.json --tau .75 --xi .15
+python -m mcsa.audit_card verify revised.json
 ```
 
-The private bundle includes represented arrays and proofs. The browser previews a local bundle; it does not verify its arithmetic. Cite the fixed release using CITATION.cff; no new DOI is claimed until archived. Existing science and core algorithms are unchanged. Public files are code, synthetic inputs/results and aggregate engineering counts.
+Version 0.9.1 adds solver-free reissuance at a new tolerance/radius, exact represented ridge penalty, query/proof/report SHA-256 identities and backward verification of 1.0 cards. These hashes identify content; they are not authenticated signatures. See [offline replay](study/c20/README.md). The private bundle includes represented arrays and proofs. The browser previews a local bundle; it does not verify its arithmetic. Cite the fixed release using CITATION.cff; no new DOI is claimed until archived. Existing science and core algorithms are unchanged. Public files are code, synthetic inputs/results and aggregate engineering counts.
 
 
 ## Matched split-conformal validation
