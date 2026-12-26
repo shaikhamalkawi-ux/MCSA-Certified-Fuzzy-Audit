@@ -6,7 +6,7 @@ authors:
   - family-names: Malkawi
     given-names: Ghassan
     orcid: "https://orcid.org/0000-0002-5320-7561"
-version: 0.9.0
+version: 0.9.1
 date-released: 2026-12-27
 license: CC0-1.0
 repository-code: "https://github.com/shaikhamalkawi-ux/MCSA-Certified-Fuzzy-Audit"
