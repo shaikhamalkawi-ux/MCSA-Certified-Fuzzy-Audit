@@ -1,5 +1,12 @@
 # MCSA · Certified feature-effect auditing
 
+## Independent installation and metrology extension · 0.8.0
+[C15 independent validation viewer](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/validation.html) · [Reproduction](study/c15/README.md) · [Provider manifest](study/c15/source_manifest.csv) · [Verified aggregate statistics](study/aggregates/c15_validation.json)
+
+The extension adds a distinct NIST rooftop PV installation (3,170 common hourly records with three power response definitions) and WHUT water-pipeline pressure (337 windows from five pump configurations). Sixty additional fits use the existing MCSA budgets and coverage criteria. All five finite CT-meter operating intervals lose their positive inner width under the measured calibration-group 95th percentile CT/shunt discrepancies. Two PV paths record zeros with positive breaker-panel power in 22 hours; all 22 fall on dates documented by the provider's instrument maintenance log. The separate, matched source-log sensitivity refits 45 cases and changes 27 of 90 full-record gate decisions. No output-based exclusions enter the primary cohort. Published expanded instrument uncertainties are tested as scenarios, not presumed simultaneous hard bounds. The WHUT task predicts measured later pressure and does not reproduce electrical power.
+
+The 45 original benchmark fits and all earlier artifacts below remain frozen. C15 adds data preparation, exact replay, independent numerical reconstruction, calibration comparisons and the dedicated public viewer.
+
 ## Reliability windows and corrected engineering benchmark · 0.7.0
 
 [Explore the measured cases](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/engineering.html) · [Protocol](study/PROTOCOL.md) · [Aggregate tables](study/aggregates) · [Sources](benchmark/source_manifest.csv)

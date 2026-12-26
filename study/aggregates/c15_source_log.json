@@ -1,0 +1,50 @@
+{
+  "log": {
+    "url": "https://s3.amazonaws.com/nist-netzero/Log_NZERTF_Year2_ForDataRelease.xls",
+    "sha256": "2b8a8a4d678605e2d646d11f5d5044ec68d83346042a77ff4a19e887d465cdaa",
+    "bytes": 27524
+  },
+  "dates": {
+    "2015-02-02": {
+      "log_spreadsheet_row": 9,
+      "event": "MODBUS communication lost; midnight reset",
+      "eligible_hours": 8,
+      "paired_zero": 8,
+      "largest_CT_BCPM_W": 4290.189872233073,
+      "largest_CT_shunt_W": 0.0
+    },
+    "2015-05-12": {
+      "log_spreadsheet_row": 38,
+      "event": "MODBUS communication lost; midnight reset",
+      "eligible_hours": 12,
+      "paired_zero": 7,
+      "largest_CT_BCPM_W": 7632.911070760091,
+      "largest_CT_shunt_W": 120.95601035483105
+    },
+    "2015-06-30": {
+      "log_spreadsheet_row": 48,
+      "event": "Instrument breaker panel power interruption",
+      "eligible_hours": 10,
+      "paired_zero": 0,
+      "largest_CT_BCPM_W": 2309.07915649414,
+      "largest_CT_shunt_W": 4283.016118259062
+    },
+    "2015-09-16": {
+      "log_spreadsheet_row": 65,
+      "event": "PV disconnect and main house meter replacement",
+      "eligible_hours": 10,
+      "paired_zero": 7,
+      "largest_CT_BCPM_W": 7851.434452311198,
+      "largest_CT_shunt_W": 59.502846080624295
+    }
+  },
+  "total": 3170,
+  "excluded": 40,
+  "retained": 3130,
+  "zero_CT_shunt_BCPM_positive": 22,
+  "zeros_on_logged_dates": 22,
+  "CT_BCPM_over_500_W": 35,
+  "CT_BCPM_over_500_logged": 24,
+  "CT_shunt_over_500_W": 2,
+  "CT_shunt_over_500_logged": 2
+}

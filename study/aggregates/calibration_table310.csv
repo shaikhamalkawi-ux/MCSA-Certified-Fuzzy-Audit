@@ -1,0 +1,4 @@
+BCPM_circuit_power_range_W,expanded_uncertainty_percent_k2
+less than 30,5.0
+30 to 240,2.0
+greater than 240,1.0
