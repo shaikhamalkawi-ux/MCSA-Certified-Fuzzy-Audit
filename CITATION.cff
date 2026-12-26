@@ -1,11 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite this version."
-title: "MCSA: Certified Measurement-Conditioned Sign Auditing"
+title: "MCSA-Bench and Audit Card: Certified Measurement-Conditioned Sign Auditing"
 type: software
 authors:
   - family-names: Malkawi
     given-names: Ghassan
-version: 0.8.1
-date-released: 2026-12-26
+    orcid: "https://orcid.org/0000-0002-5320-7561"
+version: 0.9.0
+date-released: 2026-12-27
 license: CC0-1.0
 repository-code: "https://github.com/shaikhamalkawi-ux/MCSA-Certified-Fuzzy-Audit"
