@@ -1,0 +1,12 @@
+{
+  "title": "MCSA-Bench and Audit Card: Certified Measurement-Conditioned Sign Auditing",
+  "description": "Open software for conditional fixed-feature direction certificates, exact controlled synthetic benchmarks, and replayable Audit Cards. Version 0.9.0 includes 120 synthetic reference problems, 240 verified query windows, 4,320 radius-specific decisions, two independent exact oracles, an example CSV, and a reusable notebook. No unpublished manuscript or private engineering arrays are included.",
+  "creators": [
+    {"name": "Malkawi, Ghassan", "affiliation": "Higher Colleges of Technology, United Arab Emirates", "orcid": "0000-0002-5320-7561"}
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-zero",
+  "version": "0.9.0",
+  "keywords": ["explainable AI", "model multiplicity", "verified optimization", "measurement uncertainty", "engineering regression", "benchmark"]
+}
