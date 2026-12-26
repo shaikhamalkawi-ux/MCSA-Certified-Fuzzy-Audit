@@ -31,12 +31,13 @@ def gate(t,bounds):
 
 class Replay:
     """All fixed arrays share one integer scale. Each displacement may enlarge it."""
-    def __init__(self,P,Q,b,y,a):
+    def __init__(self,P,Q,b,y,a,lam=.001,epsilon=EPS,eta=ETA):
+        self.lam,self.eps,self.eta=F(float(lam)),F(str(epsilon)),F(str(eta))
         self.n,self.p=P.shape
         self.m=len(Q)
         check(self.n>0 and self.m>0 and self.p>0 and Q.shape==(self.m,self.p)
               and b.shape==(self.p,) and a.shape==(self.m,) and y.shape==(self.n,),'dimensions')
-        arrays=P,Q,b,y,a,np.array([.001])
+        arrays=P,Q,b,y,a,np.array([lam],dtype=np.float64)
         digest=hashlib.sha256()
         D=1
         for x in arrays:
@@ -55,16 +56,16 @@ class Replay:
         ib=ints(b)
         self.r=[dot(q,ib)-D*v for q,v in zip(self.Q,self.a)]
         self.R=F(max(map(abs,self.r)),D**2)
-        self.cap=(1+ETA)*self.cost(ib,D,False)[0]
-        self.B=math.isqrt(math.ceil(self.cap/LAM))+1+max(map(abs,self.b))
+        self.cap=(1+self.eta)*self.cost(ib,D,False)[0]
+        self.B=math.isqrt(math.ceil(self.cap/self.lam))+1+max(map(abs,self.b))
 
     def cost(self,z,H,derivative):
         # z_i/H = beta_i + d_i. Residual denominator D*H.
         D=self.D
         r=[dot(row,z)-yi*H for row,yi in zip(self.P,self.y)]
-        j=F(dot(r,r),self.n*(D*H)**2)+LAM*F(dot(z,z),H**2)
+        j=F(dot(r,r),self.n*(D*H)**2)+self.lam*F(dot(z,z),H**2)
         if not derivative:return j,None
-        grad=[F(2*dot(col,r),self.n*D**2*H)+2*LAM*F(v,H) for col,v in zip(zip(*self.P),z)]
+        grad=[F(2*dot(col,r),self.n*D**2*H)+2*self.lam*F(v,H) for col,v in zip(zip(*self.P),z)]
         return j,grad
 
     def point(self,d):
@@ -82,7 +83,7 @@ class Replay:
         z,H=self.point(d)
         v=[int(x*H) for x in d]
         D=self.D
-        ceiling=(D*H)//20
+        ceiling=math.floor(D*H*self.eps)
         check(self.cost(z,H,False)[0]<=self.cap,'training loss')
         check(all(abs(dot(row,v))<=ceiling for row in self.P),'training displacement')
         r=0
@@ -110,11 +111,11 @@ class Replay:
             if j<2*n:
                 sign=1 if j<n else -1
                 row=self.P[j%n]
-                rhs=EPS
+                rhs=self.eps
             elif j<2*(n+m):
                 sign=1 if j<2*n+m else -1
                 row=self.Q[(j-2*n)%m]
-                rhs=EPS
+                rhs=self.eps
             elif j<2*n+4*m and (threshold or tau is not None):
                 sign=1 if j<2*n+3*m else -1
                 i=(j-2*n)%m
@@ -137,13 +138,13 @@ class Replay:
         if rho:
             J,g=self.cost(*self.point(trial),True)
             err=sum((x+rho*y)**2 for x,y in zip(v,g))
-            bounds.append(base+dot(v,trial)+rho*J-err/(4*rho*LAM))
-        if threshold:bounds.extend([F(0),self.R-EPS if self.cap else self.R])
+            bounds.append(base+dot(v,trial)+rho*J-err/(4*rho*self.lam))
+        if threshold:bounds.extend([F(0),self.R-self.eps if self.cap else self.R])
         return max(bounds)
 
     def replay(self,cert,c=None,tau=None):
         check(cert['model_sha256']==self.digest,'model fingerprint')
-        check(F(cert['epsilon'])==EPS and F(cert['eta'])==ETA,'budgets')
+        check(F(cert['epsilon'])==self.eps and F(cert['eta'])==self.eta,'budgets')
         check(cert['kind']==('threshold' if c is None else 'functional'),'objective type')
         check((None if cert['j'] is None else vector(cert['j'],self.p))==c,'objective')
         check((None if cert['tau'] is None else F(cert['tau']))==tau,'envelope')

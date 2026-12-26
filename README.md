@@ -1,5 +1,8 @@
 # MCSA · Certified feature-effect auditing
 
+## Targeted paired budget and common-bias sensitivity · 0.8.1
+All five families on split 4 of the three primary tasks, all 45 supported middle-anchor 0.25 SD queries. Eight single-factor alternatives produce 120 new fit/scenario records (30 coefficient refits and 90 other audits); 15 baseline records are replayed. Independent integer/rational checks cover all 135 records and 405 queries. The broad benchmark is unchanged. Widening epsilon to 0.25 changes five category/sign labels, high ridge changes seven, and two fixed common audit offsets ±0.05 SD change none on this subset. See [paired audit](docs/budget_sensitivity.json), [reproduction](study/c16/README.md), and [viewer](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/validation.html#budget16).
+
 ## Independent installation and metrology extension · 0.8.0
 [C15 independent validation viewer](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/validation.html) · [Reproduction](study/c15/README.md) · [Provider manifest](study/c15/source_manifest.csv) · [Verified aggregate statistics](study/aggregates/c15_validation.json)
 

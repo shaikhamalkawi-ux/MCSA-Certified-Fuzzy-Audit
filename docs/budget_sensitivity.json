@@ -1,0 +1,221 @@
+{
+  "selection": "Three middle-anchor 0.25 SD contrasts per each of the 15 primary split-4 fits; fixed original maximum, all supported queries.",
+  "scenarios": {
+    "base": {
+      "parameters": {
+        "lambda": 0.001,
+        "eta": 0.01,
+        "epsilon": 0.05,
+        "bias_SD": 0.0
+      },
+      "counts": {
+        "inherited": 40,
+        "finite": 3,
+        "no_positive_inner": 2,
+        "label_changed": 0,
+        "exact_zero": 0,
+        "protected_at_original_max": 26,
+        "gate_changed": 0
+      },
+      "detail": {
+        "finite_width_lower_SD": [
+          0.017214167305069476,
+          0.0070908045978589655,
+          0.009666333846058235
+        ]
+      }
+    },
+    "lambda_low": {
+      "parameters": {
+        "lambda": 0.0001,
+        "eta": 0.01,
+        "epsilon": 0.05,
+        "bias_SD": 0.0
+      },
+      "counts": {
+        "inherited": 42,
+        "finite": 2,
+        "no_positive_inner": 1,
+        "label_changed": 3,
+        "exact_zero": 0,
+        "protected_at_original_max": 28,
+        "gate_changed": 0
+      },
+      "detail": {
+        "finite_width_lower_SD": [
+          0.005270226051297788,
+          0.00501275036498948
+        ]
+      }
+    },
+    "lambda_high": {
+      "parameters": {
+        "lambda": 0.01,
+        "eta": 0.01,
+        "epsilon": 0.05,
+        "bias_SD": 0.0
+      },
+      "counts": {
+        "inherited": 38,
+        "finite": 4,
+        "no_positive_inner": 3,
+        "label_changed": 7,
+        "exact_zero": 0,
+        "protected_at_original_max": 20,
+        "gate_changed": 3
+      },
+      "detail": {
+        "finite_width_lower_SD": [
+          0.012284647220089914,
+          0.000570150611896156,
+          0.024098344034944198,
+          0.035896121375673225
+        ]
+      }
+    },
+    "eta_low": {
+      "parameters": {
+        "lambda": 0.001,
+        "eta": 0.001,
+        "epsilon": 0.05,
+        "bias_SD": 0.0
+      },
+      "counts": {
+        "inherited": 43,
+        "finite": 2,
+        "label_changed": 3,
+        "exact_zero": 0,
+        "protected_at_original_max": 28,
+        "gate_changed": 0
+      },
+      "detail": {
+        "finite_width_lower_SD": [
+          0.02613261631575003,
+          0.009344944297811396
+        ]
+      }
+    },
+    "eta_high": {
+      "parameters": {
+        "lambda": 0.001,
+        "eta": 0.05,
+        "epsilon": 0.05,
+        "bias_SD": 0.0
+      },
+      "counts": {
+        "inherited": 40,
+        "finite": 3,
+        "no_positive_inner": 2,
+        "label_changed": 0,
+        "exact_zero": 0,
+        "protected_at_original_max": 26,
+        "gate_changed": 0
+      },
+      "detail": {
+        "finite_width_lower_SD": [
+          0.017213877718903717,
+          0.0070908045978589655,
+          0.009666333846060601
+        ]
+      }
+    },
+    "epsilon_low": {
+      "parameters": {
+        "lambda": 0.001,
+        "eta": 0.01,
+        "epsilon": 0.025,
+        "bias_SD": 0.0
+      },
+      "counts": {
+        "inherited": 43,
+        "finite": 2,
+        "label_changed": 3,
+        "exact_zero": 0,
+        "protected_at_original_max": 28,
+        "gate_changed": 0
+      },
+      "detail": {
+        "finite_width_lower_SD": [
+          0.018410926143820908,
+          0.008144852641500522
+        ]
+      }
+    },
+    "epsilon_high": {
+      "parameters": {
+        "lambda": 0.001,
+        "eta": 0.01,
+        "epsilon": 0.25,
+        "bias_SD": 0.0
+      },
+      "counts": {
+        "inherited": 35,
+        "finite": 7,
+        "no_positive_inner": 3,
+        "label_changed": 5,
+        "exact_zero": 0,
+        "protected_at_original_max": 21,
+        "gate_changed": 0
+      },
+      "detail": {
+        "finite_width_lower_SD": [
+          0.02451262965659185,
+          0.033985269948039104,
+          0.021778946985985276,
+          0.0009544800959831172,
+          0.08539463719250749,
+          0.006969944900507753,
+          0.01822917965859173
+        ]
+      }
+    },
+    "bias_minus": {
+      "parameters": {
+        "lambda": 0.001,
+        "eta": 0.01,
+        "epsilon": 0.05,
+        "bias_SD": -0.05
+      },
+      "counts": {
+        "inherited": 40,
+        "finite": 3,
+        "no_positive_inner": 2,
+        "label_changed": 0,
+        "exact_zero": 0,
+        "protected_at_original_max": 26,
+        "gate_changed": 0
+      },
+      "detail": {
+        "finite_width_lower_SD": [
+          0.01721416730494098,
+          0.0070908045978589655,
+          0.00966633384606274
+        ]
+      }
+    },
+    "bias_plus": {
+      "parameters": {
+        "lambda": 0.001,
+        "eta": 0.01,
+        "epsilon": 0.05,
+        "bias_SD": 0.05
+      },
+      "counts": {
+        "inherited": 40,
+        "finite": 3,
+        "no_positive_inner": 2,
+        "label_changed": 0,
+        "exact_zero": 0,
+        "protected_at_original_max": 26,
+        "gate_changed": 0
+      },
+      "detail": {
+        "finite_width_lower_SD": [
+          0.017214167305194806,
+          0.0070908045978589655,
+          0.009666333846062879
+        ]
+      }
+    }
+  }
+}
