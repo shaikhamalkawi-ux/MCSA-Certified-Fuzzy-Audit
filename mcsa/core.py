@@ -156,8 +156,13 @@ def _make_dual(e,A,c,mu,rho,kind,trial):
         except np.linalg.LinAlgError:pass
     return dict(mu=[[i,str(w)] for i,w in weights],rho=str(rhoF),trial=np.asarray(trial,float).tolist())
 
-def _solve(e,kind,tau=None,j=None,initial=None):
-    m=e.m;A,h,c,const=_problem(e,kind,tau,j);hf=np.array([float(v) for v in h]);k=len(c)
+def _solve(e,kind,tau=None,j=None,initial=None,*,loss=None):
+    m=e.m;A,h,c,const=_problem(e,kind,tau,j)
+    if loss is not None:
+        if kind!="threshold": raise ValueError("loss needs epigraph")
+        A=np.vstack([A,np.r_[loss[0],0.]])
+        h=h+[loss[1]]
+    hf=np.array([float(v) for v in h]);k=len(c)
     H=m.P.T@m.P/m.n+m.lam*np.eye(m.p);g=m.P.T@(m.P@m.beta-m.y)/m.n+m.lam*m.beta
     # objective difference; scaled for SLSQP only; all checks use exact absolute objective.
     Jscale=max(float(e.J),1e-18)
@@ -170,7 +175,7 @@ def _solve(e,kind,tau=None,j=None,initial=None):
     bounds=[(-float(e.B),float(e.B))]*m.p+([(0,None)] if kind=="threshold" else [])
     if initial is None:initial=np.zeros(m.p)
     initial=np.asarray(initial,dtype=float)
-    if not e.accept(initial,tau if kind in ("sign","functional") else None):raise ValueError("a certified feasible seed is required")
+    if (loss is not None and not loss[2](initial)) or not e.accept(initial,tau if kind in ("sign","functional") else None):raise ValueError("a certified feasible seed is required")
     seed=np.r_[initial,float(e.values(initial)[3])] if kind=="threshold" else initial
     mu=np.zeros(len(A));dual=_make_dual(e,A,c,mu,0,kind,initial)
     best_d=initial.copy();best_u=e.values(initial)[3] if kind=="threshold" else const+_dot(_vec(c),_vec(initial))
@@ -182,7 +187,7 @@ def _solve(e,kind,tau=None,j=None,initial=None):
             d=z[:m.p]
             for mix in (1.,1.-1e-10,1.-1e-8,1.-1e-6,1.-1e-4,0.999,0.99,0.9,0.5,0.):
                 alt=initial+mix*(d-initial)
-                if e.accept(alt,tau if kind in ("sign","functional") else None):
+                if (loss is None or loss[2](alt)) and e.accept(alt,tau if kind in ("sign","functional") else None):
                     val=e.values(alt)[3] if kind=="threshold" else const+_dot(_vec(c),_vec(alt))
                     if val<best_u:best_d=alt;best_u=val
                     break
@@ -222,6 +227,8 @@ def _solve(e,kind,tau=None,j=None,initial=None):
                 except (ValueError,RuntimeError,np.linalg.LinAlgError):pass
             evaluate(z,dvs)
     if best_l>best_u:raise ArithmeticError("certificate contradiction")
+    if loss is not None:
+        return dict(kind="finite",lower_exact=str(best_l),upper_exact=str(best_u),delta=best_d.tolist(),dual=best_dual)
     rec=dict(version="0.1.0",model_sha256=m.fingerprint(),kind=kind,epsilon=str(e.eps),eta=str(e.eta),
              tau=None if tau is None else str(tau),j=j,delta=best_d.tolist(),dual=best_dual,
              lower_exact=str(best_l),upper_exact=str(best_u))

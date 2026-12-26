@@ -1,0 +1,40 @@
+{
+  "operating": {
+    "distinct_fit_anchor_feature": 24,
+    "finite": 54,
+    "finite_battery": 24,
+    "finite_hydraulic": 19,
+    "finite_solar": 11,
+    "fits_with_finite": 18,
+    "inherited": 1060,
+    "same_direction": 162,
+    "shared_inner": 153,
+    "supported_groups": 236,
+    "unsupported": 35,
+    "zero": 66
+  },
+  "pooled": {
+    "distinct_fit_anchor_feature": 29,
+    "finite": 59,
+    "finite_battery": 26,
+    "finite_hydraulic": 21,
+    "finite_solar": 12,
+    "fits_with_finite": 18,
+    "inherited": 1142,
+    "unsupported": 35,
+    "zero": 69
+  },
+  "reference": {
+    "distinct_fit_anchor_feature": 5,
+    "finite": 5,
+    "finite_battery": 2,
+    "finite_hydraulic": 2,
+    "finite_solar": 1,
+    "fits_with_finite": 5,
+    "inherited": 82,
+    "same_direction": 12,
+    "shared_inner": 11,
+    "supported_groups": 18,
+    "zero": 3
+  }
+}

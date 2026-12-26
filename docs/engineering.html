@@ -1,16 +1,133 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MCSA | Engineering feature-effect audit</title><link href="style.css" rel="stylesheet"></head>
-<body><header class="hero"><div class="wrap"><div class="headerline"><span class="brand"><span class="mark">M</span> MCSA / Engineering audit</span><a class="gh" href="index.html">All audit tools</a></div><h1>Full-record feature-effect auditing</h1><p>Compare certified finite contrasts on sampled and complete measurement records.</p></div></header>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore how full-record compatibility, measurement uncertainty and operating conditions affect certified feature directions in three engineering systems.">
+<title>Engineering reliability windows · MCSA</title>
+<link href="engineering.css" rel="stylesheet">
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav><a class="brand" href="index.html"><span>M</span> MCSA <small>Engineering research</small></a><a href="index.html">All audit tools ↗</a></nav>
+<div class="headline">
+<div><p class="eyebrow">Full-record model audit · C14</p>
+<h1>When does a feature keep its direction?</h1>
+<p>Choose a model and a feature, then vary the assumed measurement error to see which tolerances guarantee a positive or negative contrast.</p></div>
+<div class="hero-side" aria-label="Study coverage"><b>45</b> fitted cases <br>5 model families<br>3 engineering systems</div>
+</div>
+<div class="jump"><a href="#explore">Windows</a><a href="#fit">Fit &amp; compatibility</a><a href="#pv">PV channel check</a><a href="#sampling">Sampling risk</a></div>
+</div></header>
 <main class="wrap">
-<section class="panel">
-<div class="intro"><div><h2>Independent engineering validation</h2><p>45 fitted cases · five frozen feature families · three measured domains</p></div><div class="downloads"><a href="engineering_summary.json" download>Results JSON ↓</a><a href="core_risk.csv" download>Core coverage CSV ↓</a></div></div>
-<p class="note">Conditional retrospective audit, not causal inference, instrument calibration or a plant-safety decision. A nonempty gate does not imply adequate forecast accuracy.</p>
-<div class="archive-controls"><div><label for="domain">Domain</label><select id="domain"><option value="battery">Battery aging</option><option value="hydraulic">Hydraulic rig</option><option value="solar">Photovoltaic monitoring</option></select></div><div><label for="fold">Held-out split</label><select id="fold"><option value="0">Group / block 0</option><option value="1">Group / block 1</option><option value="4">Forward / group 4</option></select></div><div><label for="family">Fixed feature family</label><select id="family"><option value="affine">Affine ridge</option><option value="quadratic">Quadratic</option><option value="hinge_spline">Hinge spline</option><option value="rbf">Radial basis</option><option value="tsk">Takagi–Sugeno</option></select></div></div>
-<p class="error" id="err" hidden></p>
-<article class="card"><h3>Compatibility and prediction</h3><p id="caseInfo" class="reading" aria-live="polite">Loading verified aggregates…</p>
-<div class="table-scroll"><table class="external-table"><thead><tr><th>Calibration envelope</th><th>τ (SD)</th><th>Grid</th><th>Full</th><th>Singleton exclusions</th></tr></thead><tbody id="gates"></tbody></table></div>
-<p id="thresholds" class="note"></p></article>
-<article class="card" style="margin-top:1rem"><h3>Shared local contrast and decision support</h3><p class="note">Wide envelope; one common training-supported endpoint query, in standardized output per standardized input. These are verified aggregate results, not certificates for newly entered data.</p><div class="table-scroll"><table class="external-table"><thead><tr><th>Feature</th><th>Training only</th><th>Grid</th><th>Full</th><th>Full outer interval</th><th>Interpretation</th></tr></thead><tbody id="effects"></tbody></table></div><p id="guidance" class="reading"></p></article>
-<article class="card" style="margin-top:1rem"><h3>Coverage of one known conflict core</h3><p class="note">Uniform sample without replacement; a lower bound on all possible conflict detections. Other conflict cores may exist.</p><div class="archive-controls"><div><label for="N">Record rows</label><input id="N" type="number" min="1" max="100000000" step="1" value="251901"></div><div><label for="k">Known core size</label><input id="k" type="number" min="1" max="10000" step="1" value="2"></div><div><label for="m">Sample rows</label><input id="m" type="number" min="0" max="100000000" step="1" value="25191"></div></div><p id="risk" class="reading" aria-live="polite"></p></article>
-</section></main><script type="module" src="engineering.js"></script></body></html>
+<section id="explore">
+<div class="rowhead"><div><p class="eyebrow">01 / Direction</p><h2>Reliability window</h2></div><a class="download" href="windows.json" download>Window data ↓</a></div>
+<div class="controls">
+<div><label for="domain">System</label><select id="domain"><option value="battery">Battery aging</option><option value="hydraulic">Hydraulic rig</option><option value="solar">Photovoltaic inverters</option></select></div>
+<div><label for="fold">Held-out split</label><select id="fold"><option value="0">Group 0</option><option value="1" selected>Group 1</option><option value="4">Group 4</option></select></div>
+<div><label for="family">Model family</label><select id="family"><option value="affine">Affine ridge</option><option value="quadratic">Quadratic</option><option value="hinge_spline" selected>Hinge spline</option><option value="rbf">Radial basis</option><option value="tsk">Takagi–Sugeno</option></select></div>
+</div>
+<p class="err" id="err" role="alert" hidden></p>
+<p class="err" id="windowError" role="alert" hidden></p>
+<div id="windowBox" hidden>
+<div class="controls">
+<div><label for="feature">Feature</label><select id="feature"></select></div>
+<div><label for="anchor">Operating point</label><select id="anchor"></select></div>
+<div><label for="step">Forward step h · input SD</label><select id="step"></select></div>
+</div>
+<p class="note" id="supportNote"></p>
+<div class="instrument">
+<div class="plot-box">
+<div class="rowhead"><h3 id="direction" aria-live="polite">Loading verified bounds…</h3><span class="tag" id="type"></span></div>
+<p class="big" id="interval"></p>
+<div class="plot" id="plot" role="img"></div>
+<div class="ticks"><span id="leftTick"></span><span>Envelope τ · output SD</span><span id="rightTick"></span></div>
+<div class="legend"><span><i class="base"></i>At ξ = 0</span><span><i class="shield"></i>At chosen error</span><span><i class="pin"></i>Chosen τ</span></div>
+<p class="decision" id="verdict" aria-live="polite"></p>
+</div>
+<div class="params">
+<label for="xi">Response error bound ξ · SD</label><input id="xi" type="number" min="0" max="100" step="any" value="0">
+<div class="buttons"><button id="zero">Zero</button><button id="small">0.005</button><button id="moderate">0.01</button><button id="large">0.05</button></div>
+<label for="tau">Measurement tolerance τ · SD</label><input id="tau" type="number" min="0" max="100000" step="any" value="0">
+<div class="buttons"><button id="useP95">95th pct.</button><button id="useMax">Max.</button><button id="middle">Inside window</button></div>
+<p class="note" id="presets"></p>
+</div>
+</div>
+<dl class="metrics">
+<div><dt>Feasibility upper bound</dt><dd id="uf"></dd></div>
+<div><dt>Positive loss lower bound</dt><dd id="lp"></dd></div>
+<div><dt>Negative loss lower bound</dt><dd id="ln"></dd></div>
+<div><dt>Window width at chosen ξ</dt><dd id="width"></dd></div>
+</dl>
+<p id="aggregate" class="note"></p>
+<details><summary>How to interpret these bounds</summary>
+<p id="precise"></p>
+<p>For a fixed model class, fixed covariates and fixed training scales, each held-out response can move by at most ξ in output SD. A common feasible witness survives for τ ≥ U<sub>feas</sub> + ξ. A strict sign survives for τ &lt; L<sub>loss</sub> − ξ. Their overlap gives a sufficient interval. Its lower endpoint is included and its upper endpoint excluded. Touching zero can end strict protection without a reversal.</p>
+<p>An infinite bound means the input and training constraints already protect that direction. An unresolved bound cannot support a direction claim. Rounded labels aid reading. The calculator compares the exported bounds and typed decimal inputs at higher precision. Certification of the stored results is performed in Python. The error bound is a sensitivity assumption. Sensor accuracy remains unknown.</p>
+<p>SD denotes standard deviation. The training objective allowance is 1% and the prediction budget is 0.05 output SD. Reference queries use the fitting row closest to the standardized mean. Other points use a row near each operating third’s median and require local coverage of both endpoints. An observed association alone cannot support a physical intervention.</p>
+</details>
+</div>
+<details id="followup">
+<summary>Post hoc checks · Exact zero widths and observed calibrations</summary>
+<p id="faceReport">At ξ = 0, the original audit found no positive inner window for 71 eligible contrasts. A post hoc exact check found opposite signs at the smallest feasible tolerance for <strong>69 of 71</strong> contrasts (66 operating and 3 reference). Both signs remain feasible at every larger tolerance, so their protected width is exactly zero. The two remaining cases have negative directions over intervals narrower than 6.49 × 10<sup>−18</sup> SD. Neither interval contains any binary64 tolerance. These are low-irradiance PV ambient-temperature contrasts in split 1, hinge spline, steps 0.10 and 0.25. The exact totals are 54 finite operating windows and 5 finite reference windows. The calculator above displays the first-pass bounds.</p>
+<p>At ξ = 0.001 SD, the upper bounds prove zero robust width for all 71. Across all 128 contrasts with finite loss in both directions, 46 retain positive width at this error and 82 have zero width.</p>
+<p>At ξ = 0, the two empirical calibrations below refer to the full record. They stay fixed when you change the controls above. The 35 operating contrasts without local coverage are excluded. The 90 reference contrasts use a separate design without this screen.</p>
+<div class="controls"><div><label for="followGroup">Contrasts included</label><select id="followGroup"><option value="pooled">All eligible · 1,270</option><option value="operating">Operating · 1,180</option><option value="reference">Reference · 90</option></select></div></div>
+<div class="table-scroll"><table><thead><tr><th>Calibration residual</th><th>Protected</th><th>Reversible</th><th>Incompatible</th></tr></thead><tbody id="followRows" aria-live="polite"></tbody></table></div>
+<p id="finiteNotes"></p>
+<p>All protected signs at these two tolerances were already guaranteed by the training and input constraints. A reversible contrast has feasible witnesses of both signs. Incompatibility means no admissible fit explains all readings. These counts include the post hoc recheck of the hydraulic pressure contrast.</p>
+</details>
+</section>
+<section id="fit">
+<div class="rowhead"><div><p class="eyebrow">02 / Model check</p><h2>Fit and compatibility</h2></div><a class="download" href="engineering_summary.json" download>Case data ↓</a></div>
+<p id="caseInfo" class="decision" aria-live="polite">Loading case data…</p>
+<div class="table-scroll"><table><thead><tr><th>Calibration envelope</th><th>τ (SD)</th><th>Grid</th><th>Full</th><th>Singleton exclusions</th></tr></thead><tbody id="gates"></tbody></table></div>
+<p id="thresholds" class="note"></p>
+<h3>Reference contrasts at maximum calibration residual</h3>
+<p class="note">The two center queries use h = 0.25. The error stress test above leaves this table unchanged. Effect units are training output SD per training input SD.</p>
+<div class="table-scroll"><table><thead><tr><th>Feature</th><th>Training only</th><th>Grid</th><th>First pass, full</th><th>Outer interval (approx.)</th><th>Interpretation</th></tr></thead><tbody id="effects"></tbody></table></div>
+<p id="guidance" class="note"></p>
+<p class="note"><strong>Post hoc exact recheck.</strong> The primary analysis retained one unresolved reference contrast for pressure in hydraulic fold 4, affine ridge. A negative witness from the input-only audit also satisfied the full record. Together with the positive witness it established reversibility. Across the 90 full-record reference contrasts, refinement gives five reversible and zero unresolved. The table preserves the original classifications.</p>
+<details id="screenCheck">
+<summary>How many compatibility checks need an optimization solve?</summary>
+<p>For each fit, two calibration envelopes apply to both grid and full records. The largest absolute residual R certifies compatibility when R ≤ τ and incompatibility when R &gt; τ + ε. Other cases require the threshold solver. Changing ε here affects this summary only.</p>
+<div class="controls"><div><label for="screenBudget">Prediction budget ε · SD</label><select id="screenBudget"><option value="0.05">0.05 · primary</option><option value="0.1">0.10</option><option value="0.25">0.25</option></select></div></div>
+<dl id="screenCards" class="metrics" aria-live="polite"></dl>
+<p id="screenNote" role="status"></p><p><a href="cascade_summary.json" download>Download screen results ↓</a></p>
+</details>
+</section>
+<section id="pv">
+<div class="rowhead"><div><p class="eyebrow">03 / PVDAQ 9068</p><h2>Does the choice of power channel matter?</h2></div><a class="download" href="pv_diagnostic.json" download>Channel data ↓</a></div>
+<p class="prose">The corrected outcome sums direct inverter AC channels 150143 and 150144. A thermocouple recorded 3,276.7 °C in 135,859 of 135,873 nonmissing slots. We excluded channel 149730 before aggregating the other three thermocouples. The signed meter remains a separate diagnostic.</p>
+<dl class="metrics" id="pvCards"></dl>
+<p id="pvQA" class="note"></p>
+<details id="padCheck">
+<summary>How did the irradiance screen affect the sample?</summary>
+<p>Constant readings from pad 1 excluded many high-output summer hours. A separate sensitivity analysis used pad 2 alone for irradiance, the daylight threshold and the constant-trace check. Other quality checks still used both pads. The outcome was direct inverter power in both analyses.</p>
+<div class="table-scroll"><table><thead><tr><th>Period</th><th>Primary hours</th><th>Added</th><th>Lost</th><th>Pad 2 hours</th></tr></thead><tbody id="padRows"></tbody></table></div>
+<p id="padNotes" role="status"></p><p><a href="pv_pad2.json" download>Download sensitivity results ↓</a></p>
+</details>
+<h3>Matched inverter and meter responses</h3>
+<div class="pvPick"><label for="pvFold">Paired held-out period</label><select id="pvFold"><option value="0">Jan–Mar 2024</option><option value="1" selected>Apr–Jun 2024</option><option value="4">Jan–Apr 2025 · forward</option></select><label for="pvFeature">Feature</label><select id="pvFeature"><option value="module_degC">Module temperature</option><option value="poa_W_m2">Plane-of-array irradiance</option></select></div>
+<div class="table-scroll"><table><thead><tr><th>Model</th><th>Direct inverters</th><th>Signed meter</th><th>Paired status</th></tr></thead><tbody id="pvRows"></tbody></table></div>
+<p class="note" id="pvNotes"></p>
+<p class="note">The two responses were fit and calibrated separately on identical timestamps and design matrices. Opposite protected signs describe different fitted outcomes. They do not establish a physical reversal. <a href="https://doi.org/10.25984/1846021">PVDAQ source ↗</a></p>
+</section>
+<section id="sampling">
+<div class="rowhead"><div><p class="eyebrow">04 / Sampling risk</p><h2>Which sample catches a conflict?</h2></div><a class="download" href="core_risk.csv" download>Core coverage CSV ↓</a></div>
+<p class="prose">In 63 incompatible full-record checks at ε = 0.05, at least one row alone ruled out compatibility. Compare the chance of sampling any such row, averaged over checks. A miss leaves compatibility open.</p>
+<div class="controls">
+<div><label for="sampleSystem">System</label><select id="sampleSystem"><option value="all">All systems</option><option value="battery">Battery aging</option><option value="hydraulic">Hydraulic rig</option><option value="solar">Photovoltaic inverters</option></select></div>
+<div><label for="sampleBudget">Fraction of rows</label><select id="sampleBudget"><option>1%</option><option>5%</option><option selected>10%</option><option>25%</option><option>50%</option></select></div>
+</div>
+<dl id="sampleCards" class="metrics" aria-live="polite"></dl>
+<p id="samplingNotes" class="note" role="status"></p>
+<p class="note">The adaptive design draws a uniform pilot of half the sample, rounded up. It then selects neighbors of the pilot row with the largest absolute residual. Exact counts use the same fixed records as the uniform design. Checks share data across models and calibration envelopes. <a href="sampling_exact_summary.json" download>Download exact sampling summaries ↓</a></p>
+<h3>Separate calculator for one known conflict core</h3>
+<p class="note">Uniform sampling without replacement. The chance of drawing the entire core gives a lower bound on detecting any conflict. Edit the illustrative counts below independently of the study above.</p>
+<div class="controls"><div><label for="N">Record rows</label><input id="N" type="number" min="1" max="100000000" step="1" value="251901"></div><div><label for="k">Known core size</label><input id="k" type="number" min="1" max="10000" step="1" value="2"></div><div><label for="m">Sample rows</label><input id="m" type="number" min="0" max="100000000" step="1" value="25191"></div></div><p id="risk" class="decision" aria-live="polite"></p>
+</section>
+</main>
+<footer><div class="wrap"><span>Finite-record comparisons · No causal or plant-safety inference</span><a href="https://github.com/shaikhamalkawi-ux/MCSA-Certified-Fuzzy-Audit">Source code ↗</a></div></footer>
+<script type="module" src="engineering.js"></script>
+<script type="module" src="windows.js"></script>
+</body></html>

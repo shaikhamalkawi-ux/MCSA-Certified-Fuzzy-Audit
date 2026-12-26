@@ -1,0 +1,86 @@
+{
+  "cases": 45,
+  "seconds": 116.0010758569997,
+  "checks": {
+    "thresholds": 90,
+    "gate_decisions": 180,
+    "grid_effects": 90,
+    "grid_POSITIVE": 38,
+    "full_effects": 90,
+    "full_WITHHELD": 44,
+    "singleton_counts": 90,
+    "training_only": 90,
+    "training_only_POSITIVE": 58,
+    "input_only": 90,
+    "input_only_POSITIVE": 58,
+    "supported": 1270,
+    "infinite": 1142,
+    "finite": 1398,
+    "nonempty_inner": 57,
+    "unsupported": 35,
+    "window_queries": 1305,
+    "grid_REVERSIBLE": 5,
+    "full_POSITIVE": 30,
+    "full_REVERSIBLE": 4,
+    "training_only_REVERSIBLE": 8,
+    "input_only_REVERSIBLE": 8,
+    "finite_with_dual": 128,
+    "grid_WITHHELD": 36,
+    "training_only_NEGATIVE": 24,
+    "input_only_NEGATIVE": 24,
+    "grid_NEGATIVE": 11,
+    "full_NEGATIVE": 11,
+    "full_UNRESOLVED": 1
+  },
+  "tamper_tests_rejected": [
+    "model",
+    "declared budget",
+    "upper bound",
+    "lower bound",
+    "primal witness",
+    "dual sign",
+    "duplicate multiplier",
+    "epigraph mass",
+    "response array",
+    "status",
+    "endpoint",
+    "contrast rounding"
+  ],
+  "max_abs_reconstruction_error": 1.446665010007564e-11,
+  "notes": "Exact replay from represented arrays. Numerical reconstruction from prepared CSVs with absolute tolerance 1e-9. No optimizer imported.",
+  "post_hoc_transfer": {
+    "before": {
+      "POSITIVE": 30,
+      "REVERSIBLE": 4,
+      "NEGATIVE": 11,
+      "UNRESOLVED": 1
+    },
+    "after": {
+      "POSITIVE": 30,
+      "REVERSIBLE": 5,
+      "NEGATIVE": 11
+    },
+    "changed": [
+      [
+        "hydraulic_4_affine",
+        "pressure_bar"
+      ]
+    ],
+    "attempted": {
+      "grid": 92,
+      "full": 92,
+      "training_only": 92,
+      "input_only": 92
+    },
+    "feasible": {
+      "full": 92,
+      "input_only": 88,
+      "grid": 16,
+      "training_only": 9
+    }
+  },
+  "finite_inner_witnesses": {
+    "total": 57,
+    "strict_opposite": 57
+  }
+}

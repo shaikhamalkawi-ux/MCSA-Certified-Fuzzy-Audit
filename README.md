@@ -1,5 +1,60 @@
-# MCSA — Measurement-Conditioned Sign Auditing
-Original Python implementation for mathematically certified measurement-compatibility margins and coefficient-sign decisions in finite, fixed-basis, linear-in-parameter models (including TSK fuzzy consequents). Version 0.1.0.
+# MCSA · Certified feature-effect auditing
+
+## Reliability windows and corrected engineering benchmark · 0.7.0
+
+[Explore the measured cases](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/engineering.html) · [Protocol](study/PROTOCOL.md) · [Aggregate tables](study/aggregates) · [Sources](benchmark/source_manifest.csv)
+
+Given a fitted map and finite endpoints, compute the smallest compatible measurement tolerance and the first tolerance allowing loss of each strict direction. Use `mcsa.reliability_window`, verify with `mcsa.verify_window`, then call `mcsa.inner_window(record, sign, xi)` for a guaranteed half-open interval under a fixed-scale response change. Absence of an inner interval does not prove an exact zero width. Infinite protection comes from the input-only class. Neither a zero touch nor a small solver residual demonstrates reversal.
+
+**Correction.** The previous photovoltaic task mixed an unusable temperature channel with module temperatures and used a signed meter as its target. Its pooled results are superseded. Site 9068 now uses two inverter outputs and 3,984 hours. A separate 3,565-hour matched study retains the meter as a distinct response. All five maps were refit for PV. The battery and hydraulic fits were frozen. The reference point is nearest the training mean. Three local regimes per fold have explicit endpoint coverage checks.
+
+Of 1,215 operating queries, 35 fail coverage, 1,060 inherit a sign, 52 admit a positive certified finite interval and 68 have no positive inner width. For the 90 separate center queries the corresponding counts are 0, 82, 5 and 3. The [exact follow-up](study/aggregates/refined.json) distinguishes 66 zero operating widths from [two positive ones below binary64 resolution](study/aggregates/tiny.json), and settles the three reference widths at zero. In total 54 operating windows and five reference windows have positive finite width. None contains either calibrated tolerance. For the 69 zeros two admissible effects of opposite signs occur at minimum feasibility. Exact proofs use the frozen representation, and the two extremely small intervals offer no actionable measurement margin.
+
+The wide envelope yields 41 protected, 44 withheld, four reversible and one unresolved initially. Exact post hoc witness transfer resolves the last as reversible. The stored first-pass outputs remain unchanged. These are repeated contrasts on 45 fits. No general adaptive advantage was established.
+
+A separate irradiance sensitivity restored 809 of the 810 hours excluded by the constant-channel filter. Four of 30 full gate decisions changed. The wide-envelope reference labels did not change. See [the retrospective specification](study/PV_SENSITIVITY.md) and [results](study/aggregates/pv_pad2.json).
+
+### Reproduction
+
+Use Python 3.12 and a source checkout for experiments. A wheel installs the core library. The small example is independent of the engineering files.
+
+```sh
+python -m pip install -r study/environment.txt
+python -m pip install '.[benchmark]'
+python -m unittest discover -s tests -v
+python study/window_example.py
+(cd docs && npm test)
+# Generate from seven provider files in a new directory, including alternative solver runs
+bash study/reproduce.sh ../new-results rebuild ../native
+# Alternatively, verify a working copy of the private study evidence without downloads or fitting
+bash study/reproduce.sh ../results-copy replay
+```
+
+Use the recorded source versions. Source changes trigger a checksum failure. Do not disable Python assertions. Use an empty output path for a new experiment. Scripts replaying existing records refresh derived summaries and timings. The accepted solver proposals are checked against their own stored arrays. Different hardware and dependency versions can alter numerical candidates. The exact counts condition on the supplied representations.
+
+### Public pressure certificate
+
+For a small real-data replay, use the public UCI hydraulic archive and the [pressure proof](study/pressure_certificate.json). It contains fitted coefficients and proof records only. The checker reconstructs both endpoint features, checks the archived fit against a new ridge solve, then verifies the window and both signs at maximum calibration without calling an optimization routine for the audit.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/study:$PWD/benchmark"
+python study/prepare_pressure.py ../uci
+python study/check_pressure.py ../uci/hydraulic.csv
+```
+
+Use Python 3.12 and the pinned environment above. A difference in the exact stored arrays causes verification to stop. The two-row synthetic certificate can also be checked offline. Run the standalone pressure example separately from a full rebuild.
+
+### Extra checks
+
+- [Sensitivity and both calibrated envelopes](study/aggregates/erosion.json). The operating map has 1,180 supported contrasts. At maximum calibration, 531 are protected, 68 are reversible and 581 are withheld. All protected effects inherit their sign from the class with held-out inputs alone.
+- [Descriptive comparators](study/aggregates/descriptive.csv). Of 79 center contrasts with at least 95% agreement over 1,000 cluster resamples per fit, 40 correspond to an incompatible record. Partial dependence and the local ALE bin average different sets of inputs.
+- [Simulated stress test](study/aggregates/stream_stress.csv). Run `python study/stream_stress.py ../results-copy` with the paths exported above. The seed uses 441 real cycles, plus up to 999,559 generated, nonbinding rows. This measures exact witness replay after extending the record. It excludes a fresh million-row solve.
+
+The study tables and viewer retain the first-pass brackets and display the post hoc classifications separately. The exact optimizers for the two tiny widths are specific to the supplied data version. See `study/check_faces.py`, `study/check_tiny.py` and `study/summarize_refinements.py`. The rebuild mode checks the exact proofs against reconstructed models and fails on incompatible feature rounding. The primary calculator keeps its original conservative inner bounds.
+
+The distribution includes public code, site-level diagnostics, aggregate model results, and synthetic proof examples. The public-data providers retain the source rights. The manuscript and private arrays are excluded. For the browser, serve docs by HTTP. The viewer reads windows.json, engineering_summary.json, pv_diagnostic.json, pv_pad2.json, cascade_summary.json and sampling_exact_summary.json generated in the output directory. To update the viewer after an independent rebuild, copy those six JSON files together after verification.
+
+### Earlier compatible functionality
 
 ## Install and run
 Python 3.10+; NumPy and SciPy.
@@ -65,28 +120,3 @@ contiguous windows, shifted phases and fractional-packing repair bounds.
 `mcsa.decision.decision` is a conservative reporting policy, not operational
 equipment control.
 
-### Independent engineering benchmark
-45 fixed-model/split cases (five maps; battery, hydraulic, PV), with all
-eligible audit records used in each gate. The accompanying web app is
-[Engineering feature effects](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/engineering.html).
-
-From a clean source checkout, Python 3.12 tested:
-```sh
-python -m pip install '.[benchmark]'
-python benchmark/download.py native
-python benchmark/prepare.py native work/task
-python benchmark/solar.py native work/task/solar.csv
-python benchmark/run.py work/task work/audits --fold-list 0 1 4
-python benchmark/run.py work/task work/audits --verify
-python benchmark/compare.py work/audits work/compare
-python benchmark/summarize.py work work/summary.json
-python benchmark/scaling.py work/audits work/scaling.csv
-python benchmark/synthetic_cores.py work/gold_cores.json
-```
-See `benchmark/PROTOCOL.md`, source hashes in `benchmark/source_manifest.csv`,
-and aggregate outcome JSON in `docs/engineering_summary.json`. Native data
-remain with their providers; the download script validates exact hashes.
-Benchmark aggregate release does not include private manuscript, raw data,
-private fitted arrays or per-case private exact certificates. The research
-archive contains certificates for local replay. The source package can be
-built as a wheel and installed locally; PyPI publication is not claimed.

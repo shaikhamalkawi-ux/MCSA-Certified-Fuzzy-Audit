@@ -1,0 +1,36 @@
+{
+  "solver": "Clarabel",
+  "version": "0.11.1",
+  "comparison_absolute_tolerance": 1e-06,
+  "wall_timing": "single run, includes problem assembly and solver setup, excludes reading and comparison",
+  "thresholds": {
+    "count": 45,
+    "status": {
+      "Solved": 29,
+      "AlmostSolved": 16
+    },
+    "median_wall_seconds": 0.07681852999985495,
+    "median_solver_seconds": 0.064865012,
+    "sum_wall_seconds": 5.014672864001113,
+    "max_positive_violation": 1.167233296128778e-09,
+    "max_distance_to_bracket": 5.519497081607483e-09,
+    "outside_exact_bracket": 41,
+    "outside_tolerance": 0
+  },
+  "extrema": {
+    "count": 92,
+    "status": {
+      "Solved": 88,
+      "AlmostSolved": 4
+    },
+    "median_wall_seconds": 0.08825209149995317,
+    "median_solver_seconds": 0.07473740100000001,
+    "sum_wall_seconds": 9.327953126000011,
+    "max_positive_violation": 1.2314524400203197e-12,
+    "max_distance_to_bracket": 1.5133155889784228e-07,
+    "outside_exact_bracket": 11,
+    "outside_tolerance": 0
+  },
+  "total_gates_compared": 90,
+  "gate_mismatches": 0
+}

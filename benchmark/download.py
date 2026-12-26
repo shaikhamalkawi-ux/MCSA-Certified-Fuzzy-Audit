@@ -1,4 +1,4 @@
-"""Fetch the six verified native source objects and check SHA-256 before preparation."""
+"""Fetch the seven pinned native source objects and check SHA-256 before preparation."""
 from pathlib import Path
 import argparse,csv,hashlib,urllib.request,tarfile
 def sha(p):

@@ -1,0 +1,84 @@
+{
+  "totals": {
+    "0.05": {
+      "decisions": 180,
+      "early_empty": 120,
+      "early_nonempty": 58,
+      "deferred": 2,
+      "fallback_solves": 2,
+      "final_empty": 120,
+      "unresolved": 0,
+      "always_s": [
+        13.145372187,
+        13.540974782,
+        12.85275864
+      ],
+      "cascade_s": [
+        0.891265504,
+        0.839667744,
+        0.831606119
+      ],
+      "paired_ratio": 15.455343998015962,
+      "joint_zones": 7,
+      "max_gap_lower": 0.006214468307977353,
+      "max_gap_upper": 0.0062144683173509865,
+      "multiple": 6
+    },
+    "0.1": {
+      "decisions": 180,
+      "early_empty": 117,
+      "early_nonempty": 58,
+      "deferred": 5,
+      "fallback_solves": 5,
+      "final_empty": 117,
+      "unresolved": 0,
+      "always_s": [
+        14.272179674
+      ],
+      "cascade_s": [
+        1.015206596
+      ],
+      "paired_ratio": 14.058399275806122,
+      "joint_zones": 24,
+      "max_gap_lower": 0.019120928972123526,
+      "max_gap_upper": 0.019120928990170878,
+      "multiple": 21
+    },
+    "0.25": {
+      "decisions": 180,
+      "early_empty": 91,
+      "early_nonempty": 58,
+      "deferred": 31,
+      "fallback_solves": 31,
+      "final_empty": 107,
+      "unresolved": 0,
+      "always_s": [
+        13.259298411
+      ],
+      "cascade_s": [
+        5.765229333
+      ],
+      "paired_ratio": 2.29987354277551,
+      "joint_zones": 15,
+      "max_gap_lower": 0.06847071932574927,
+      "max_gap_upper": 0.06847071963465123,
+      "multiple": 9
+    },
+    "repair_05": {
+      "cases": 63,
+      "mandatory": 1858,
+      "at_least_one": 63,
+      "at_least_two": 52,
+      "extra": 18,
+      "exact": 45,
+      "min_deletions_lower": 1876,
+      "min_deletions_upper": 2077
+    }
+  },
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "machine": "x86_64"
+  }
+}

@@ -19,3 +19,33 @@ assert.equal(checked,90);
 const x=selectCase(d,'battery',0,'affine');
 assert.equal(x.states.grid.gates[1],'NONEMPTY');assert.equal(x.states.full.gates[1],'EMPTY');
 console.log('45 case selectors; 90 data-bound decision checks; risk checks passed');
+const aggregate=file=>{
+  const read=prefix=>JSON.parse(fs.readFileSync(new URL(prefix+file+'.json',import.meta.url)));
+  const app=read('./');
+  assert.deepEqual(app,read('../study/aggregates/'));
+  return app;
+};
+const pad=aggregate('pv_pad2');
+const pop=pad.population;
+for(const i of Object.keys(pop.all.period)){
+  assert.equal(pop.primary.period[i]+pop.added.period[i]-pop.lost.period[i],pop.all.period[i]);
+}
+assert.equal(pop.primary.n-pop.lost.n,pop.common);
+assert.equal(pop.common+pop.added.n,pop.all.n);
+assert.equal(pad.gates.changed,pad.gates.transitions['EMPTY -> NONEMPTY']);
+assert.equal(pad.effects.changed,0);
+const totals=aggregate('cascade_summary').totals;
+for(const eps of ['0.05','0.1','0.25']){
+  const a=totals[eps];
+  assert.equal(a.decisions,a.early_empty+a.early_nonempty+a.deferred);
+  assert.ok(a.final_empty>=a.early_empty&&a.final_empty<=a.early_empty+a.deferred);
+}
+const exact=aggregate('sampling_exact_summary');
+for(const domain of ['all','battery','hydraulic','solar']){
+  for(const budget of [1,5,10,25,50]){
+    const a=exact[domain][budget];
+    assert.equal(a.positive+a.negative,a.cases);
+    assert.ok(Math.abs(a.gain-(a.adaptive-a.uniform))<1e-14);
+  }
+}
+console.log('Pad-2 sensitivity, three screen budgets, and 20 sampling summaries match the published aggregates.');

@@ -1,0 +1,123 @@
+{
+  "threshold": {
+    "version": "0.1.0",
+    "model_sha256": "74358ad271f5ef95598993b6e2df5acfb496fe9ca579c61598a642edb22f1491",
+    "kind": "threshold",
+    "epsilon": "1",
+    "eta": "1",
+    "tau": null,
+    "j": null,
+    "delta": [
+      1.0
+    ],
+    "dual": {
+      "mu": [],
+      "rho": "0",
+      "trial": [
+        0.0
+      ]
+    },
+    "lower_exact": "1/2",
+    "upper_exact": "1/2"
+  },
+  "input": {
+    "status": "REVERSIBLE",
+    "lower": -1.0,
+    "upper": 1.0,
+    "min_witness_upper": -1.0,
+    "max_witness_lower": 1.0,
+    "rounding_error_bound_exact": "0",
+    "nominal": 0.0,
+    "min_certificate": {
+      "version": "0.1.0",
+      "model_sha256": "74358ad271f5ef95598993b6e2df5acfb496fe9ca579c61598a642edb22f1491",
+      "kind": "functional",
+      "epsilon": "1",
+      "eta": "1",
+      "tau": null,
+      "j": [
+        1.0
+      ],
+      "delta": [
+        -1.0
+      ],
+      "dual": {
+        "mu": [
+          [
+            4,
+            "1"
+          ]
+        ],
+        "rho": "0",
+        "trial": [
+          0.0
+        ]
+      },
+      "lower_exact": "-1",
+      "upper_exact": "-1"
+    },
+    "negmax_certificate": {
+      "version": "0.1.0",
+      "model_sha256": "74358ad271f5ef95598993b6e2df5acfb496fe9ca579c61598a642edb22f1491",
+      "kind": "functional",
+      "epsilon": "1",
+      "eta": "1",
+      "tau": null,
+      "j": [
+        -1.0
+      ],
+      "delta": [
+        1.0
+      ],
+      "dual": {
+        "mu": [
+          [
+            2,
+            "1"
+          ]
+        ],
+        "rho": "0",
+        "trial": [
+          0.0
+        ]
+      },
+      "lower_exact": "-1",
+      "upper_exact": "-1"
+    }
+  },
+  "loss": {
+    "1": {
+      "kind": "finite",
+      "lower_exact": "3/2",
+      "upper_exact": "3/2",
+      "delta": [
+        0.0
+      ],
+      "dual": {
+        "mu": [
+          [
+            8,
+            "1"
+          ],
+          [
+            10,
+            "1"
+          ]
+        ],
+        "rho": "0",
+        "trial": [
+          -1.0
+        ]
+      }
+    },
+    "-1": {
+      "kind": "finite",
+      "lower_exact": "1/2",
+      "upper_exact": "1/2",
+      "delta": [
+        1.0
+      ],
+      "dual": null
+    }
+  }
+}

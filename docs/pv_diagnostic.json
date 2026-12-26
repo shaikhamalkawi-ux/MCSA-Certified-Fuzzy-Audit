@@ -1,0 +1,328 @@
+{
+  "qa": {
+    "quarantined_sensor_149730": {
+      "nonmissing": 135873,
+      "at_3276_7": 135859,
+      "at_0": 14
+    },
+    "system": {
+      "site": 9068,
+      "AC_kW": 3820,
+      "DC_kW": 4738.0
+    },
+    "primary": {
+      "n": 3984,
+      "range_module_C": [
+        -23.522222222222222,
+        65.95555555555556
+      ],
+      "range_inv_kW": [
+        -5.083333333333333,
+        3789.666666666667
+      ],
+      "inv_negative": 1,
+      "inv_zero": 2,
+      "group_counts": {
+        "0": 816,
+        "1": 863,
+        "2": 435,
+        "3": 747,
+        "4": 1123
+      },
+      "above_combined_rating": 0,
+      "joined_suspect_sensor_used": 0
+    },
+    "submodule_check": {
+      "pairs": 3984,
+      "mean_abs_diff_kW": 11.547042336010708,
+      "median_abs_diff_kW": 6.495833333333223,
+      "max_abs_diff_kW": 144.3416666666667,
+      "correlation": 0.9999463480477153
+    },
+    "meter_diagnostic": {
+      "pairs": 3565,
+      "n_above_ac_rating": 49,
+      "n_above_dc_rating": 44,
+      "minimum": -1739.5,
+      "maximum": 14353.083333333334,
+      "q4_pairs": 743,
+      "q4_discordance": 743
+    },
+    "hour_attrition": {
+      "incomplete": 72,
+      "below_poa100": 6482,
+      "weather_range": 0,
+      "weather_dropout": 2,
+      "flat_poa_or_zero_module": 810
+    }
+  },
+  "matched": {
+    "hours": 3565,
+    "fits": 30,
+    "replayed_certificates": 180,
+    "group_counts": {
+      "0": 487,
+      "1": 793,
+      "2": 419,
+      "3": 743,
+      "4": 1123
+    },
+    "grid_gates": {
+      "n": 30,
+      "changed": 10,
+      "transitions": {
+        "EMPTY -> EMPTY": 10,
+        "EMPTY -> NONEMPTY": 10,
+        "NONEMPTY -> NONEMPTY": 10
+      }
+    },
+    "full_gates": {
+      "n": 30,
+      "changed": 7,
+      "transitions": {
+        "EMPTY -> EMPTY": 18,
+        "EMPTY -> NONEMPTY": 7,
+        "NONEMPTY -> NONEMPTY": 5
+      }
+    },
+    "grid_effects": {
+      "n": 30,
+      "changed": 23,
+      "transitions": {
+        "WITHHELD -> POSITIVE": 11,
+        "WITHHELD -> NEGATIVE": 4,
+        "WITHHELD -> REVERSIBLE": 3,
+        "POSITIVE -> POSITIVE": 7,
+        "POSITIVE -> NEGATIVE": 3,
+        "POSITIVE -> REVERSIBLE": 2
+      },
+      "opposite_nominal": 11,
+      "opposite_certified": 3
+    },
+    "full_effects": {
+      "n": 30,
+      "changed": 9,
+      "transitions": {
+        "WITHHELD -> WITHHELD": 16,
+        "POSITIVE -> POSITIVE": 5,
+        "POSITIVE -> NEGATIVE": 3,
+        "POSITIVE -> REVERSIBLE": 2,
+        "WITHHELD -> POSITIVE": 4
+      },
+      "opposite_nominal": 11,
+      "opposite_certified": 3
+    }
+  },
+  "contrasts": [
+    {
+      "fold": 0,
+      "family": "affine",
+      "feature": "poa_W_m2",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 0,
+      "family": "affine",
+      "feature": "module_degC",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 0,
+      "family": "quadratic",
+      "feature": "poa_W_m2",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 0,
+      "family": "quadratic",
+      "feature": "module_degC",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 0,
+      "family": "hinge_spline",
+      "feature": "poa_W_m2",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 0,
+      "family": "hinge_spline",
+      "feature": "module_degC",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 0,
+      "family": "rbf",
+      "feature": "poa_W_m2",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 0,
+      "family": "rbf",
+      "feature": "module_degC",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 0,
+      "family": "tsk",
+      "feature": "poa_W_m2",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 0,
+      "family": "tsk",
+      "feature": "module_degC",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 1,
+      "family": "affine",
+      "feature": "poa_W_m2",
+      "inverter": "POSITIVE",
+      "meter": "POSITIVE"
+    },
+    {
+      "fold": 1,
+      "family": "affine",
+      "feature": "module_degC",
+      "inverter": "POSITIVE",
+      "meter": "NEGATIVE"
+    },
+    {
+      "fold": 1,
+      "family": "quadratic",
+      "feature": "poa_W_m2",
+      "inverter": "POSITIVE",
+      "meter": "POSITIVE"
+    },
+    {
+      "fold": 1,
+      "family": "quadratic",
+      "feature": "module_degC",
+      "inverter": "POSITIVE",
+      "meter": "REVERSIBLE"
+    },
+    {
+      "fold": 1,
+      "family": "hinge_spline",
+      "feature": "poa_W_m2",
+      "inverter": "POSITIVE",
+      "meter": "REVERSIBLE"
+    },
+    {
+      "fold": 1,
+      "family": "hinge_spline",
+      "feature": "module_degC",
+      "inverter": "POSITIVE",
+      "meter": "POSITIVE"
+    },
+    {
+      "fold": 1,
+      "family": "rbf",
+      "feature": "poa_W_m2",
+      "inverter": "POSITIVE",
+      "meter": "POSITIVE"
+    },
+    {
+      "fold": 1,
+      "family": "rbf",
+      "feature": "module_degC",
+      "inverter": "POSITIVE",
+      "meter": "NEGATIVE"
+    },
+    {
+      "fold": 1,
+      "family": "tsk",
+      "feature": "poa_W_m2",
+      "inverter": "POSITIVE",
+      "meter": "POSITIVE"
+    },
+    {
+      "fold": 1,
+      "family": "tsk",
+      "feature": "module_degC",
+      "inverter": "POSITIVE",
+      "meter": "NEGATIVE"
+    },
+    {
+      "fold": 4,
+      "family": "affine",
+      "feature": "poa_W_m2",
+      "inverter": "WITHHELD",
+      "meter": "POSITIVE"
+    },
+    {
+      "fold": 4,
+      "family": "affine",
+      "feature": "module_degC",
+      "inverter": "WITHHELD",
+      "meter": "POSITIVE"
+    },
+    {
+      "fold": 4,
+      "family": "quadratic",
+      "feature": "poa_W_m2",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 4,
+      "family": "quadratic",
+      "feature": "module_degC",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 4,
+      "family": "hinge_spline",
+      "feature": "poa_W_m2",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 4,
+      "family": "hinge_spline",
+      "feature": "module_degC",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 4,
+      "family": "rbf",
+      "feature": "poa_W_m2",
+      "inverter": "WITHHELD",
+      "meter": "POSITIVE"
+    },
+    {
+      "fold": 4,
+      "family": "rbf",
+      "feature": "module_degC",
+      "inverter": "WITHHELD",
+      "meter": "POSITIVE"
+    },
+    {
+      "fold": 4,
+      "family": "tsk",
+      "feature": "poa_W_m2",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    },
+    {
+      "fold": 4,
+      "family": "tsk",
+      "feature": "module_degC",
+      "inverter": "WITHHELD",
+      "meter": "WITHHELD"
+    }
+  ]
+}

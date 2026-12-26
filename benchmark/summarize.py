@@ -16,7 +16,7 @@ for f in sorted((root/'audits').glob('*.json')):
   q['actions'].append({'feature':e['feature'],**a})
  public.append(q)
 assert len(public)==45
-D={'cases':public,'source_counts':{'battery':3686,'hydraulic':2205,'solar':4357},'models':5,'folds':3,
+D={'cases':public,'source_counts':{d:sum(1 for _ in csv.DictReader((root/(d+'.csv')).open())) for d in ('battery','hydraulic','solar')},'models':5,'folds':3,
  'notes':'Finite-record retrospective comparisons, not causal or physical calibration. Calibration envelopes are shared affine residual quantiles from held-out calibration group.'}
 out.write_text(json.dumps(D,indent=2,allow_nan=False))
 print('Matched training-only certificates replayed:',sum(len(q['training_only']) for q in public))

@@ -1,0 +1,20 @@
+{
+  "solver": "Clarabel",
+  "version": "0.11.1",
+  "comparison_absolute_tolerance": 1e-06,
+  "comparison": "Floating-point loss threshold vs rational certificate bounds, only finite loss rows with a dual.",
+  "losses": {
+    "count": 128,
+    "status": {
+      "AlmostSolved": 48,
+      "Solved": 80
+    },
+    "median_wall_seconds": 0.45788113849948786,
+    "median_solver_seconds": 0.4089642655,
+    "sum_wall_seconds": 70.46918984500371,
+    "max_positive_violation": 3.7653831608253086e-08,
+    "max_distance_to_bracket": 2.4054701491340265e-08,
+    "outside_exact_bracket": 83,
+    "outside_tolerance": 0
+  }
+}

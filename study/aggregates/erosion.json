@@ -1,0 +1,154 @@
+{
+  "no_inner_max_width_upper_conservative": "0.001539",
+  "no_inner_max_width_upper_exact": "39954692903491004131532372948389/25961484292674138142652481646100480",
+  "operating": {
+    "baseline": {
+      "finite_inner": 52,
+      "inherited": 1060,
+      "no_inner": 68,
+      "unsupported": 35
+    },
+    "calibrated": {
+      "maximum": {
+        "finite_inner_incompatible": 21,
+        "finite_inner_reversible": 31,
+        "inherited_incompatible": 529,
+        "inherited_protected": 531,
+        "no_inner_incompatible": 31,
+        "no_inner_reversible": 37
+      },
+      "q95": {
+        "finite_inner_incompatible": 50,
+        "finite_inner_reversible": 2,
+        "inherited_incompatible": 971,
+        "inherited_protected": 89,
+        "no_inner_incompatible": 57,
+        "no_inner_reversible": 11
+      }
+    },
+    "finite_loss_radius": {
+      "0": {
+        "positive": 52,
+        "undecided": 68
+      },
+      "0.001": {
+        "positive": 42,
+        "zero": 78
+      },
+      "0.005": {
+        "positive": 24,
+        "zero": 96
+      },
+      "0.01": {
+        "positive": 12,
+        "zero": 108
+      },
+      "0.025": {
+        "positive": 5,
+        "zero": 115
+      },
+      "0.05": {
+        "zero": 120
+      }
+    }
+  },
+  "pooled": {
+    "baseline": {
+      "finite_inner": 57,
+      "inherited": 1142,
+      "no_inner": 71,
+      "unsupported": 35
+    },
+    "calibrated": {
+      "maximum": {
+        "finite_inner_incompatible": 23,
+        "finite_inner_reversible": 34,
+        "inherited_incompatible": 570,
+        "inherited_protected": 572,
+        "no_inner_incompatible": 32,
+        "no_inner_reversible": 39
+      },
+      "q95": {
+        "finite_inner_incompatible": 55,
+        "finite_inner_reversible": 2,
+        "inherited_incompatible": 1046,
+        "inherited_protected": 96,
+        "no_inner_incompatible": 59,
+        "no_inner_reversible": 12
+      }
+    },
+    "finite_loss_radius": {
+      "0": {
+        "positive": 57,
+        "undecided": 71
+      },
+      "0.001": {
+        "positive": 46,
+        "zero": 82
+      },
+      "0.005": {
+        "positive": 27,
+        "zero": 101
+      },
+      "0.01": {
+        "positive": 13,
+        "zero": 115
+      },
+      "0.025": {
+        "positive": 5,
+        "zero": 123
+      },
+      "0.05": {
+        "zero": 128
+      }
+    }
+  },
+  "reference": {
+    "baseline": {
+      "finite_inner": 5,
+      "inherited": 82,
+      "no_inner": 3
+    },
+    "calibrated": {
+      "maximum": {
+        "finite_inner_incompatible": 2,
+        "finite_inner_reversible": 3,
+        "inherited_incompatible": 41,
+        "inherited_protected": 41,
+        "no_inner_incompatible": 1,
+        "no_inner_reversible": 2
+      },
+      "q95": {
+        "finite_inner_incompatible": 5,
+        "inherited_incompatible": 75,
+        "inherited_protected": 7,
+        "no_inner_incompatible": 2,
+        "no_inner_reversible": 1
+      }
+    },
+    "finite_loss_radius": {
+      "0": {
+        "positive": 5,
+        "undecided": 3
+      },
+      "0.001": {
+        "positive": 4,
+        "zero": 4
+      },
+      "0.005": {
+        "positive": 3,
+        "zero": 5
+      },
+      "0.01": {
+        "positive": 1,
+        "zero": 7
+      },
+      "0.025": {
+        "zero": 8
+      },
+      "0.05": {
+        "zero": 8
+      }
+    }
+  }
+}
