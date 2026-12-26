@@ -1,0 +1,75 @@
+{
+  "fits_inspected": 105,
+  "skipped_fits": [
+    "whut_0_affine.json",
+    "whut_0_hinge_spline.json",
+    "whut_0_quadratic.json",
+    "whut_0_rbf.json",
+    "whut_0_tsk.json",
+    "whut_4_affine.json",
+    "whut_4_hinge_spline.json",
+    "whut_4_quadratic.json",
+    "whut_4_rbf.json",
+    "whut_4_tsk.json"
+  ],
+  "cards": 95,
+  "identical_c18_decisions": 95,
+  "selection": "first supported operating query in stored order per fit",
+  "tau": "C18 nominal 90% two-endpoint radius; candidate tolerance only",
+  "xi": "1/100 response SD; hypothetical independent row perturbation",
+  "domains": {
+    "battery": {
+      "cards": 15,
+      "gate_INCOMPATIBLE": 15,
+      "sign_WITHHELD": 15,
+      "robust_WITHHELD": 15
+    },
+    "hydraulic": {
+      "cards": 15,
+      "gate_INCOMPATIBLE": 14,
+      "sign_WITHHELD": 14,
+      "robust_WITHHELD": 14,
+      "gate_COMPATIBLE": 1,
+      "sign_NEGATIVE": 1,
+      "robust_NEGATIVE": 1
+    },
+    "solar": {
+      "cards": 15,
+      "gate_INCOMPATIBLE": 12,
+      "sign_WITHHELD": 12,
+      "robust_WITHHELD": 12,
+      "gate_COMPATIBLE": 3,
+      "sign_POSITIVE": 3,
+      "robust_POSITIVE": 3
+    },
+    "nist": {
+      "cards": 15,
+      "gate_INCOMPATIBLE": 15,
+      "sign_WITHHELD": 15,
+      "robust_WITHHELD": 15
+    },
+    "nist_alt": {
+      "cards": 15,
+      "gate_INCOMPATIBLE": 15,
+      "sign_WITHHELD": 15,
+      "robust_WITHHELD": 15
+    },
+    "nist_bcpm": {
+      "cards": 15,
+      "gate_INCOMPATIBLE": 15,
+      "sign_WITHHELD": 15,
+      "robust_WITHHELD": 15
+    },
+    "whut": {
+      "no_supported_operating_query": 10,
+      "cards": 5,
+      "gate_COMPATIBLE": 3,
+      "sign_POSITIVE": 3,
+      "robust_POSITIVE": 2,
+      "robust_UNRESOLVED": 2,
+      "gate_INCOMPATIBLE": 2,
+      "sign_WITHHELD": 2,
+      "robust_WITHHELD": 1
+    }
+  }
+}
