@@ -1,0 +1,11 @@
+{
+  "window_proofs": 240,
+  "reissued_and_verified": 4320,
+  "decision_matches": 4320,
+  "unique_report_sha256": 4320,
+  "proof_and_query_identity_preserved": 4320,
+  "optimization_calls": 0,
+  "data_refits": 0,
+  "card_schema": "mcsa-audit-card/1.1",
+  "hash_scope": "Canonical Python JSON content identity, not signature or physical-data authentication."
+}
