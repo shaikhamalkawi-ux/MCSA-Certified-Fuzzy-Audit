@@ -1,5 +1,11 @@
 # Measurement-Conditioned Sign Auditing of Feature Directions in Engineering Regression Models
 
+## Matched split-conformal validation
+
+[Interactive comparison](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/conformal.html) · [Reproduction](study/c18/README.md) · [Aggregate results](docs/conformal.json)
+
+All 105 archived fits are compared at three nominal levels with frozen calibration groups, actual measured-pair coverage, strict predictive calls, full-record compatibility, and MCSA-protected directions. A test-permutation interval-score adaptation adds 6,900 perturbations. No new fitting, raw provider data, or changes to the scientific core. Marginal coverage is not a record-wide hard uncertainty bound, and numerical hypothetical-contrast screens are not causal labels.
+
 ## Targeted paired budget and common-bias sensitivity · 0.8.1
 All five families on split 4 of the three primary tasks, all 45 supported middle-anchor 0.25 SD queries. Eight single-factor alternatives produce 120 new fit/scenario records (30 coefficient refits and 90 other audits); 15 baseline records are replayed. Independent integer/rational checks cover all 135 records and 405 queries. The broad benchmark is unchanged. Widening epsilon to 0.25 changes five category/sign labels, high ridge changes seven, and two fixed common audit offsets ±0.05 SD change none on this subset. See [paired audit](docs/budget_sensitivity.json), [reproduction](study/c16/README.md), and [viewer](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/validation.html#budget16).
 
