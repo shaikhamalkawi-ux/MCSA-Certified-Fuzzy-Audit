@@ -23,5 +23,5 @@ test('strict boundary, exact fractions and invalid bounds',()=>{
  const b={feasibility:{lower:'1/2',upper:'1/2'},loss:{'1':{kind:'finite',lower:'3/2',upper:'3/2'},'-1':{kind:'finite',lower:'1/2',upper:'1/2'}}};
  assert.equal(classify(b,'1','1/4').robust_sign,'POSITIVE');assert.equal(classify(b,'1','1/2').robust_sign,'UNRESOLVED');assert.equal(classify(b,'3/2','0').sign,'NO_UNIQUE_STRICT_SIGN');assert.throws(()=>classify(b,'-1','0'));
  const m={schema:'mcsa-audit-card/1.0',model_sha256:'sample',bounds:b,features:['x'],tau:'1',xi:'1/4',decisions:classify(b,'1','1/4')};
- assert.ok(importedCard(m).notice.includes('NOT'));assert.throws(()=>importedCard({...m,decisions:{...m.decisions,sign:'NEGATIVE'}}));
+ assert.ok(importedCard(m).notice.includes('NOT'));assert.deepEqual(importedCard({...m,schema:'mcsa-audit-card/1.1'}).decisions,m.decisions);assert.throws(()=>importedCard({...m,schema:'mcsa-audit-card/2.0'}));assert.throws(()=>importedCard({...m,decisions:{...m.decisions,sign:'NEGATIVE'}}));
 });
