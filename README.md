@@ -1,5 +1,22 @@
 # Measurement-Conditioned Sign Auditing of Feature Directions in Engineering Regression Models
 
+## MCSA-Bench and Audit Card · v0.9.0
+
+[Interactive benchmark](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/benchmark.html) · [Colab](https://colab.research.google.com/github/shaikhamalkawi-ux/MCSA-Certified-Fuzzy-Audit/blob/main/study/c19/MCSA_Bench.ipynb) · [Quick start and reproduction](study/c19/README.md) · [Protocol](study/c19/PROTOCOL.md)
+
+A reusable finite controlled benchmark: 120 synthetic reference problems, 240 verified query windows, 720 threshold entries, 1,440 nominal decisions and 4,320 radius-specific choices. Independent exact vertex enumeration and rational polygon clipping agree with every conclusive claim. Of 580 nominal strict calls, 244 include the latent model and agree with its true sign; 156 of 336 calls outside inclusion disagree. These are conditional model claims, not causal or physical truth. Portability replay produces 95/105 supported engineering report cards; all 95 match prior nominal decisions, with ten WHUT fits explicitly unsupported for operating queries.
+
+The fixed-feature CSV adapter and solver-free Python verification can be used locally:
+
+```bash
+python -m pip install .
+python -m mcsa.audit_card audit study/c19/example.csv my_audit.json --lambda .01 --epsilon .25 --eta .25 --tau .5 --xi .1 --phi0 '[0,1]' --phi1 '[1,1]' --step 1
+python -m mcsa.audit_card verify my_audit.json
+```
+
+The private bundle includes represented arrays and proofs. The browser previews a local bundle; it does not verify its arithmetic. Cite the fixed release using CITATION.cff; no new DOI is claimed until archived. Existing science and core algorithms are unchanged. Public files are code, synthetic inputs/results and aggregate engineering counts.
+
+
 ## Matched split-conformal validation
 
 [Interactive comparison](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/conformal.html) · [Reproduction](study/c18/README.md) · [Aggregate results](docs/conformal.json)
