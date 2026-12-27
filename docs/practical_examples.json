@@ -1,0 +1,212 @@
+[
+  {
+    "id": "hydraulic",
+    "title": "Hydraulic rig: pressure \u2192 electrical power",
+    "fit": "hydraulic_4_affine.json",
+    "query": 0,
+    "feature": "Raise pressure while holding flow and temperature fixed",
+    "responseUnit": "W",
+    "outputSD": 90.28150824163497,
+    "fitRows": 384,
+    "auditRows": 441,
+    "stepSD": 0.25,
+    "stepPhysical": 0.19205169806699582,
+    "bounds": {
+      "feasibility": {
+        "lower": "1943098664812177014141054307019821/1622592768292133633915780102881280",
+        "upper": "388619732962435404179290749615113/324518553658426726783156020576256"
+      },
+      "loss": {
+        "1": {
+          "kind": "finite",
+          "lower": "2200688633860262650630786448023175143878857788221/1826877046663628647754606040895353774569915678720",
+          "upper": "195461294317200030075073431118407/162259276829213363391578010288128"
+        },
+        "-1": {
+          "kind": "finite",
+          "lower": "1943098664812177014141054307019821/1622592768292133633915780102881280",
+          "upper": "388619732962435404179290749615113/324518553658426726783156020576256"
+        }
+      }
+    },
+    "notes": "Reference contrast at 165.0755 bar. At maximum tolerance, the archived independent witness transfer separately established both strict signs; the card itself reports no unique strict sign. The interior tolerance is a retrospective teaching scenario, not an operational recommendation.",
+    "scenarios": [
+      {
+        "label": "95th-percentile calibration",
+        "tau": "622825986274425/562949953421312",
+        "xi": "0",
+        "decisions": {
+          "gate": "INCOMPATIBLE",
+          "sign": "WITHHELD",
+          "robust_gate": "ALL_INCOMPATIBLE",
+          "robust_sign": "WITHHELD"
+        }
+      },
+      {
+        "label": "Illustrative interior tolerance",
+        "tau": "6/5",
+        "xi": "0",
+        "decisions": {
+          "gate": "COMPATIBLE",
+          "sign": "POSITIVE",
+          "robust_gate": "ALL_COMPATIBLE",
+          "robust_sign": "POSITIVE"
+        }
+      },
+      {
+        "label": "Same tolerance, bounded response error",
+        "tau": "6/5",
+        "xi": "1/250",
+        "decisions": {
+          "gate": "COMPATIBLE",
+          "sign": "POSITIVE",
+          "robust_gate": "NOT_CERTIFIED",
+          "robust_sign": "UNRESOLVED"
+        }
+      },
+      {
+        "label": "Maximum calibration",
+        "tau": "3121240509828699/2251799813685248",
+        "xi": "0",
+        "decisions": {
+          "gate": "COMPATIBLE",
+          "sign": "NO_UNIQUE_STRICT_SIGN",
+          "robust_gate": "ALL_COMPATIBLE",
+          "robust_sign": "UNRESOLVED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pv",
+    "title": "PVDAQ: irradiance \u2192 inverter power",
+    "fit": "solar_1_affine.json",
+    "query": 2,
+    "feature": "Raise plane-of-array irradiance at a supported operating point",
+    "responseUnit": "kW",
+    "outputSD": 964.2298285897225,
+    "fitRows": 384,
+    "auditRows": 863,
+    "stepSD": 0.1,
+    "stepPhysical": 24.380494960440455,
+    "bounds": {
+      "feasibility": {
+        "lower": "4751896432243185902420923442728287/3245185536584267267831560205762560",
+        "upper": "30412137166460199747814092151476535/20769187434139310514121985316880384"
+      },
+      "loss": {
+        "1": {
+          "kind": "infinite"
+        },
+        "-1": {
+          "kind": "finite",
+          "lower": "4751896432243185902420923442728287/3245185536584267267831560205762560",
+          "upper": "30412137166460199747814092151476535/20769187434139310514121985316880384"
+        }
+      }
+    },
+    "notes": "The 128-row grid is compatible at the 95th percentile, but the complete 863-row record is not. The C18 radius is a candidate numerical tolerance; 0.01 SD is only an error scenario. The sign is conditional on the frozen affine model class.",
+    "scenarios": [
+      {
+        "label": "95th-percentile calibration",
+        "tau": "410533362106803/281474976710656",
+        "xi": "0",
+        "decisions": {
+          "gate": "INCOMPATIBLE",
+          "sign": "WITHHELD",
+          "robust_gate": "ALL_INCOMPATIBLE",
+          "robust_sign": "WITHHELD"
+        }
+      },
+      {
+        "label": "C18 two-endpoint radius (candidate)",
+        "tau": "125437789769394547107241983909015/81129638414606681695789005144064",
+        "xi": "1/100",
+        "decisions": {
+          "gate": "COMPATIBLE",
+          "sign": "POSITIVE",
+          "robust_gate": "ALL_COMPATIBLE",
+          "robust_sign": "POSITIVE"
+        }
+      },
+      {
+        "label": "Maximum calibration",
+        "tau": "1435735655558893/562949953421312",
+        "xi": "0",
+        "decisions": {
+          "gate": "COMPATIBLE",
+          "sign": "POSITIVE",
+          "robust_gate": "ALL_COMPATIBLE",
+          "robust_sign": "POSITIVE"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nist",
+    "title": "NIST rooftop PV: module temperature \u2192 CT-meter power",
+    "fit": "nist_4_tsk.json",
+    "query": 9,
+    "feature": "Raise module temperature at low-insolation operating conditions",
+    "responseUnit": "W",
+    "outputSD": 2501.4650907323744,
+    "fitRows": 384,
+    "auditRows": 434,
+    "stepSD": 0.25,
+    "stepPhysical": 3.8519953063588543,
+    "bounds": {
+      "feasibility": {
+        "lower": "19400231748527648433680906518784453/12980742146337069071326240823050240",
+        "upper": "15520185398874028851165067681814967/10384593717069655257060992658440192"
+      },
+      "loss": {
+        "1": {
+          "kind": "finite",
+          "lower": "14936532854369334311510494465355800889399084219262305697178808638721277137910884975569191583409773581318245593627764074339806832505247208104572093803258552572651238772653361091/9976640224450763582284565341303457113530082826441518588921026994816683678125084357819517195110943175128344648401475459835942768424220310252142411299210736087898948201116336128",
+          "upper": "124381890505529513314639102644683391/83076749736557242056487941267521536"
+        },
+        "-1": {
+          "kind": "finite",
+          "lower": "19400231748527648433680906518784453/12980742146337069071326240823050240",
+          "upper": "15520185398874028851165067681814967/10384593717069655257060992658440192"
+        }
+      }
+    },
+    "notes": "The response-error radius comes from the same split\u2019s CT/shunt absolute-discrepancy calibration percentile; it is not a deterministic bound or identification of the correct meter. The event log supplies an independent reason to investigate measurement records. No causal temperature recommendation.",
+    "scenarios": [
+      {
+        "label": "Illustrative inner tolerance",
+        "tau": "187/125",
+        "xi": "0",
+        "decisions": {
+          "gate": "COMPATIBLE",
+          "sign": "POSITIVE",
+          "robust_gate": "ALL_COMPATIBLE",
+          "robust_sign": "POSITIVE"
+        }
+      },
+      {
+        "label": "Same tolerance, paired-meter percentile scenario",
+        "tau": "187/125",
+        "xi": "23034493724000256/687597488433998125",
+        "decisions": {
+          "gate": "COMPATIBLE",
+          "sign": "POSITIVE",
+          "robust_gate": "NOT_CERTIFIED",
+          "robust_sign": "UNRESOLVED"
+        }
+      },
+      {
+        "label": "Maximum calibration",
+        "tau": "7721023501244787/2251799813685248",
+        "xi": "0",
+        "decisions": {
+          "gate": "COMPATIBLE",
+          "sign": "NO_UNIQUE_STRICT_SIGN",
+          "robust_gate": "ALL_COMPATIBLE",
+          "robust_sign": "UNRESOLVED"
+        }
+      }
+    ]
+  }
+]
