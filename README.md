@@ -155,3 +155,7 @@ contiguous windows, shifted phases and fractional-packing repair bounds.
 `mcsa.decision.decision` is a conservative reporting policy, not operational
 equipment control.
 
+
+## Practical engineering workspace (presentation extension)
+
+[Open the CSV / Excel workspace](https://shaikhamalkawi-ux.github.io/MCSA-Certified-Fuzzy-Audit/practical.html) · [Simple local full-audit adapter](study/c22/README.md) · [Practical notebook](study/c22/Practical_Audit.ipynb). Three archived real-data cases illustrate when to report or withhold a direction. The browser screen imports measured/predicted records locally; full sign certification still uses the unchanged v0.9.1 Python engine. No manuscript, private inputs or new experimental data are released.
