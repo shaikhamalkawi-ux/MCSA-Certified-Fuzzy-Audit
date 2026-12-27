@@ -1,0 +1,12 @@
+role,response,x1,x2
+fit,1,1,0
+fit,2,0,1
+fit,3,1,1
+fit,4,2,1
+fit,5,1,2
+fit,0,0,0
+audit,1.1,1,0
+audit,1.9,0,1
+audit,3.1,1,1
+audit,4.05,2,1
+audit,4.9,1,2
